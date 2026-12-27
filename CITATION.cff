@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+type: software
+title: "Universality of eigenvalues and eigenvector profiles for critical one-dimensional random band matrices"
+message: "Please cite the manuscript and its companion verification program if you use this work."
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+repository-code: "https://github.com/zxcipo753/critical-1d-random-band-matrices-universality"
+keywords:
+  - random band matrices
+  - eigenvector profiles
+  - universality
+  - transmission eigenvalues
+  - Gaussian perturbations

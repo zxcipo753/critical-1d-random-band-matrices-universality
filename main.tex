@@ -1,0 +1,2183 @@
+
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.08in,top=1in,bottom=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,mathrsfs}
+\definecolor{ink}{RGB}{24,63,97}
+\usepackage[unicode,colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Universality of eigenvalues and eigenvector profiles for critical one-dimensional random band matrices},pdfauthor={Peiwei Wu and Qian Peng}}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Ek}{\mathbb E^{\circ}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parindent}{1.4em}
+\clubpenalty=8000
+\widowpenalty=8000
+\raggedbottom
+\title{\LARGE Universality of eigenvalues and eigenvector profiles\\ for critical one-dimensional random band matrices}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study periodic random band matrices with independent entries when \(N/W^2\to\tau\in(0,\infty)\).
+In the real symmetric and complex Hermitian classes we prove joint convergence of the unfolded bulk eigenvalues and the spatial probability measures of their eigenvectors.
+For finite-range convolution profiles with a positive core and bounded scaled variation, the limit agrees with that of a Gaussian block ring.
+The matching parameter is \(\tau/b_f\), where \(b_f\) is half the limiting second moment of a jump in units of the bandwidth.
+The result includes the hard cutoff and discrete entry laws.
+For spatially varying bands we prove Gaussian comparison and identify the accumulated transmission time when the profile admits local convolution limits.
+The proof relates a stationary transmission covariance to a harmonic flux and constructs the entrance law by comparison of finite systems.
+\end{abstract}
+
+
+
+\section{The critical marked process}
+
+A typical jump of a walk with transition matrix given by the entry variances has length of order \(W\).
+At \(W^2\asymp N\) the diffusive time to cross a ring of \(N\) sites is of order \(N\), the inverse bulk spacing.
+At this scale a question about the positions of consecutive levels has a spatial counterpart.
+How much mass do the corresponding eigenvectors place in each arc of the ring, and how does this distribution depend on the shape of the band?
+
+Ghosal and Remy~\cite{GR} studied the joint process for a complex Gaussian ring of blocks.
+There the bond between successive blocks distributes variance uniformly.
+Cutting a scalar band into cells gives quite different bonds.
+For example, with a hard cutoff and cells of length \(3W\), the first \(2W\) rows of a forward bond vanish.
+Even the direction in which transmission should be averaged now has to be determined.
+A second difficulty occurs for real entries, where a transpose contraction changes both the drift calculation and the fluctuations.
+Our comparison retains the full variance matrix of each cell and bond.
+
+\paragraph{Models.}
+Write \(\mathbb T=\mathbb R/\mathbb Z\), let \(N,W\to\infty\), and use periodic distance on \(N\) sites. In the convolution model take
+\[
+ S_{xy}=p_{y-x},\qquad p_k=\frac{f(k/W)}{\sum_{j\in\mathbb Z}f(j/W)} .
+\]
+Here \(f\) is even, nonnegative, compactly supported and of bounded variation, with \(f\ge c_0>0\) on a neighbourhood of zero.
+In particular the profile can be piecewise smooth, have jumps, a hard edge, flat regions and gaps outside the core.
+More generally take symmetric probability weights supported on \([-L W,LW]\), bounded by \(C/W\), at least \(c_0/W\) on \(|k|\le c_0 W\), with \(\sum|p_{k+1}-p_k|\le C/W\).
+Assume
+\[
+  N/W^2\longrightarrow \tau\in(0,\infty),\qquad
+  b_f=\lim W^{-2}\sum_{k>0} k^2 p_k .
+\]
+For sampled profiles \(b_f=\int_0^\infty x^2 f(x)\,dx/\int_{\mathbb R} f\). For example the uniform hard band on \([-W,W]\) has \(W^{-2}\sum_{k=1}^W k^2/(2W+1)=(W+1)/(6W)\), hence \(b_f=1/6\).
+
+Also consider a ring of Gaussian or non-Gaussian blocks with \(N=nd,\ W=d,\ n/d\to\tau\), entries of \(S\) equal to \((1-2b)/d\) in each square diagonal block, \(b/d\) on either adjacent block of the cycle and zero elsewhere, \(0<b<1/2\).
+In this model set \(b_f=b\).
+The within-cell displacement is a bounded corrector in the walk on blocks.
+Computing \(b_f\) from the one-step second moment of scalar indices in the block model would give a wrong answer.
+
+Let the upper entries be independent and centered.
+Off the diagonal assume \(\mathbb E|H_{xy}|^2=S_{xy}\) and choose either real symmetric (\(\beta=1\)) or complex Hermitian with \(\mathbb E H_{xy}^2=0\) (\(\beta=2\)).
+Real diagonal variances can be \(S_{xx}\), \(2S_{xx}\), or arbitrary \(O(1/W)\).
+Require all fixed moments of \(\sqrt W\, H_{xy}\) bounded uniformly and zeros on missing edges.
+No homogeneity of higher moments is imposed.
+We take the Gaussian reference to have diagonal variances \(2S_{xx}/\beta\).
+Write \((\lambda_\alpha,v_\alpha)\) for the eigenpairs, choosing any measurable orthonormal basis within each eigenspace.
+
+\begin{theorem}[Critical universality]\label{th:main}
+ For \(E\in(-2,2)\), \(s=\sqrt{4-E^2}/2,\ \rho=s/\pi\), the process
+\[
+ \sum_\alpha \delta_{(N\rho(\lambda_\alpha-E),\,\sum_x |v_\alpha(x)|^2\delta_{x/N})}
+\]
+converges vaguely in law on \(\mathbb R\times\mathcal P(\mathbb T)\), with weak probability-measure marks, to a law depending only on
+\[
+                    \beta,\quad E,\quad \tau/b_f .
+\]
+It has simple spectral locations.
+In particular for either class it agrees with the limit of the Gaussian block model at any \(b_0\in(0,1/2)\) with \(n_0/d_0\to b_0\tau/b_f\).
+The result holds for either parity of the block count.
+The same conclusion holds at deterministic \(E_N\to E\), with unfolding at \(E_N\).
+\end{theorem}
+
+\begin{remark}[Comparison with the complex Gaussian result]
+In the notation of Ghosal and Remy~\cite[Theorem~1.3]{GR}, the complex Gaussian comparator has \(W_{\rm GR}=d_0\), \(n_{\rm GR}=n_0\), \(b_{\rm GR}=b_0\) and \(\tau_{\rm GR}=b_0\tau/b_f\).
+At the same fixed \(E\) their spectral coordinate is \(N\rho(\lambda-E)\).
+They place the mass of block \(k\) at \(k/n_0\).
+Moving the site masses to this point changes every continuous spatial integral by at most the modulus of continuity at \(1/n_0\).
+Thus, with weak marks and the vague topology used here, uniqueness of the limit for this one Gaussian sequence identifies our complex law with their \(\Xi_{b_0\tau/b_f,b_0,E}\).
+Neither existence nor simplicity in Theorem~\ref{th:main} requires this identification.
+In the real case the comparator is a critical ring of real Gaussian blocks.
+The comparison makes no identification with the bulk process of a single GOE matrix.
+\end{remark}
+
+Theorems~\ref{th:array} and~\ref{th:frozen} in \S12 treat spatially inhomogeneous bands.
+Under uniform range, core and variation bounds we obtain comparison to a Gaussian array.
+A local freezing condition yields convergence with an explicit spatial change of time.
+We retain the actual variance kernels throughout the proof.
+
+We allow deterministic energies \(E_N\to E\) in the bulk, using the current \(s_N,a_N\) in all estimates.
+Constants are uniform on compact bulk sets.
+The limiting coefficients, birth rule, closing kernel and root scaling then have the stated limits by the same arguments below (the comparison block model can still use the fixed limiting energy).
+This covers the common convention of stochastic weights with zero nominal diagonal and a core bound only off the diagonal.
+Replace \(S\) by \((S+c_0 I/W)/(1+c_0/W)\), and divide \(H,E\) by \(\sqrt{1+c_0/W}\).
+The actual diagonal is free, the second-moment limit is unchanged, and the rescaled energy coordinates change only by a factor tending to one.
+
+\paragraph{Outline of the proof.}
+We use the matched leads, transmission variables, probes and determinant recovery introduced for the Gaussian block problem in~\cite{GR}. Three features of the argument will be important.
+
+\begin{itemize}
+\item In \S\S2--6 we follow the two transmitted directions through successive cells.
+A matrix equation for squared resolvents replaces the scalar transmission coefficient.
+Its stationary weight gives the reciprocal of a flux across one cut, which determines the time change.
+\item In \S\S7--8 the real transpose contraction survives in the covariance.
+We construct the entrance in both classes by ordering finite transmission diffusions.
+Gaussian probes attached along the path then record the dependence on position.
+\item In \S\S9--11 we close the ring.
+The reserved interval can be shorter than the support radius, so its exterior includes edges that jump across it.
+We combine a relative local estimate with a short Gaussian addition and a resolvent estimate along a characteristic to reach the real axis.
+\end{itemize}
+
+\paragraph{Notation and conventions.}
+Theorem numbers in external citations refer to the linked texts. We state the input used in each application.
+
+We write \(\Re M=(M+M^*)/2\) and \(\Im M=(M-M^*)/(2i)\).
+Throughout, \(a=-E/2-is\), so \(|a|=1,\ a^{-1}=-E-a\).
+Write \(\operatorname{dg}M\) for the diagonal vector, \([u]\) for the diagonal matrix of a vector, and use unnormalized traces and Hilbert--Schmidt norms \(\|\cdot\|_2\).
+For a nonnegative majorant of a coefficient matrix use entrywise absolute values, for example in \(|P_+|h\).
+For a self-adjoint inverse inside an absolute trace, \(|Q|\) denotes spectral absolute value.
+The notation \(Y\prec r\) allows every factor \(d^\epsilon\) outside probability \(O_{\epsilon,D}(d^{-D})\) for every \(D\).
+All uses concern polynomial lists fixed before the variables being averaged, including such lists conditional on old data.
+A bound on a good event is used with bounded extensions or stopping as specified below.
+Symbols \(C,c\) in estimates may change.
+Time lengths in units of \(d\) are bounded.
+
+Every estimate involving the present state is used on a measurable set of admissible histories.
+At one fresh step the failure probability of the required inverse and concentration bounds, for the given finite lists and losses, can be made smaller than any chosen polynomial by increasing the moment orders.
+Statements for transported directions are first applied conditionally to unit directions with zero directions omitted, and then multiplied by their old lengths.
+The estimates with a preceding step of randomness refer to these simultaneous one-step bounds on a realized history.
+There are only polynomially many pairs of rows, positions, prefixes, and frozen words for each fixed test.
+We can stop at the first failure, without conditioning future increments on future success.
+For example a conditional expectation error \(O_\prec(d^{-1-\delta})\) for a polynomially bounded scattering observable is summable in mean over \(O(d)\) steps by choosing a loss below \(\delta/2\) and bounding the bad set separately.
+For the unbounded path probes \S8.3 supplies a different common cutoff.
+Constants need not be uniform in the number of probes, which is fixed before the width limit.
+
+\paragraph{An auxiliary perturbation.} Initially replace \(H\) by \(\sqrt{1-d^{-60}}H+d^{-30}G\) with independent Gaussian reference of the same symmetry and nominal variances (double real diagonal in the real case).
+Conditional averaging in one diagonal Gaussian bounds the expected level count of any principal submatrix in an interval of length \(l\) by \(C N d^{31}l\).
+This follows by integrating the scalar Schur Poisson kernel.
+Thus every polynomial list of real inverses used below has polynomial bounds with probability tending to one, and exact inverses exist almost surely.
+At the end the perturbation has mean Hilbert--Schmidt norm \(O(d^{-30}\sqrt N)\).
+For a smooth compactly supported energy test \(f_0\) and bounded spatial weight \(Q\), the change of \(\operatorname{Tr} Q f_0(N\rho(H-E))\) is bounded by \(C_{f_0}N^2\|Q\|\) times the perturbation norm by Fourier inversion.
+We return to the lift to marks in \S11.
+
+\section{Cells and the matched experiment}
+
+In the scalar model choose \(d=\lceil (2L+1)W\rceil\).
+Use whole cells in the open path and put the leftover length in the closing segment.
+In either model write \(C,B\) for the \(d\times d\) nominal within-cell and forward-bond \emph{variance} matrices, so \(C=C^t\).
+The physical random diagonal block and bond will be denoted by \(A_0,B_0\).
+Put
+\[
+ l=B^t{\bf1},\quad r=B{\bf1},\quad h={\bf1}-l=C{\bf1}+r,\qquad
+ Z=-E I-a[h],\quad \Lambda=s[h].
+\]
+Here and below \(h_i\ge c>0\). Reverse growth interchanges \(B,B^t\) and the two lead conventions. Useful uniform facts are as follows.
+
+\begin{enumerate}
+\item The entries are \(O(1/d)\). \(C\) dominates \(c/d\) for \(|i-j|\le c d\), and \(B\) dominates \(c/d\) on a rectangle of the last \(c d\) rows and first \(c d\) columns.
+Consequently a fixed power of \(C\) has every entry at least \(c'/d\), by connecting two sites with a fixed number of overlapping intervals.
+Constants are allowed to depend on the profile.
+\item Rows and columns of \(d C,d B\) have bounded total variation including their sup norm.
+Their Schur multipliers have operator-norm bounds \(O(\log d)\).
+More precisely these matrices are sums \(\sum_\nu c_\nu f_\nu g_\nu^t\) of \(O(d)\) outer products with \(\|f_\nu\|_\infty,\|g_\nu\|_\infty\le1,\ \sum |c_\nu|\le C\log(2d)\).
+Extend the displacement kernel by zero on a cyclic group of length larger than twice the displacement range in the rectangle.
+Discrete summation by parts bounds its Fourier coefficients by \(C/(1+\min(k,m-k))\) for group size \(m\).
+This proof includes hard edges.
+The block case uses one constant on each rectangle.
+The same statements hold under restriction to a bounded number of intervals, rearrangement of those intervals as whole pieces and reversal within individual pieces.
+Only a bounded number of new jumps occur.
+Arbitrary permutations preserve the Schur bound but can destroy the variation bound.
+Multiplication by \(h^{\pm1/2}\) preserves bounded variation.
+For a rectangle of the kernel, the absolute sum of row differences for two row indices at distance \(q\) is \(O(q/d)\) within a cell, by telescoping shifts.
+\item For any of these variance matrices \(V\), the action \(u\mapsto Vu\) takes the unit sup ball to a bounded variation ball.
+We use the norm \(\|u\|_{\rm BV}=\|u\|_\infty+\sum |u_{j+1}-u_j|\).
+Bounds on prefix sums control pairings against this ball by partial summation.
+\end{enumerate}
+
+Attach two complex leads to an initial fresh bond, with imaginary parts \(s(1-r)\) on the far cell and \(sh\) on the near cell, using the real parts from the corresponding \(Z\)'s.
+At any ordinary step the near input, after eliminating the other variables, is
+\[
+ K=Z-X,\quad -\Im X\ge0,\quad R=K^{-1},\qquad
+ G=\begin{pmatrix}A_0-E-X&B_0\\B_0^*&Z\end{pmatrix}^{-1}.
+\]
+The new near inverse is \(R'=G_{22}\). The real class always has \(X^t=X\). Define
+\[
+ \Delta_0=KG_{11}K-K,\quad
+ \Delta=[h]^{-1/2}\Delta_0[h]^{-1/2},\quad
+ L=[h]^{-1/2}KG_{12}[h]^{1/2},\quad
+ \widehat L=[h]^{1/2}G_{21}K[h]^{-1/2}.
+\]
+The port scattering matrix is \(I-2i\Lambda_{\rm all}^{1/2}G_{\rm ports}\Lambda_{\rm all}^{1/2}\), with the respective imaginary parts, and is unitary by the imaginary-part identity.
+Include any already attached probe ports among the far ports.
+In far, near order denote its blocks by \(D,U,V,S\).
+Thus \(S=I-2i\Lambda^{1/2}R\Lambda^{1/2}\).
+Put
+\[
+ T=I-D^*D=V^*V,\qquad \widetilde T=I-DD^*=UU^*,\quad g=\operatorname{Tr}T .
+\]
+The full scattering matrix is symmetric in the real class, in particular \(V=U^t\). Schur complementation, with \(\gamma=-1/(2is)\), gives
+\[
+ D'=D+\gamma U\Delta V,\quad U'=UL,\quad V'=\widehat L V,\quad
+ S'=I-2i\Lambda^{1/2}R'\Lambda^{1/2}.
+ \tag{2.1}\label{eq:2.1}
+\]
+Indeed the old inverse changes by its old near column times \(\Delta_0\) times its old near row. The new cross inverse has the factor \(KG_{12}\) on the right. This gives both scalings in \eqref{eq:2.1}.
+
+For later use define
+\[
+ A_{ij}=|R_{ij}|^2,\qquad A^{+}_{ij}=R_{ij}R_{ji}.
+\]
+The letter \(A\) without a subscript here describes squared moduli, including in the complex class. If \(\max|\operatorname{dg} R-a|\le e\), then
+\[
+ A h,\ A^t h\le{\bf1}+O(e),\qquad
+ {\bf1}-Ah=\Im(\operatorname{dg}R-a)/s+
+       \operatorname{dg}(I-SS^*)/(4s^2 h).
+ \tag{2.2}\label{eq:2.2}
+\]
+The column identity uses \(I-S^*S\). In particular the absolute deficits sum to \(O(de+g)\). Also \(|A^+|h\le{\bf1}+O(e)\) by Cauchy--Schwarz and \(A_{ii},|A^+_{ii}|\ge1-O(e)\). Division of vectors is componentwise.
+
+\section{A uniform layer estimate}
+
+\paragraph{Geometry of the last step.} We need a single estimate that applies to an ordinary layer, the initial bond and the terminal experiment.
+In the terminal experiment the two old ports are the outermost two cells of a segment of length \(3d+q,\ 0\le q<d\).
+In the scalar model keep a central interval of length \(m=\lfloor c_*d\rfloor\), with \(c_*>0\) small enough that every pair in it belongs to the core.
+In the block model \(q=0\) and keep the central block, \(m=d\).
+Denote the reserved variance submatrix by \(C_*\), \(v=C_*{\bf1}\), with entries of \(v\) bounded below.
+The bottom is the reserved interval with lead \(-E I-a[v]\), with its internal entries still withheld.
+The top includes both old ports and all intervening nonreserved sites.
+Use \(X\) from the joint old two-port Schur complement, extended by zero.
+For the extra top sites set \(h=1\) in \(K\), so \(R=aI\) there.
+On old ports take the corresponding respective \(h\)'s.
+Generate every other missing edge of the segment, including top-to-top edges over the reserved interval.
+The fresh variance matrix in this experiment is denoted by \(\mathcal V\), as it is in the other experiments.
+It has zero bottom square.
+For an ordinary step it is \(\left(\begin{smallmatrix} C&B\\ B^t&0\end{smallmatrix}\right)\).
+The initial experiment has just the two off-diagonal rectangles.
+
+Let \(D_*\) be the deterministic part of the inverse argument and \(H_*\) the fresh random part. Put
+\[
+ {\cal S}[Y]=[\mathcal V\operatorname{dg}Y],\qquad
+ M^0=(D_*-{\cal S}[aI])^{-1}=\operatorname{diag}(R,aI).
+\]
+For the initial pair \(M^0=aI\) throughout.
+This identity uses the full nominal row sum, even when the actual diagonal variance differs.
+In the terminal experiment the top row sums are \(h\), the bottom row sums \(1-v\).
+The terminal \(X\) is Hermitian.
+The results below require only \(e\) sufficiently small.
+Define
+\[
+ u=\|\mathcal V\operatorname{dg}(M^0-aI)\|_\infty .
+\]
+
+\subsection{A stability and gap argument}
+
+Write \(\mathcal A=|M^0|^{\circ2}\) for entrywise squared moduli.
+The powers of \(\mathcal A\mathcal V\) and \(\mathcal A^t\mathcal V\) decay uniformly geometrically in sup norm.
+Indeed the row sums are at most \(1+O(e)\), by \eqref{eq:2.2}, with fixed loss on the bottom.
+Each top site can reach the bottom in a bounded number of steps with probability weight bounded below, using only diagonal entries of \(\mathcal A\) and core edges.
+For the terminal segment use a path to the centre on the same side, ending in the reserved interval.
+
+For the initial pair both rows have loss.
+Expand a fixed power and take \(e\) small.
+The same bound holds for the matrix of absolute products \(|M^0_{ij}M^0_{ji}|\) times \(\mathcal V\), and with reversed multiplication by moving the two end factors outside the power.
+These statements apply to combinations of the two signs \(M^0,(M^0)^*\).
+
+In particular the diagonal fixed point for \((D_*-{\cal S}[M])^{-1}=M\) exists within \(O(u)\) in operator norm of \(M^0\).
+Expand in the shift of the self-energy from \({\cal S}[aI]\).
+The derivative on diagonal shifts is the matrix \(\mathcal V(M^0_{ij}M^0_{ji})_{ij}\), with bounded inverse of identity minus this matrix, and the quadratic remainder is uniformly Lipschitz with constant \(O(r)\) on a ball of radius \(r\).
+This proves the assertion by iteration of the linearized inverse.
+No inverse bound depends on \(\|X\|\).
+
+We give a gap proof because single-bond lower bounds for directions of an arbitrary small-singular-value space are unavailable for triangular bonds.
+Hermitize \(D_*+H_*\) as a self-adjoint off-diagonal matrix with this upper-right block and its adjoint below.
+Denote its deterministic part by \(D_{\rm h}\) and the covariance map of its centered part by \({\cal L}\).
+Truncate the entries at \(d^{-2/5}\) and recenter.
+All changes except the discarded event are smaller than every inverse power in deterministic norm or covariance error.
+On each block the covariance uses the input block with both block labels flipped, acted on by \({\cal S}\) plus a map of operator-to-operator norm \(O(\log d/d)\).
+Indeed
+\[
+ \mathbb E H_*YH_*={\cal S}[Y]
+       +{\bf1}_{\beta=1}\mathcal V\circ Y^t
+       +[\delta_i Y_{ii}],\qquad |\delta_i|\le C/d ,
+ \tag{3.1}\label{eq:3.1}
+\]
+up to the truncation errors. Use \S2 for the Schur multiplier. The exact covariance map is completely positive.
+
+For clarity, the free comparison has a fixed gap around zero. Its matrix Cauchy transform with the convention \((H_{\rm h}-z)^{-1}\) solves
+\[
+                 M_{\rm h}=(D_{\rm h}-z-{\cal L}[M_{\rm h}])^{-1}.
+\]
+This follows by expansion at infinity and the noncrossing pair recursion for a free semicircular family, then analytic continuation.
+At zero for the leading map the solution is the off-diagonal matrix with blocks \(M^*,M\) in upper and lower order.
+The derivative \(Y\mapsto M_{\rm h}{\cal L}[Y]M_{\rm h}\) for that leading map has geometrically decaying powers in operator norm.
+After the first application track only four vectors of diagonals, using exactly the row estimates above for \(M\) in place of \(M^0\).
+The first and last full matrix factors are uniformly bounded.
+The small perturbation in \eqref{eq:3.1} preserves the inverse and the geometric bound, by taking a fixed contracting power.
+The implicit equation therefore gives a bounded analytic branch on a fixed disk, Hermitian on its real diameter.
+At zero its derivative in \(z\) is
+\[
+ \sum_{k\ge0}(Y\mapsto M_{\rm h}{\cal L}[Y]M_{\rm h})^k(M_{\rm h}^2)>0
+\]
+using the exact perturbed solution.
+Thus for each dimension this branch has positive imaginary part just above zero.
+Such a solution is unique.
+For two solutions put \(Y_i=\Im z\,I+{\cal L}[\Im M_i]\).
+The difference equation for \(B={\cal L}[M_1-M_2]\) is \(B={\cal L}[M_1 B M_2]\).
+In the norm \(\|Y_1^{-1/2} B Y_2^{-1/2}\|\) it contracts strictly by complete positivity, since \({\cal L}[M_iY_iM_i^*]={\cal L}[M_i^*Y_iM_i]=Y_i-\Im z\,I\).
+Apply the map to the positive two-by-two block test for the norm.
+This identifies the branch throughout the upper half-disk.
+Stieltjes inversion and faithfulness of the free trace now give the gap.
+
+We use the following consequence of the spectral inclusion theorem of Brailovskaya and van Handel~\cite[Theorem~2.16]{BvH}.
+For a self-adjoint sum in dimension \(O(d)\) with arbitrary deterministic part, compare with the free semicircular model of the same mean and covariance.
+If the independent centered summands have norms \(O(d^{-2/5})\), the norm of the sum of their second moments is bounded, and the covariance of the vectorized sum has norm \(O(d^{-1})\), the spectrum is contained in an \(o(1)\)-neighbourhood of the free spectrum with overwhelming probability.
+The inclusion is one-sided and its error is independent of the norm of the deterministic part.
+This uniformity matters for the Schur complement \(X\).
+
+In the truncated hermitization the variance norm parameter is \(O(1)\) by the row sums.
+The covariance square-root norm is \(O(d^{-1/2})\) since each independent entry occurs a bounded number of times.
+The summand bound is \(O(d^{-2/5})\).
+Taking the tail parameter a sufficiently large multiple of \(\log d\) gives the inclusion.
+This also gives the usual bounded norm of the centered blocks, by application with zero deterministic part (the free norm is at most twice the variance parameter by the pairing expansion).
+We obtain
+\[
+ \|G\|+\|KG_{1*}\|+\|G_{*1}K\|+\|\Delta_0\|\le C.
+ \tag{3.2}\label{eq:3.2}
+\]
+For the weights use the top row and column equations.
+For example \(KG_{1*}\) is the top identity row plus a bounded block row times \(G\).
+Subtract \(K\) before using the other weight.
+This works for a common port and also for zero rows of a bond.
+
+\subsection{Conditional concentration and the cumulant count}
+
+Let \(\mathscr F_j\) contain the old data just before a fresh step and let \(\Omega_j\) be its good event in \eqref{eq:3.2}, including the entry cutoff. We use the unnormalized killed expectation
+\[
+ \Ek_j Y=\mathbb E[{\bf1}_{\Omega_j}Y\mid\mathscr F_j].
+\]
+Here the product is defined by extension by zero from \(\Omega_j\).
+In particular we kill the entire difference \(KG_{11}K-K\).
+Killing the first term alone would introduce a multiple of \(K\) for which we have no uniform estimate.
+A failure stops the path.
+In moment computations we center the zero extensions under the ordinary conditional probability.
+
+The following estimates are conditional on the old input.
+For bounded-length words in the inverses with deterministic bounded insertions and the indicated exterior weights, centered bilinears on unit vectors have \(L^p\) norm \(O_p(d^{-1/2})\).
+A centered unnormalized trace with a test of norm at most one and Hilbert--Schmidt norm \(\sqrt k\), \(1\le k\le O(d)\), has \(L^p\) norm \(O_p(\sqrt{k/d})\).
+Here \(O_p\) in a moment estimate means a constant depending on that moment, in contrast to the probability notation \(O_{\mathbb P}\).
+The weights are exterior to an inverse, with both weights on the same inverse allowed in the subtracted difference.
+
+\paragraph{Endpoint estimates.} For a real component \(F\), let \(F_i\) zero the \(i\)-th independent variable (both real coordinates if complex), denoted by \(\zeta_i\). Write \(r_0=d^{-1/2}\) or \(\sqrt{k/d}\). On good samples
+\[
+ |F-F_i|\le C(|\zeta_i|L_i+|\zeta_i|^2 H_i),\qquad
+ \sum_i L_i^2\le C d r_0^2,\quad \sum_i H_i^2\le C d^2r_0^2.
+\]
+For first derivatives insert a matrix unit by \(\partial G=-G(\partial H_*)G\).
+The two components at the ends then have distinct indices off the diagonal.
+For higher derivatives both can use either index, with bounded internal factors.
+For \(L_i\) sum the absolute endpoint products over all single cuts and both orientations.
+For \(H_i\) take the union over all pairs of first and last cuts, including coincident cuts.
+Use the exterior subwords on either side and allow each free endpoint independently to take either index of the atom.
+Sum the absolute products in this finite family.
+Further insertions change only bounded middle factors or move the outer cuts to another pair already in the family.
+For traces the joined ends form a matrix with Hilbert--Schmidt norm \(O(\sqrt k)\).
+A diagonal entry can occur \(O(d)\) times in the second sum.
+This proves the two inequalities, including words with weights since every inserted unit separates the end weights.
+
+Neumann expansion at the zeroed sample gives the same bound with zeroed envelopes.
+Expanding in the reverse direction as well, a change in any exterior subword carries a factor \(O(|\zeta_i|)\) times a product in the enlarged family.
+Thus the zeroed \(H_i^0\) and \(H_i\) are comparable and \(L_i^0\le C(L_i+|\zeta_i|H_i^0)\).
+Enlarge the norm cutoff for the zeroed samples by a constant.
+Contributions of exceptions are smaller than any specified power by \eqref{eq:3.2}, the moment bounds and \(|\zeta_i|\le d^{-2/5}\) off negligible sets.
+This convention applies to all the following finite Taylor expansions.
+
+By independence of each zeroed envelope from its own atom, \(\sum\mathbb E (H_i^0)^2\le C d^2r_0^2\) and then \(\sum\mathbb E(L_i^0)^2\le C d r_0^2\).
+Efron--Stein proves the second moment estimate.
+For dyadic \(p\ge4\) apply it to \(Z_1^{p/2}\), \(Z_1=|F-\mathbb E F|\).
+This costs, in addition to \((\mathbb E Z_1^{p/2})^2\),
+\[
+ C_p\sum_i\mathbb E\left[|F_i-\mathbb E F|^{p-2}|F-F_i|^2+|F-F_i|^p\right].
+\]
+Conditioning on all other variables gives weights \(d^{-1}(L_i^0)^2+d^{-2}(H_i^0)^2\) in the first sum. Replace the first absolute value by \(Z_1+|F-F_i|\). In the \(Z_1\) term use the full-sample envelopes above.
+
+For the additional \(d^{-1}|\zeta_i|^2(H_i^0)^2 Z_1^{p-2}\), first return to \(|F_i-\mathbb E F|+|F-F_i|\), average \(\zeta_i\), and then use \(H_i^0\le C H_i\) after restoring \(Z_1\).
+All pure difference terms sum to \(O_p(r_0^p)\) by the expected envelope sums and \(d^{-1/2}L_i^0+d^{-1}H_i^0\le C r_0\).
+The remaining term is \(O_p(r_0^2\mathbb E Z_1^{p-2})\).
+This proves the estimates by induction and Hölder.
+
+\paragraph{Counting the internal entries.} Let \(P\) be an identity or a right exterior weight. For \(H_*GP\), a cumulant of order \(r\) acts by \emph{\(r-1\) derivatives}. After the initial \(i\to j\), its chains are
+\[
+ G_{j u_1}G_{v_1u_2}\cdots G_{v_{r-2}u_{r-1}}(GP)_{v_{r-1},:},
+ \qquad (u_b,v_b)\in\{(i,j),(j,i)\}.
+ \tag{3.3}\label{eq:3.3}
+\]
+There are \(r-1\) internal entries before the terminal row, \(r\) inverse factors in all.
+Coefficients are \(O_r(d^{-r/2})\).
+For terminal \(j\) the coefficient matrix has Hilbert--Schmidt norm \(O(d^{1-r/2})\).
+For terminal \(i\) each diagonal coefficient is \(O(d^{1-r/2})\), improved at order three to \(O(d^{-1})\) since the chains then contain \(G_{ji}G_{jj}\) or \(G_{jj}G_{ij}\), whose absolute sums over \(j\) are \(O(\sqrt d)\).
+The other two products are \(G_{ji}^2,G_{jj}G_{ii}\).
+At order four the all-diagonal chain ends at \(i\).
+A single diagonal variable has no sum.
+Thus the entire order-three and higher error is \(O(d^{-1/2})\) in \emph{unnormalized} Hilbert--Schmidt norm.
+This calculation takes place at one common sample before expectation.
+Taylor expansion through order eight at the zeroed variable and re-expansion at the full one gives the cumulant formula with negligible remainder here, since even the bound \(O(d^2 d^{-9/2})\) on summed scalar remainders suffices.
+This argument uses joint real-coordinate cumulants, allowing arbitrary mixed higher moments.
+In a longer word use \(r-1\) insertions distributed among its inverses.
+For an operator error \(O(d^{-1/2})\), summing the two bounded-vector endpoints in absolute value costs \(O(d)\), including when both use the same index.
+The intermediate words are bounded.
+Truncations in these computations use the algebraic derivatives on good samples, justified by the zeroed expansions, with no derivatives of indicator functions.
+
+\subsection{Means and products}
+
+Put \(\bar G=\Ek_j G\) for the unweighted inverse and \(M=(D_*-{\cal S}[\bar G])^{-1}\). For admissible exterior weights \(P_l,P_r\) we have
+\[
+ \|\Ek_j[P_l(G-M)P_r]\|_2\le C d^{-1/2},\qquad
+ \|{\cal S}[\bar G-aI]\|\le C(u+d^{-1}).
+ \tag{3.4}\label{eq:3.4}
+\]
+We first justify the branch.
+The mean hermitized resolvent on the good event differs from the free one by \(o(1)\) in operator norm at zero.
+For fixed imaginary part sufficiently large this follows from the row equation, \eqref{eq:3.3} with block labels, and the trace concentration above.
+In more detail expand the random part times the resolvent, keeping its second cumulant as minus the covariance map applied to the resolvent times the resolvent.
+The diagonal traces in the leading map separate with \(O_\prec(1/d)\) error and the other map has norm \(O(\log d/d)\).
+The error is \(o(1)\) in operator norm.
+Multiply by the deterministic inverse with this mean self-energy, of norm at most \(1/\Im z\).
+The fixed point is contracting there.
+This step may first use the uncut resolvent at positive height.
+
+The cut and free transforms are uniformly bounded on compact subsets of the union of the upper half-plane and a common disk around zero, by the gap proof.
+Apply normal families and the identity theorem to scalar bilinears on arbitrary sequences of deterministic unit vectors.
+This proves the claimed operator convergence.
+The implicit branch in \S3.1 therefore applies to the actual means.
+
+Use the identity on the good event
+\[
+ P_l(G-M)P_r=-P_lM(H_*+{\cal S}[\bar G])G P_r .
+\]
+The factors \(P_l M,G P_r\) are bounded by the shifted top equations.
+No bad-event probability multiplies a bare \(K\).
+The second cumulant gives \(-{\cal S}[G]G P_r\) and the two smaller terms from \eqref{eq:3.1} with a minus sign.
+Each smaller term costs \(O(d^{-1/2})\) in Hilbert--Schmidt norm by entrywise multiplication.
+The covariance after centering \({\cal S}[G]\) costs \(O(d^{-3/2}\log d)\) in operator norm.
+Indeed separate the kernel as in \S2, center the normalized trace in each summand and pair it with a centered unit bilinear.
+Equation \eqref{eq:3.3} finishes the first bound.
+Acting on its diagonal by \(\mathcal V\) costs \(O(1/d)\) by Cauchy--Schwarz.
+The stable self-energy equation gives the second bound.
+This also proves \(\|P_l(M-M^0)P_r\|\le C(u+d^{-1})\).
+
+For signs \(\alpha,\beta'\) use \(G_+=G,\ G_-=G^*\), and likewise for \(K,M^0\).
+For a fixed bounded insertion \(J\) the conditional mean of \(G_{\beta'}JG_\alpha\), including matching exterior weights, equals the corresponding weighted form of
+\[
+ B_J=M_{\beta'}^0(J+{\cal S}[B_J])M_\alpha^0
+ \tag{3.5}\label{eq:3.5}
+\]
+up to \(O_{\rm op}(d^{-1/2}+u)\|J\|\).
+Multiply by \(D_{*,\beta'}\) on the left.
+The two variance derivatives give minus \({\cal S}[G_{\beta'}]G_{\beta'}JG_\alpha\) and minus \({\cal S}[G_{\beta'}JG_\alpha]G_\alpha\), plus the small maps of \eqref{eq:3.1}.
+Use the longer-word count, separate normalized traces, then solve first for unweighted diagonals by \S3.1.
+Reinsert exterior weights after solving.
+This derivation uses no commutation of \(X\) with a diagonal variance.
+In particular \(\Ek_j L,\Ek_j\widehat L=O_{\rm op}(d^{-1/2})\) by the block structure of \(M\).
+
+Here is another consequence used in the real case. For two diagonal bottom insertions \(J_1,J_2\), the mean of \(G J_1 G J_2 G\) is, up to the same error for unit insertions,
+\[
+ M^0(J_1+{\cal S}[B_{J_1}])M^0(J_2+{\cal S}[B_{J_2}])M^0+
+ M^0{\cal S}[B_{12}]M^0 ,
+ \tag{3.6}\label{eq:3.6}
+\]
+where \(B_{12}\) is the full expression on the right, and both signs are plus.
+Indeed the three variance derivatives cut after the first, second and third inverse respectively, giving this equation by \eqref{eq:3.5}.
+In its top compression weighted by \(K\) on both ends, the resulting terms are a diagonal plus a diagonal times \(R\) times a diagonal.
+Every one of those diagonal vectors has bounded BV norm, since all top inputs to the diagonals pass through \(\mathcal V\).
+This assertion applies even to arbitrary bounded bottom insertions which are diagonal.
+
+\subsection{Longitudinal stability}
+
+For an ordinary step write
+\[
+ H_z=C+zBB^t,\quad
+ P_+=a^2(I-H_{a^2} A^+)^{-1}B,\qquad
+ P_A=(I-H_1 A)^{-1} B .
+\]
+Matrices with \(A^t\) are allowed as well.
+All displayed resolvents have uniformly summable absolute Neumann majorants by \S3.1 or elimination of the bottom.
+In detail \(H_1 A h\le h-Bh+O(e)\), and a fixed power loses a constant by core paths to the right edge using \(A_{ii}\ge1-O(e)\).
+The same proof works for \(|A^+|\).
+Consequently
+\[
+ P_A h\le h+O(e),\qquad |P_+|h\le (1-c)h .
+ \tag{3.7}\label{eq:3.7}
+\]
+For the strict bound use \(\bar H=|C+a^2 BB^t|\).
+On a right-edge square both summands before the phase have entries at least \(c/d\), so \(H_1-\bar H\) has row sums bounded below there, as \(a^2\ne1\).
+Thus \(h-\bar H|A^+|h-Bh\) has a fixed surplus there and is at least \(-O(e)\) elsewhere, using \(|A^+|h\le1+O(e)\) and the diagonal lower bound.
+Propagate by \(\sum(\bar H|A^+|)^k\).
+Some entries may vanish by cancellation in \(\bar H\).
+One can quantify the loss even in this case.
+Put \(Q=H_1|A^+|,\ \bar Q=\bar H|A^+|\).
+In \(h-(I-\bar Q)^{-1}Bh\), a lost edge already contributes its loss with the remaining weight \(h\).
+The sum \(\sum_{k=0}^{m-1}\bar Q^k(Q-\bar Q)h\) dominates \( (Q^m-\bar Q^m)h-O_m(e)\) by telescoping.
+Equivalently, follow the core paths using the smaller edges until their first loss.
+Along any path of a fixed length the product of the relative edge retentions plus the sum of first-loss probabilities is one.
+A fixed positive \(Q\)-mass reaches the surplus square in a fixed number of steps.
+Either a fixed fraction is lost along the way or \(\bar Q\) reaches that square with fixed mass.
+This proves \eqref{eq:3.7} for small \(e\).
+All these matrices \(P\) have entries \(O(1/d)\).
+They send bounded vectors to bounded BV vectors by their leftmost variance factors.
+
+Let \(\epsilon=\operatorname{dg}R-a\), \(u=\max(\|C\epsilon\|_\infty,\|B^t\epsilon\|_\infty)\) for an ordinary step. Taylor expansion of \eqref{eq:3.4} gives
+\[
+ \operatorname{dg}R'-a=P_+^t\epsilon+\zeta+O_\infty(u^2),\qquad
+ \|\zeta\|_\infty\prec d^{-1/2},\quad
+ \Big|\sum_{i\in I}\zeta_i\Big|\prec\sqrt{|I|/d}
+ \tag{3.8}\label{eq:3.8}
+\]
+for intervals \(I\).
+In this expression the \(O_\infty(u^2)\) includes the nonlinear deterministic error only.
+To see the linear term, the top diagonal response \(x\) solves \(x=\epsilon+A^+H_{a^2}x\), and the bottom response is \(a^2 B^t x\).
+Symmetry of \(A^+\) gives the transpose.
+The centered trace estimate with projection \(I\) and \eqref{eq:3.4} give the two bounds on \(\zeta\), including the propagated mean residual, which is \(O(1/d)\) per component after one variance multiplication.
+Moreover \(P_+^t\zeta_{\rm old}\) has sup norm \(\prec1/d\) even with current random coefficients, because \(C\zeta_{\rm old},B^t\zeta_{\rm old}\) have this size by partial summation before applying the bounded remaining operators.
+
+Thus along \(O(d)\) steps from the initial bond we have simultaneously
+\[
+ e\prec d^{-1/2},\quad u\prec d^{-1},\qquad
+ \left|\sum_{i\in I}\epsilon_i\right|\prec\sqrt{|I|/d}.
+ \tag{3.9}\label{eq:3.9}
+\]
+Indeed subtract each current \(\zeta\), and iterate on the rest in \(d^{-1}\sum h_i|x_i|\), contracted by \eqref{eq:3.7}.
+Its sup norm after one application is controlled by the previous normalized norm since entries are \(O(1/d)\).
+Stop at \(u>d^{-3/4}\) or a fixed small \(e\).
+The squared errors up to that time are \(O(d^{-3/2})\), and a polynomial union bound in \eqref{eq:3.8} precludes exit.
+The initial pair satisfies the noise estimates by \eqref{eq:3.4}.
+This proves \eqref{eq:3.9} also in reverse.
+In particular after an ordinary step \(R\) is \(aI+O_\prec(d^{-1/2})\) in any polynomial list of unit bilinears chosen before the step.
+Initial data changed by bounded nuclear norm with small individual diagonal changes are discussed in \S8.
+
+\section{The conditional drift and covariance}
+
+We give the estimates for the full matrix of far rows and columns and also for fixed collections \(U_0,V_0\) transported as \(U_0'=U_0 L,\ V_0'=\widehat L V_0\).
+At the end of an ordinary step each vector component and each projection on a prescribed unit vector is \(\prec d^{-1/2}\) times the previous length by \eqref{eq:3.4} and concentration.
+This includes the singular vectors of all deterministic coefficient matrices below.
+In these assertions the combinations of rows or columns must be fixed \emph{before} that step.
+Write \(\mathbb E_j\) for ordinary conditioning on \(\mathscr F_j\).
+We retain \(\Ek_j\) for the killed mean of a layer word.
+
+\subsection{Decomposition of the conditional mean}
+
+Suppress the flanking \([h]^{-1/2}\)'s for \(\Delta_0\). The top row identity is
+\[
+ \Delta_0=-[(H_*+{\cal S}[aI])G]_{11} K .
+\]
+Its conditional mean, on ordinary histories satisfying \eqref{eq:3.9}, has the following decomposition. All lists of matrices may depend on the layer. A bounded number of terms of the same type is harmless.
+\begin{itemize}
+\item A diagonal \([w]\) with \(\|w\|_\infty\prec1/d\). It is the top self-energy shift \(\mathcal V\operatorname{dg}(\bar G-aI)\). For sites at distance \(q\) in a cell,
+\[
+                       |w_i-w_{i+q}|\prec d^{-1}\sqrt{q/d}.
+ \tag{4.1}\label{eq:4.1}
+\]
+\item A deterministic bounded diagonal times \(1/d\), including the fourth cumulant and the variance adjustment on the diagonal.
+\item \(d^{-3/2}C_3\) for deterministic bounded-entry matrices, and \(d^{-3/2}\) times matrices of the forms \(A_1 C_3,\ C_3 A_2,\ A_1 C_3 A_2\) with \(\|A_i\|\prec d^{-1/2}\).
+\item In the real class only, \(1/d\) times sums of \([f]R[g_0]\), with bounded deterministic \(f\), and \(g_0\) either bounded deterministic or in a bounded BV ball, and total absolute coefficients \(O(\log d)\).
+\item An operator remainder \(\prec d^{-3/2}\).
+\end{itemize}
+
+Here are details.
+The leading second moment term gives \([w]\Ek_j G_{11}K\), plus the small trace covariance from \S3.3.
+The right factor differs from identity by \(O_\prec(d^{-1/2})\).
+To see \eqref{eq:4.1}, the mean diagonal in \eqref{eq:3.4} minus \(a\) consists of the old \(\epsilon\) on top, a sup error \(\prec d^{-1}\) from the shift, and a vector of Euclidean norm \(O(d^{-1/2})\).
+
+The last two terms give \eqref{eq:4.1} by the row difference bounds of \S2 and Cauchy--Schwarz.
+For the old term express the displacement kernel as a sum of interval indicators with total coefficient \(O(1/d)\).
+Shifting an interval by \(q\) costs two interval sums of length at most \(q\) by \eqref{eq:3.9}, extending by zero.
+This also works across the top and bottom restrictions.
+
+For the real transpose contribution use \(G^t=G\), so the term is \(\Ek_j(\mathcal V\circ G)G_{*1}K\) on top.
+Apply the separable expansion in \S2 followed by \eqref{eq:3.5} with a diagonal insertion.
+The leading terms are precisely \([f]R[g_0]\) as above.
+The extra diagonal in \eqref{eq:3.1} uses \(G_{ii}=a+O_\prec(d^{-1/2})\) and \eqref{eq:3.4}, with the diagonal error interpreted before taking conditional expectation.
+This accounts also for a missing or doubled real diagonal.
+
+For order three use \eqref{eq:3.3}.
+The \(G_{ji}^2\) matrix has bounded absolute row and column sums before scaling.
+For chains ending at \(i\), replace \(G_{jj}\) by \(a\) at cost \(\prec1\) after the absolute sum against \(|G_{ij}|\) or \(|G_{ji}|\).
+The remaining linear row or column sum with deterministic bounded coefficients has size \(\prec1\).
+Its centered part follows by concentration with vector lengths \(1,O(\sqrt d)\).
+Its mean follows by \eqref{eq:3.4} and the preceding step's bilinear estimate on \(R\) with the diagonal omitted.
+The diagonal single-variable costs \(O(d^{-3/2})\).
+
+The dense term before scaling is the conditional expectation of
+\[
+                 [\operatorname{dg}G] C_3 [\operatorname{dg}G] G_{*1}K
+\]
+with rectangular restrictions.
+Replace the two mean diagonals by \(aI\) and the last mean by the top inclusion, retaining their \(O_\prec(d^{-1/2})\) operator corrections in the listed forms.
+A centered right diagonal times the centered last matrix has expected product of norm \(O(d^{-1/2})\), as one sees by applying rowwise Cauchy--Schwarz and summing squared row bounds on a unit input.
+This yields a right correction.
+For a centered left diagonal acting on a unit test the mean square is \(O(1/d)\), while \(\Ek_j\|C_3 [m]Y\|^2\le C\|C_3\|_2^2/d=O(d)\) for a bounded deterministic diagonal and a centered last vector \(Y\), by bilinear concentration.
+Thus this pairing costs \(O(1)\).
+Two centered diagonals cost \(\prec1\) by the maximum bounds and \(\|C_3\|=O(d)\).
+
+At order four only the alternating chain has all internal entries diagonal.
+Replace those entries by \(a\) and the last mean by the inclusion to get the deterministic diagonal.
+All other chains have an off-diagonal entry, so the absolute row and column sums before scaling are \(O(\sqrt d)\) for the coefficient matrix, using the row sum only for a diagonal coefficient.
+Orders at least five cost \(O_{\rm op}(d^{-3/2})\).
+These arguments prove the decomposition.
+
+In particular \(\|\Ek_j\Delta\|\prec d^{-1/2}\), and when sandwiched using a preceding ordinary step the mean has Hilbert--Schmidt norm and absolute trace against any bounded coefficient at most
+\[
+               O_\prec(d^{-1})\,p_U p_V,
+ \tag{4.2}\label{eq:4.2}
+\]
+where \(p_U,p_V\) can be taken as the maxima of the current and preceding Hilbert--Schmidt lengths.
+Indeed the nuclear norm is so bounded.
+For the deterministic dense matrix use \(\|U_0 C_3\|_2\prec \sqrt d\,p_U\) by the deterministic singular vectors.
+For a left correction use the corresponding bound on \(C_3 V_0\).
+Deterministic end weights are incorporated throughout.
+A first step from arbitrary directions can use the crude \(O_\prec(d^{-1/2})\) bound by \eqref{eq:3.4}.
+
+\subsection{Cancellation of the residual drift}
+
+\paragraph{Choice of tests.}
+Index steps by the data they reveal.
+Thus \(\mathscr F_j\) contains the layers strictly before \(j\), the cut, and the independent auxiliary choices already made.
+For a stretch \(j_0,\ldots,j_1\), the initial list of dense tests \(J\), the far linear combinations and any frozen coefficients are \(\mathscr F_{j_0}\)-measurable.
+We condition on this field before deriving simultaneous bounds.
+A dense test selected from the last transport itself is inadmissible.
+At step \(j\) we first test the deterministic prefixes \(1_{[1,r]}\) and, for a two-function insertion, every pair \(1_{[1,r]},1_{[1,s]}\).
+These tests are available before the draw, as are any fixed members of the initial list paired with one prefix.
+Only after intersecting the resulting events do we apply summation by parts to one or both inputs.
+The resulting inequalities hold pathwise for both BV inputs, even when their coefficients depend on later layers of the stretch.
+
+For transported pairs test \(U_0 J V_0\) in Hilbert--Schmidt norm or by \(\operatorname{Tr}F U_0 J V_0\), for \(\|F\|\le C\).
+Take \(F\) fixed or a fixed word in \(D,D^*\) and bounded fixed matrices.
+On a stretch of \(C_1\log d\) ordinary steps write \(p_U,p_V\) now for the largest respective lengths on that stretch, and suppose \(\|F_j-F_{j-1}\|_2\prec d^{-1/2+\xi}\) with \(0\le\xi<1/10\).
+In the matrix test take \(\xi=0\).
+Bounds below are homogeneous in \(p_U p_V\).
+In a scalar trace freeze \(F\) one step back, paying at most \(O_\prec(d^{-1/2+\xi})p_U p_V\|J\|\).
+Concentration for the frozen trace follows by nuclear decomposition of \(V_0 F U_0\).
+For the matrix apply bilinear concentration entrywise and sum the squared length factors.
+
+For a diagonal insertion \([f]\), \eqref{eq:3.5} shows that the same-sign one-step operator on test vectors is
+\[
+                 {\cal T}_+ f=[h]^{-1}P_+[h]f .
+\]
+Indeed the bottom response is \(a^2([h]f+B^t x)\), the top response \(x=A^+ y\), where \(y=Cx+B a^2([h]f+B^t x)\).
+The weighted top output is \([y/h]\).
+For a general deterministic insertion \(J\) the same output uses \(f=\operatorname{dg}J\).
+The error is \(\prec d^{-1/2}\|J\|\).
+The random operator \({\cal T}_+\) contracts sup norm by \eqref{eq:3.7} and sends the sup unit ball into a bounded BV ball.
+Thus after a sufficiently long logarithmic stretch
+\[
+         U_0 J V_0=O_\prec(d^{-1/2+\xi})p_U p_V\|J\|
+ \tag{4.3}\label{eq:4.3}
+\]
+in either test for any prescribed polynomial list, and uniformly for diagonal unit BV inputs.
+To justify iteration with random test vectors, first obtain simultaneous errors for all prefix indicators, then for the whole BV ball by partial summation.
+The image after \(k\ge1\) applications has BV norm \(O((1-c)^{k-1})\).
+Iterate these pathwise inequalities, bounding the last term by its sup norm.
+
+An arbitrary deterministic insertion uses this argument after just one step. A first transient at a restart uses \eqref{eq:4.2} or the crude estimate.
+
+For \([f]R[g_0]\) from the real term, go back one step, where \(R=G_{22}\).
+The new test uses three inverses as in \eqref{eq:3.6}, absorbing the fixed end weights.
+Its output consists of a bounded BV diagonal and bounded BV diagonals surrounding the preceding \(R\).
+To avoid iterating the latter with an uncontrolled constant, observe that in \eqref{eq:3.6} the two bottom-to-top self-energies each depend on a single insertion through \(P_+\).
+More explicitly, for the \emph{unscaled} insertion with the factors \([h]^{1/2}\) already on its ends, write it as
+\([h f]R[h g_0]\). After one ordinary step the term still containing the old \(R\) is
+\[
+ [h]^{-1/2}[P_+ h f]\,R_{\rm old}\,[P_+ h g_0][h]^{-1/2}
+   =[h]^{1/2}[{\cal T}_+ f]\,R_{\rm old}\,[{\cal T}_+ g_0][h]^{1/2}.
+\]
+Here \(P_+ h f\) denotes \(P_+([h]f)\).
+Thus both surviving vectors contract.
+The other output is a bounded BV diagonal with size bounded by the product of the two input sup norms.
+Errors are uniform for both BV balls by double partial summation over pairs of prefixes.
+For an initial deterministic vector use it as a fixed test on the first step.
+Summation over a logarithmic stretch, after the diagonal burn-in, proves \eqref{eq:4.3} for these insertions as well.
+
+Approximate \(d w\) in \eqref{eq:4.1} by a step vector on \(\lceil d^{1/4}\rceil\) consecutive intervals of comparable length, with sup error \(\prec d^{-1/8}\).
+Each interval is a deterministic test.
+Thus its drift after the factor \(1/d\) is \(\prec d^{-1-1/8}p_U p_V\).
+For \(C_3\) split at singular value \(d^{7/8}\).
+The high part has rank \(O(d^{1/4})\), nuclear norm \(O(d^{9/8})\), and costs \(\prec d^{1/8}p_U p_V\) before scaling by one-step isotropy on both sides.
+The low part costs \(\prec d^{3/8+\xi}p_U p_V\) by \eqref{eq:4.3}.
+The perturbations with one small factor cost \(\prec p_U p_V\) by using the other side's \(\sqrt d\) bound.
+With two use \(\|C_3\|=O(d)\).
+In summary, beyond the transient, for \(\xi\le1/32\) we have in both tests
+\[
+               U_0\,\Ek_j\Delta\, V_0
+                  =O_\prec(d^{-1-1/16})p_U p_V.
+ \tag{4.4}\label{eq:4.4}
+\]
+These estimates on a realized stretch also hold with lengths replaced by running suprema since the last restart.
+
+\subsection{Conditional quadratic terms}
+
+For the moment use the unscaled \(\Delta_0\). For \(\epsilon'=+,-\) let \(R_{\epsilon'}=R,R^*\) and define
+\[
+ A_{\epsilon',ij}=(R_{\epsilon'})_{ij}R_{ji},\quad
+ z_+=a^2,\ z_-=1,\qquad W_{\epsilon'}=(I-H_{z_{\epsilon'}} A_{\epsilon'})^{-1}H_{z_{\epsilon'}}.
+\]
+Thus \(A_-=A^t\) in this formula.
+For a pair of forms \(x^*\Delta_0 y,\ p^*\Delta_{0,\epsilon'} q\), with the second matrix \(\Delta_0\) or \(\Delta_0^*\), use bilinear covariance.
+Suppose their unit-scale end vectors obey the preceding-step component and deterministic singular-direction bounds.
+The answer, up to \(O_\prec(d^{-3/2})\), is
+\[
+ \sum_{i,k}\bar x_i q_i\,\bar p_k y_k (W_{\epsilon'})_{ki}
+  +{\bf1}_{\beta=1}\sum_{i,k}\bar x_i\bar p_i\, q_k y_k (W_{\epsilon'})_{ki}.
+ \tag{4.5}\label{eq:4.5}
+\]
+For arbitrary sizes multiply the error by all four preceding lengths (or adjacent maxima). End weights for \(\Delta\) divide each coefficient by \(h_i h_k\).
+
+Indeed expand the row identity in \S4.1 against the centered second form.
+The variance derivatives on the first inverse give \eqref{eq:3.1}.
+The trace and transpose terms paired with the centered second form cost \(O_\prec(d^{-3/2})\) by the normalized trace estimate and Schur bound, after removing the scalar shift, of size \(\prec1/d\).
+The derivative on the other form in the ordinary orientation gives a sum over \(i\) of
+\[
+ \bar x_i\,\Ek_j\left[
+ (G_{\epsilon'}K_{\epsilon'}q)_i
+ (p^* K_{\epsilon'} G_{\epsilon'}[\mathcal V_{i,:}]G K y)\right]
+\]
+with top embeddings understood.
+The last form has error \(\prec d^{-3/2}\) from \eqref{eq:3.5} and concentration.
+The first vector has bounded norm, and its mean differs from the embedded \(q\) by \(O_\prec(d^{-1/2})\) in norm.
+The weighted top diagonal response for the last factor solves \(w=H_{z_{\epsilon'}}e_i+H_{z_{\epsilon'}} A_{\epsilon'}w\) by bottom elimination.
+This yields the first sum.
+The other orientation in the real case is obtained by writing the second form transposed.
+A diagonal mismatch costs \(O_\prec(d^{-2})\) for these spread endpoints, by the four component bounds.
+
+For higher cumulants differentiating the second form there are four end components at the entry indices, each \(\prec d^{-1/2}\), by \eqref{eq:3.4} and concentration with the exterior weights.
+Summing \(O(d^2)\) terms suffices.
+Without such a derivative, the order-four and higher operator estimates already cost \(O(d^{-1})\) before centering the second form.
+At order three the sample matrix in the tested bilinear costs \(\prec d^{-1}\) too, by the terminal-row bounds and \(\|x^* C_3\|\prec\sqrt d\), replacing the left diagonal by \(aI\) up to \(\prec d^{-1/2}\) in sup norm.
+This proves \eqref{eq:4.5}.
+For unrestricted unit directions the centered covariance is always \(O(1/d)\) by \S3.2.
+
+\section{Entrance estimates before identification of the diffusion}
+
+For ordinary growth, the conditional mean of \(LL^*\) is
+\[
+                    [P_A h/h]+ O_{\rm op}(d^{-1/2}+u).
+ \tag{5.1}\label{eq:5.1}
+\]
+This is \eqref{eq:3.5} with opposite signs.
+For the reverse column use \(A^t\).
+The leading ratio is bounded above and below by positive constants, by core paths from every site to the right rectangle.
+Thus \(g'/g\) is bounded above and below off negligible events, by concentration applied to \(U LL^*U^*\) and the trace.
+The same holds for any transported row or column.
+Initially \(g\asymp d\) with overwhelming probability.
+Indeed the cross inverse is a boundedly invertible left and right factor times the fresh bond, whose squared Hilbert--Schmidt norm is comparable to \(d\) by independence and the rectangle.
+This also holds after any fixed number of ordinary steps.
+
+Put \(Z_1=U\Delta V\). The identity
+\[
+ g'-g=-2\Re(\gamma\operatorname{Tr}D^* Z_1)-|\gamma|^2\|Z_1\|_2^2
+\]
+gives, after the first ordinary step, on histories of overwhelming probability,
+\[
+ -C g^2/d-O_\prec(g/d)\ \le\ \mathbb E_j(g'-g)\
+        \le -c g^2/d+O_\prec(g/d),\qquad
+ \|g'-\mathbb E_jg'\|_{p\mid j}\le C_p g/\sqrt d .
+ \tag{5.2}\label{eq:5.2}
+\]
+For the linear term use \eqref{eq:4.2}.
+The quadratic lower bound follows from \eqref{eq:4.5} with opposite signs.
+All entries of \(W_-\) lie between \(c/d\) and \(C/d\) by core paths, \eqref{eq:2.2} and the summable majorant.
+The direct term sums to at least \(c g^2/d\).
+In the real case, writing \(u_i\) for the \(i\)-th column of \(U\), the exchanged term summed over far indices is a nonnegative weighted sum of \(|u_i^*u_k|^2\) by \(V=U^t\).
+The errors sum to \(\prec g^2 d^{-3/2}\) by adjacent comparability.
+The quadratic upper bound uses the bilinear estimates and \eqref{eq:4.2}.
+The fluctuation estimate follows directly from \eqref{eq:5.1} and \S3.2, with no width loss.
+
+\paragraph{The initial time interval.} We first allow a small power loss in the random profile errors.
+Set \(b_*=1/100\), \(j_*=\lceil d^{1-b_*}\rceil\).
+In the coarse estimates of \eqref{eq:5.2} take the losses smaller than \(b_*/4\).
+For integer \(p\), \(y_j=\mathbb E g_j^p\) obeys
+\[
+ y_{j+1}\le y_j-c_p y_j^{1+1/p}/d
+                 + C_p d^{-1+(p+1)b_*/4}.
+\]
+Expand around the conditional mean, use comparability for the power of its decrease, and absorb \(C_p d^{b_*/4}g^p\) by Young's inequality. Exceptional histories have arbitrary polynomial savings since \(g\le d\).
+
+When the negative term dominates, \(y^{-1/p}\) increases by at least \(c'_p/d\). Below the balance threshold enlarge it by a constant to bound subsequent values. Hence \(g_j\prec d^{b_*}\) simultaneously for \(j\ge j_*/2\).
+
+In the other direction stop at the first \(g\le K_0\) for a fixed \(K_0\ge1\).
+Before stopping the expected increase of \(\min(1/g,1/K_0)\) is at most \(C/d+C d^{b_*/4}/(K_0 d)\).
+Taylor-expand about the conditional mean on the comparability event and bound its complement by high moments.
+
+The probability of hitting by \(j_*\) tends to zero since \(j_*/d\le 2d^{-b_*}\).
+
+For \(j\ge j_*/2\), \(\|D'-D\|_2\prec d^{-1/2+b_*}\) by the bilinear bounds.
+Thus \eqref{eq:4.4} applies to the trace against \(D^*\) by \(j_*\), with \(p_U p_V\prec d^{b_*}\).
+The linear conditional mean is now \(O_\prec(d^{-1-1/16+b_*})=o(1/d)\), with a power saving.
+The quadratic term is still between constants times \(g^2/d\).
+Consequently the same power recursion from \(j_*\) holds with last term \(C_p/d\).
+The stopped reciprocal estimate now costs \(C/d+C/(K_0d)\).
+We have proved, for every fixed positive interval and every fixed \(p\),
+\[
+ \mathbb E g_{\lfloor td\rfloor}^p\le C_p(1+t^{-p})\quad(t\ge 2j_*/d),\qquad
+ \limsup_d\mathbb P\{\min_{j\le td} g_j\le K_0\}\le C(1+K_0)t .
+ \tag{5.3}\label{eq:5.3}
+\]
+The minimum includes the initial bond.
+In the stopping argument the limit \(d\to\infty\) is taken with \(K_0\) fixed.
+Bad histories in the reciprocal calculation cost arbitrarily small powers by the bounded stopped variable.
+Laws may be completed on the first failed step by freezing.
+Conditional errors for that step are negligible.
+The constants in the entrance estimate are independent of \(K_0\).
+
+\section{Identification of the rate}
+
+We work away from zero time, first with no new probe.
+On each compact positive-time interval \(g\prec1\) by \eqref{eq:5.3}.
+All estimates in this section also apply on ordinary stretches after a restart with \(g\prec1\), following a logarithmic transient.
+Inserting and deleting the finitely many transients costs \(o(1)\) in the diffusion estimates.
+
+\subsection{The deterministic matrix of squared responses}
+
+Consider the map
+\[
+ {\cal F}(A)= I+B^t A(I-H_1 A)^{-1} B,\qquad
+ {\cal F}(A)-{\cal F}(A')=P_{A^t}^{\,t}(A-A')P_{A'} .
+ \tag{6.1}\label{eq:6.1}
+\]
+The second identity follows by subtraction.
+For nonnegative \(A\) with \(Ah=A^th={\bf1},\ A_{ii}\ge1\), the map preserves these constraints.
+Indeed \(P_A h=h\), and \(h+B^t{\bf1}={\bf1}\).
+Moreover \(Q_A=[h]^{-1}P_A[h]\) is stochastic with every row dominating the same positive multiple of the uniform distribution on the first \(c d\) coordinates, by the core paths.
+Thus it reduces the oscillation \(\sup_{i,j}|f_i-f_j|\) by a factor at most \(1-c\), including for complex vectors.
+Start iteration at \([1/h]\).
+For any two starting matrices in this class, iterate the difference identity.
+Pair it on both sides with bounded vectors, writing them as \([h]f,[h]g_0\).
+The product of the \(Q\)'s makes their oscillations geometrically small.
+Constant components vanish against the starting difference.
+In the norm \(\sup_{\|f\|_\infty,\|g_0\|_\infty\le1}d^{-1}|f^t(A-A')g_0|\) the iterates are therefore Cauchy.
+There is a unique fixed point \(A_*\) in the class, symmetric and positive definite.
+
+To see positivity, on positive definite inputs the addition to identity is \(B^t(A^{-1}-H_1)^{-1}B\), positive semidefinite by the power bound in \S3.4. In particular \(I\le A_*\le C I\) in quadratic forms.
+
+For the actual \(A_j\), \eqref{eq:3.5} with bottom insertion \([f]\) gives
+\[
+ d^{-1}|v_0^t(A_{j+1}-{\cal F}(A_j))f|\prec d^{-1/2}
+ \tag{6.2}\label{eq:6.2}
+\]
+uniformly on bounded BV balls.
+Indeed \eqref{eq:3.5} gives this for the diagonal of \(G_{22}[f]G_{22}^*\), first for prefix inputs, then by partial summation.
+The analogous transpose estimate follows by testing or by reversed signs.
+At positive times the row and column deficits in \eqref{eq:2.2} have total absolute value \(\prec\sqrt d\).
+Hence
+\(\|P_{A_j}h-h\|_\infty+\|P_{A_j^t}h-h\|_\infty\prec d^{-1/2}\) by the leftmost smoothed deficit \(H_1(A_jh-1)\) and the bounded inverse. The same minorization still holds.
+
+Iterate \eqref{eq:6.1}--\eqref{eq:6.2} for \(C_1\log d\) steps, comparing to \(A_*\).
+All the successive tests stay bounded in sup and BV since each product has bounded sup norm and the last multiplication maps sup to BV.
+The errors sum to \(\prec d^{-1/2}\).
+In the initial difference the right test propagated by the deterministic \(Q_*\) is within \(d^{-2}\) of a constant after factoring out \(h\).
+The remaining constant costs only the normalized row deficit.
+We conclude
+\[
+ \sup_{\|f\|_{\rm BV},\|v_0\|_{\rm BV}\le1}
+       d^{-1}|v_0^t(A_j-A_*)f|\prec d^{-1/2}.
+ \tag{6.3}\label{eq:6.3}
+\]
+This is a weak estimate. It does not assert convergence of individual squared entries in relative error.
+
+In particular \(P_{A_j},P_{A_j^t}\) can be replaced by \(P_*=P_{A_*}\), and \(W_-\) by \(W_*=(I-H_1 A_*)^{-1}H_1\), with maximum entry error \(\prec d^{-3/2}\). For example
+\[
+ P_A-P_*=W_A(A-A_*)P_*,\qquad
+ W_A-W_*=W_A(A-A_*)W_*,\quad W_A=(I-H_1 A)^{-1}H_1 .
+\]
+Rows and columns of \(d W_A,d P_*\) have bounded BV norm.
+For \(W_A\) use \(W_A=H_1+H_1 A W_A=H_1+W_A A H_1\), the entry bound \(O(1/d)\) and bounded row and column sums of \(A\).
+For \(P_*=B+W_* A_* B\) use the same argument.
+The same BV bounds hold for \(d W_+\) without claiming a deterministic limit for it.
+
+\subsection{Distribution of the two transmitted directions}
+
+Let \(\pi\) be the stationary row probability of \(Q_*=[h]^{-1}P_*[h]\), unique by the common minorization. Entrywise on the far side, for bounded BV \(f\),
+\[
+ U[f]U^*=\pi(f)\widetilde T+\text{error},\qquad
+ V^*[f]V=\pi(f)T+\text{error}.
+ \tag{6.4}\label{eq:6.4}
+\]
+Here the error in a pair of rows is \(\prec d^{-1/2}\) times the product of their largest lengths on the preceding logarithmic stretch, and similarly for columns.
+Indeed the one-step response is \(Q_A f\) or \(Q_{A^t}f\), by \eqref{eq:3.5}, with the stated one-step error.
+Replace these by \(Q_* f\) using \eqref{eq:6.3}.
+Iterate on \(f-\pi(f)\), whose successive sup norms decay geometrically.
+Partial summation gives uniformity over BV balls.
+For any prescribed polynomial list of bounded deterministic \(f\) the first step gives a BV input and the same conclusion.
+For the constant input \eqref{eq:6.4} is exact.
+For same signs \(U[f]V\), the leading term vanishes by \eqref{eq:4.3}.
+The far combinations are \(\mathscr F_{j_0}\)-measurable as in \S4.2.
+When feedback changes the basis we begin a new stretch after this choice, with its own initial field.
+The sum of the squared maximal row lengths for a family obtained with a bounded matrix is at most a constant times the sum of \(g\)'s on the stretch, hence \(\prec1\).
+This avoids any choice of singular directions after observing the last step.
+
+In \eqref{eq:4.5}, fix one index and use \eqref{eq:6.4} on the other, since the rows or columns of \(dW_\pm/(h_i h_k)\) have bounded BV norm.
+The absolute sum of the remaining endpoint products is at most the product of their lengths.
+For the opposite signs apply \eqref{eq:6.4} again to the stationary average.
+For the same signs one vanishing pairing suffices.
+In the real class use \(V=U^t\).
+Consequently, in units \(dt=1/d\), the limiting differentials are
+\[
+ \begin{aligned}
+ dD_{ij}\,d\overline{D_{kl}}&=\kappa
+   \left(\widetilde T_{ik}T_{lj}
+            +\chi\,\widetilde T_{il}T_{kj}\right)dt,\qquad
+ dD_{ij}\,dD_{kl}=0,\\
+ \chi&={\bf1}_{\beta=1},\qquad
+ \kappa_d=\frac{d}{4s^2}p^t W_* p,\quad p_i=\pi_i/h_i,\qquad
+ \kappa=\lim\kappa_d .
+ \end{aligned}
+ \tag{6.5}\label{eq:6.5}
+\]
+In the real case \(\widetilde T=T^t\). The linear drift vanishes by \eqref{eq:4.4}.
+
+Here and below \eqref{eq:6.5} includes testing inside a single trace of two increments and in a product of two linear traces with bounded word coefficients.
+To justify this use, freeze the coefficients in \(\mathscr F_{j_0}\) at the beginning of a sufficiently long logarithmic stretch.
+Their Hilbert--Schmidt changes are \(\prec d^{-1/2}\) by \eqref{eq:2.1}, \eqref{eq:4.2} and bilinear moments.
+
+In a single trace each of the two increments has conditional Hilbert--Schmidt size \(\prec d^{-1/2}\).
+For separate traces a centered linear trace has conditional \(L^r\) size at most \(C_r g/\sqrt d\) by decomposing the nuclear test \(V F U\).
+Freezing thus costs \(\prec d^{-3/2}\).
+Place one frozen coefficient in front of each increment and sum entry pairs \(ij,ji\), or pairs of diagonal entries in the separate traces.
+Four-length errors in \eqref{eq:4.5} and \eqref{eq:6.4} sum to \(\prec d^{-3/2}\) by the row-length observation and Cauchy--Schwarz.
+For the exchanged term, far linear combinations on the two sides use the corresponding transposed coefficients.
+The identity \(V=U^t\) gives the same pairing bound.
+Unfreezing in the leading term costs the same order by the trace and Hilbert--Schmidt norms of \(T,\widetilde T\).
+Equivalently use the finite Gaussian increment realizing \eqref{eq:6.5}, whose conditional Hilbert--Schmidt moments have size \(O_r(g/\sqrt d)\).
+Products with at least three increments are summable by these bounds and the single-linear-trace estimates.
+All these errors vanish also in mean after summation, by choosing the tail powers large and using polynomial bounds on failed states.
+
+\subsection{The flux identity}
+
+Write \(R_*=A_*^{-1},\ K_*=(R_*-C)^{-1},\ L_*=K_*B\). The inverses are uniformly bounded positive definite for \(K_*,R_*\) by the power bound in \S3.4 and symmetry. The Schur identities from \eqref{eq:6.1} are
+\[
+ R_*=I-B^t K_* B,\quad R_*{\bf1}=h,\quad L_*{\bf1}={\bf1},\qquad
+ P_*=R_* L_* A_* .
+\]
+They follow by applying the inverse-of-a-sum identity to \(A_*=I+B^t(R_*-C-BB^t)^{-1}B\).
+Thus \(\sigma=R_*p\) satisfies \(L_*^t\sigma=\sigma,\ {\bf1}^t\sigma=1\).
+The stochastic matrix \(L_*\) is similar to \(Q_*\) and has simple eigenvalue one.
+Also
+\[
+ \begin{aligned}
+ p^t W_*p
+ &=\sigma^t\big[(R_*-C-BB^t)^{-1}-A_*\big]\sigma\\
+ &=\sigma^t(K_*+L_* A_* L_*^t-A_*)\sigma=\sigma^t K_* \sigma .
+ \end{aligned}
+\]
+Use the harmonic coordinate \(x_i=i/d\) in the scalar case and \(x=0\) in the block case. Exact symmetry of steps in the scalar model, or equality of the two bond row sums in the block model, gives
+\(Cx+B(x+{\bf1})+B^t(x-{\bf1})=x\).
+Set \(y={\bf1}+L_*x-x\). Substitution gives \((R_*-C)y=B^t y\), so \(B^t y\) is stationary for \(L_*^t\). Its total is
+\[
+ J={\bf1}^t B^t y={\bf1}^t l+(l-r)^t x
+       =\sum_{ij}B_{ij}(1+x_j-x_i).
+\]
+Since \(\sigma^t y=1\), \(y=J K_*\sigma\) implies \(p^t W_* p=1/J\). For scalar displacement \(k>0\) exactly \(k\) edges cross the cut and each carries displacement \(k/d\) in cell units. For blocks the displacement is one. Hence
+\[
+ J=\begin{cases} d^{-1}\sum_{k>0} k^2p_k &\text{scalar},\\ bd&\text{block},\end{cases}
+ \qquad
+ \lim (N/d^2)\kappa_d=\frac{\tau}{4s^2 b_f}.
+ \tag{6.6}\label{eq:6.6}
+\]
+Here \(p_k\) on the scalar line denotes the original probability weights.
+This calculation removes the arbitrary cell length from the final law.
+For instance the inclusive hard cutoff has limiting total time \(3\tau/(2s^2)\).
+With \(b_0=1/4\) the matching Gaussian ring has \(n_0/d_0\to3\tau/2\).
+
+\section{Entrance from infinitely many channels}
+
+\subsection{Trace dynamics and small channels}
+
+Let \(P_k=\operatorname{Tr}T^k\), \(k\ge1\), \(\mu=\sum_i t_i\delta_{t_i}\) for eigenvalues \(t_i\in[0,1]\) of \(T\). The rate in \eqref{eq:6.5} multiplies both the drift and bracket. In units with this rate divided out these are
+\[
+ \begin{aligned}
+ A_k={}&-kP_1P_k+k\sum_{r=1}^{k-1}(P_rP_{k-r}-P_{r+1}P_{k-r})\\
+       &+\chi\{k(k-1)P_k-k^2P_{k+1}\},\\
+ B_{kl}={}&2(1+\chi)kl(P_{k+l}-P_{k+l+1}).
+ \end{aligned}
+ \tag{7.1}\label{eq:7.1}
+\]
+For example diagonalize \(D\) in two singular bases, using Takagi congruence for the complex symmetric \(D\) when \(\beta=1\).
+The noise in these bases has independent circular entries times \(\sqrt{t_i t_j}\) in the unitary class.
+In the orthogonal class the noise is symmetric, independent above the diagonal, with doubled diagonal variance.
+The drift of \(T_{ii}\) is \(-g t_i-\chi t_i^2\).
+For \(i\ne j\) the linear \(T\)-increment has squared modulus rate \(t_i t_j(2-t_i-t_j)\), and on the diagonal the variance is \(2(1+\chi)t_i^2(1-t_i)\).
+Insert these in the cyclic second derivative of \(P_k\), giving \eqref{eq:7.1} also at collisions.
+More generally the drift of \(\sum f(t_i)\), \(f(0)=0\), is
+\[
+ -g\sum u f'(u)+\sum_{u,v}uv(1-v) f'[u,v]
+ +\chi\sum_u\{u^2(1-u) f''(u)-u^2 f'(u)\},
+ \tag{7.2}\label{eq:7.2}
+\]
+where sums include multiplicities and \(f'[u,v]\) is the divided difference, with derivative at equality.
+
+On every compact positive-time interval the interpolated trace measures are continuously tight.
+Indeed for each \(P_k\) the martingale increments have conditional fourth moment bounded in expectation by \(C_k/d^2\).
+Expand the trace polynomial as in \S6.2, using \eqref{eq:5.3}, the \(L^p\) bilinear bounds and the mean estimates.
+The fourth moment of the martingale sum over \(m\) steps is \(O_k((m/d)^2)\) by the martingale moment inequality.
+The drift is a Riemann sum with bounded moments of every fixed order plus an error vanishing in total variation in probability.
+This gives tightness first for \(P_1\), then for all coordinates and hence the measures by polynomial density on \([0,1]\).
+The subsequential limits satisfy \eqref{eq:7.1} by uniform integrability of the positive-time moment bounds.
+In particular the equation extends to \eqref{eq:7.2} by uniform polynomial approximation of \(f''\) and integration, since the double sum costs at most \(\|f''\|_\infty g^2\).
+The limit need not initially be assumed to have zero mass at zero.
+Integrals in \eqref{eq:7.2} are interpreted by using \(d\mu\) for each factor \(u\) or \(v\) in a sum.
+
+\paragraph{Small channels.} We show that the limiting measure assigns zero mass to zero at every fixed positive time. For \(f(u)=u/(1+Mu)\), \(M\ge1\), the drift is nonpositive and bounded above by
+\(-c M(\mu[0,1/M])^2\) for \(M\ge2\), using the divided difference restricted to the square.
+Integrate from \(a_0>0\) to \(b_0\).
+This shows \(\mu_t\{0\}=0\) for almost every time almost surely by letting \(M\to\infty\).
+The expectation of \(\int(1+Mu)^{-1}d\mu_t\) is nonincreasing for each \(M\).
+The limit has the same property.
+This proves the assertion at every fixed \(t>0\).
+By upper cutoffs, \eqref{eq:5.3} and subsequences it gives
+\[
+          \lim_{h_0\downarrow0}\limsup_d
+             \mathbb E\sum_{t_i\le h_0}t_i=0 .
+ \tag{7.3}\label{eq:7.3}
+\]
+Away from zero the limit divided by \(u\) is a counting measure by vague closedness. Neither \eqref{eq:7.3} nor the drift calculation uses the unitary finite dual.
+
+\subsection{Many channels near one at the entrance}
+
+Here take time in rate-one units.
+From \eqref{eq:5.3}, \(g(t)\to\infty\) in probability at zero, also with a lower bound up to time \(t\) in the sense of \eqref{eq:5.3}, by passage on compact positive-time intervals and slightly enlarged thresholds.
+We show
+\[
+ t P_k(t)\ \longrightarrow\ a_k,\qquad
+       a_k=\int_0^1(1-x^2)^{k-1}\,dx
+ \tag{7.4}\label{eq:7.4}
+\]
+in probability.
+Rescale \(p_k(v)=\epsilon P_k(\epsilon v)\).
+On compact intervals of \(v>0\) the bracket of these rescaled martingales has expectation \(O(\epsilon^2)\), and the linear drifts in \eqref{eq:7.1} cost \(O(\epsilon)\).
+The quadratic drifts give tightness by their moment bounds.
+For the first coordinate the only possible positive-time equation is \(p_1'=-p_1^2\).
+To fix the shift, apply Itô to \(1/g\) stopped below a fixed \(K\ge1\).
+Its drift lies between \(1\) and \(1+C/K\), by \eqref{eq:7.1}, and its bracket rate is bounded by \(C/g^3\), since \(P_2-P_3\le g\).
+In particular starting at a positive \(r\downarrow0\) and stopping also on reaching \(1/g=L\epsilon\), the probability of reaching that threshold by \(\epsilon v\) is at most \(C v/L\) by the stopped expectation (use \(L\epsilon<1\)).
+Initialize with \(\min(1/g(r),L\epsilon)\) and freeze if already at the threshold.
+
+The martingale up to that stop has second moment \(O(L^3\epsilon^4 v)\) and the drift differs from one by \(O(L\epsilon)\). Let \(r\downarrow0\) first, then \(\epsilon\downarrow0\), then \(L\to\infty\). This gives \(p_1(v)\to1/v\).
+
+Induct in \eqref{eq:7.1}.
+For \(k\ge2\) the terms containing \(p_k\) sum to \(-2k p_k/v\).
+All others are known multiples of \(v^{-2}\).
+The solution bounded by \(1/v\) on the whole positive axis is unique since the homogeneous solution is a multiple of \(v^{-2k}\).
+Its coefficient at \(1/v\) satisfies
+\[
+ (2k-1)a_k=k\left(\sum_{r=1}^{k-1}a_ra_{k-r}
+               -\sum_{r=1}^{k-2}a_{r+1}a_{k-r}\right).
+\]
+For the proposed integrals, summing the geometric series gives
+\[
+ F(z)=\sum_{k\ge1}a_k z^k
+ =\sqrt{\frac{z}{1-z}}\arcsin\sqrt z,\qquad
+ 2z(1-z)F'(z)=F(z)+z.
+\]
+Consequently \(z((1-1/z)F^2)'=-F\).
+Comparing coefficients gives the recursion.
+This proves \eqref{eq:7.4} by subsequences on all compact intervals.
+Thus the rescaled measure \(t\mu_t\) tends in probability to the pushforward of Lebesgue measure on \([0,1]\) by \(x\mapsto1-x^2\).
+Each neighbourhood of one has positive limiting mass.
+In particular for every fixed \(k\), \(t_{(k)}\to1\) in probability as time decreases to zero, with decreasing order and zero padding.
+
+\section{Finite channels, comparison and the probe law}
+
+\subsection{Finite approximation by phase feedback}
+
+At rate-one time \(s_0>0\) choose singular bases of \(D\) so that its diagonal is \(\sqrt{1-t_i}\).
+Use Takagi congruence in the real class.
+Retain channels \(R_0=\{i:t_i>h_0\}\) and feed each other output back to the corresponding input with a common independent uniform phase \(\omega\).
+Call the omitted set \(A_0\) in this section.
+Take \(h_0<1/2\) a continuity threshold of the limiting measure at \(s_0\).
+The initial retained dimension is tight by \eqref{eq:5.3}.
+It can first be bounded by a fixed constant at arbitrarily small probability cost.
+The feedback changes \(S\) by
+\[
+                  V_{A_0}\omega(I-\omega D_{A_0 A_0})^{-1}U_{A_0}.
+ \tag{8.1}\label{eq:8.1}
+\]
+At this instant the inverse in \eqref{eq:8.1} is bounded by \(C/|1-\omega|\).
+Restrict first to \(g\le M,\ |1-\omega|\ge1/M\).
+Its nuclear correction is bounded, and each diagonal correction is \(\prec1/d\) since the squared norms of each column of \(U\) and row of \(V\) are \(\prec1/d\), by the last ordinary step and \(g\prec1\) one step earlier.
+This estimate uses the whole far side, so the new singular bases cause no selection bias.
+Consequently \eqref{eq:3.9} restarts, including the prefix bounds.
+The new near contraction defines \(R=(I-S)/(2i)\) with \(\Lambda^{-1/2}\) on both sides and \(X=Z-R^{-1}\), dissipative by the contraction identity.
+Invertibility fails on at most a null phase set by the rational formula and invertibility at zero feedback.
+At later steps the same statement follows by commutation of the Schur eliminations with feedback, or by the fresh densities.
+The real-class scattering matrix remains symmetric under this operation.
+Remove the restrictions by sending \(M\) to infinity.
+
+In fixed dimension, between attachments, the limiting reflection solves
+\[
+ dD=(I-DD^*)^{1/2}\,d{\cal B}\,(I-D^*D)^{1/2}
+ \tag{8.2}\label{eq:8.2}
+\]
+in rate-one time, with complex Brownian entries of variance \(dt\), independent for \(\chi=0\), and symmetric with independent upper entries and doubled diagonal variance for \(\chi=1\).
+This follows from \eqref{eq:4.4} and \eqref{eq:6.5} after the logarithmic transient.
+The transient costs \(o(1)\) even by the crude conditional bounds.
+Fourth moments and the martingale problem work as in \S7.
+The initial data are the retained singular diagonal.
+Inside the open ball the coefficients are locally Lipschitz.
+In singular bases \(T^{-1/2}dT T^{-1/2}\) has bounded drift and bounded bracket in fixed dimension by the calculation of \eqref{eq:7.1}.
+Thus \(\log\det T\) has bounded drift and bracket up to exit, precluding exit on finite intervals.
+This proves uniqueness, continuous dependence on interior data and convergence jointly with the initial singular values.
+One can condition on old events at \(s_0\) of positive limiting probability in these martingale identities.
+The empty system is allowed.
+
+We justify that the approximation determines the full ordered spectrum at any later fixed time. All the following estimates are on the original \emph{open} path. For omitted input columns,
+\[
+ \|V_{A_0}\|_2^2=\operatorname{Tr}1_{A_0}T,\qquad
+ \limsup_d\sup_{j\ge j(s_0)}\mathbb E\|V_{j,A_0}\|_2^2
+ \le \limsup_d\mathbb E\sum_{t_i(s_0)\le h_0} t_i(s_0).
+ \tag{8.3}\label{eq:8.3}
+\]
+Indeed its one-step conditional drift is the linear trace tested with \(1_{A_0} D^*\), minus a nonnegative squared increment.
+Sum \eqref{eq:4.4}, paying a transient after choosing the test.
+The moments in \eqref{eq:5.3} apply.
+The same bound holds for outputs.
+The off-diagonal block \(D_{R_0 A_0}\) starts at zero.
+Its centered increments have conditional mean square in Hilbert--Schmidt norm at most \(C g\|V_{A_0}\|_2^2/d\) by \S3.2.
+Their accumulated expectation vanishes in the iterated limit \(d\to\infty,\ h_0\downarrow0\) by \eqref{eq:8.3}, \eqref{eq:7.3} and higher moments of \(g\).
+The total mean increment vanishes in Hilbert--Schmidt norm by \eqref{eq:4.4}.
+The same applies to \(D_{A_0 R_0}\).
+
+At a later time the feedback correction to \(D_{R_0 R_0}\) is \(D_{R_0 A_0}\omega(I-\omega D_{A_0 A_0})^{-1}D_{A_0 R_0}\).
+Its phase-averaged squared Hilbert--Schmidt norm is at most \(\|D_{R_0 A_0}\|_2^2\), since \(D_{A_0 R_0}D_{A_0 R_0}^*\le I-D_{A_0 A_0}D_{A_0 A_0}^*\).
+Square the power series at radius below one, telescope and use Fatou.
+One can use the minimum of this bound and the conditional probability bound one after Markov's inequality.
+This averages an independent phase on the open path.
+Finally deleting the omitted rows and columns of \(T\) costs \(o_{\mathbb P}(1)\) in operator norm in the iterated limit, by \(\|V_{A_0}\|_2=o_{\mathbb P}(1)\).
+The retained compression differs from \(I-D_{R_0R_0}^*D_{R_0R_0}\) by a matrix of norm at most \(\|D_{A_0R_0}\|_2^2\).
+Hence every fixed list of ordered transmissions, padded by zeros, is approximated by \eqref{eq:8.2}, by the min-max principle.
+This argument only needs operator error for the final comparison.
+
+\subsection{Order identifies the entrance law}
+
+In dimension \(m\) the ordered transmissions of \eqref{eq:8.2} in the strict chamber \(1>t_1>\cdots>t_m>0\) satisfy
+\[
+ dt_i= \sqrt{2(1+\chi)t_i^2(1-t_i)}\,dB_i+
+ \left(-(1+\chi)t_i^2+
+       2\sum_{j\ne i}\frac{t_i(1-t_i)t_j}{t_i-t_j}\right)dt .
+ \tag{8.4}\label{eq:8.4}
+\]
+The \(B_i\) are independent real Brownian motions.
+The eigenvalue second derivative adds \(\sum_{j\ne i} t_i t_j(2-t_i-t_j)/(t_i-t_j)\) to the diagonal drift of \S7.
+This is the Dorokhov--Mello--Pereyra--Kumar (DMPK) equation in the normalization of Butz~\cite[Theorem~2 and Lemma~3]{Butz} with the generator multiplied by \((\beta m+2-\beta)/\beta\), where \(\beta=2/(1+\chi)\).
+The finite-dimensional result needed here is that from strict initial data the solution stays in the strict chamber at every finite time.
+
+For clarity, one can see nonexit directly in our normalization. Put \(a_0(x)=2x^2(1-x)\) and \(c_m=1+\chi+2(m-1)\). The drift in \eqref{eq:8.4} is
+\[
+ -c_m t_i^2+a_0(t_i)\sum_{j\ne i}(t_i-t_j)^{-1}.
+\]
+The drift of \(\sum_i\log(1-t_i)\) vanishes by pair cancellation in \eqref{eq:8.4}, and that of \(\sum_i\log t_i\) is bounded by the determinant argument in \S8.1. For \(\sum_{i<j}\log(t_i-t_j)\) the double poles have combined coefficient
+\((1-\chi)(a_0(t_i)+a_0(t_j))/2\ge0\).
+The terms with three distinct indices sum over unordered triples to twice the second divided difference of \(a_0\), hence are bounded in fixed dimension.
+The remaining terms are first divided differences of \(-c_m x^2\).
+Thus the sum of the three logarithmic tests is nonpositive with drift bounded below.
+Stop when this sum first falls to \(-R\).
+Taking expectations bounds the probability of stopping before time \(v\) by \((C_m v+|\text{initial sum}|)/R\).
+Letting \(R\to\infty\) proves the assertion.
+
+The order comparison now follows on stopped compact chambers.
+Off-diagonal partial derivatives of the drift are \(2t_i^2(1-t_i)/(t_i-t_j)^2\ge0\).
+Extra particles \emph{below} the common ordered coordinates add nonnegative drift.
+Drive matching coordinates by the same Brownian motions.
+Between the two common vectors integrate derivatives along their line segment, which stays in the stopped strict chamber.
+Itô's formula for squared positive parts of the differences (smaller system minus larger) and Gronwall preserve order since each noise is scalar in its own coordinate.
+Localize and then remove stops.
+
+For coincident positive data or data at one, approximate ordered initial data from the strict chamber preserving the comparison (convex combination with common strictly decreasing data).
+Pass by continuity of the reflection diffusion at those data, since \(t_i>0\) is the open matrix ball.
+
+For any bounded continuous increasing function of the first \(k\) transmissions at a positive time \(v\), its expectation starting with \(m\ge k\) ones is nondecreasing in \(m\).
+Denote its limit by \(L(v)\).
+This function is continuous in \(v>0\).
+Indeed for these ideal finite systems \eqref{eq:7.1} gives \(\sup_m\mathbb E g^p(v)\le C_p(1+v^{-p})\) by the differential inequality \(y'\le-c_p y^{1+1/p}+C_p\) applied to \(g^p\).
+Thus trace measures are continuously tight on compact positive intervals as in \S7.
+Their positive atoms divided by location remain counting measures.
+Ordered coordinates with zero padding are continuous on this subspace.
+To see this, enclose each positive cluster above a continuity cutoff in disjoint intervals and count using \(u^{-1}d\mu\), then lower the cutoff.
+Hence the expectations are equicontinuous there by subsequences, proving the assertion.
+
+In any subsequential entrance law of \S7, fix \(0<s_0<t\).
+By \S8.1, taking \(h_0\downarrow0\), the ordered expectation at \(t\) is at most \(L(t-s_0)\).
+Conversely, for fixed \(m\ge k\) and \(0<\delta<1\), on \(t_{(m)}(s_0)>1-\delta\) and \(h_0<1-\delta\) it is bounded below in the finite approximation by the expectation for \(m\) particles starting at \(1-\delta\), by \eqref{eq:8.4}.
+
+Take a nonnegative test by adding a constant.
+Pass to the approximation limit and let \(s_0\downarrow0\), using \eqref{eq:7.4}, then \(\delta\downarrow0,\ m\to\infty\).
+Both bounds give \(L(t)\).
+Such tests determine the law by approximation of joint upper rectangles.
+With \eqref{eq:7.3} this determines the full trace-measure marginal at every positive time.
+Only these marginals before the first probe are needed.
+This proof bypasses uniqueness of an infinite stochastic differential equation.
+
+\subsection{Shared probes}
+
+The physical path is the open segment with its matched end ports, before making those ports physical.
+Let \(G_{\rm path}\) be its inverse restricted to physical sites.
+First take finitely many columns of \(J\) supported at distinct cells whose rescaled positions have distinct limits strictly inside the path.
+In its cell each is \(\xi=\sqrt{m_1/d}\,g_0\), with bounded mass \(m_1>0\) having a positive limit, and standard real or circular Gaussian \(g_0\) according to the class.
+Add a far probe port of diagonal \(i\) coupled by \(\xi\) as soon as the corresponding cell has become physical.
+Then
+\[
+ K_p=J^*G_{\rm path}J,\qquad D_{pp}=I-2i(iI-K_p)^{-1}
+ \tag{8.5}\label{eq:8.5}
+\]
+at the terminal time. In the real case this operation preserves transpose symmetry. The notation \(K_p\) always uses the path before adding probe absorptions.
+
+At a birth the scalar Schur complement is \(i-\xi^*G_{11}\xi\), with inverse of norm at most one. The quadratic form in the complement equals \(m_1 a+o_{\mathbb P}(1)\) by \eqref{eq:3.4}, \eqref{eq:3.9} and Gaussian concentration.
+
+The two cross vectors to old far ports have \(L^r\) norm \(O_r(\sqrt{m_1 g/d})\) conditional on a successful layer and its past.
+They use bounded diagonal factors, \(U[h]^{-1/2} K G_{11}\xi\) or the reversed expression.
+Thus the reflection appends \(1-2i/(i-m_1a)\) on the diagonal, with vanishing Hilbert--Schmidt error for tight \(g\).
+This number has modulus strictly less than one.
+The rank-one change to the new near inverse has bounded nuclear norm and diagonal entries \(\prec1/d\), by the two Gaussian cross components to a near coordinate.
+The estimates \eqref{eq:3.9} restart.
+The old transmissions change by a bounded near row times the corresponding far cross vector, or the reverse.
+Estimates for a selected subset replace \(g\) by its own preceding squared length.
+In particular the old subset's squared length changes by \(o(1)\) in mean for tight moments.
+
+Here are details concerning uniform bounds through finitely many attachments.
+The total \(g\) increases by at most a constant per birth up to a bounded multiple of its old value, by the bounded Schur scalar and Gaussian norms.
+Between births one may stop at \(g>d^{1/100}\), use \eqref{eq:4.4} after \(O(\log d)\) steps and \eqref{eq:4.2} or the crude bound during those steps.
+In the stopped recursion for \(g^p\), the linear conditional contribution is at most \(C_p(1+g^p)/d\) after the transient, using the power saving with \(p_U p_V\le d^{1/100}\), and \(C_p(1+g^p)/\sqrt d\) during it, with the centered bounds of \eqref{eq:5.2}.
+This last estimate uses \eqref{eq:3.4} and \(u\prec1/d\).
+Gronwall bounds any fixed moment including at first exit, so the exit probability has arbitrary power decay by increasing the moment order.
+All discarded exceptional histories have polynomially bounded scattering norms.
+This proves the required positive-time moment bounds and justifies \eqref{eq:8.3} across births with an additional \(o(1)\).
+In \eqref{eq:8.3} the omitted inputs are fixed before births, and all new probe ports are retained.
+The off-diagonal estimate and phase average of \S8.1 therefore apply to the final probe submatrix too.
+
+For fixed truncation \eqref{eq:8.2} and these birth rules determine the law of the probe reflection from the identified entrance marginal.
+Letting \(h_0\downarrow0\) proves convergence of the full probe reflection, since every subsequence is approximated by the same laws at continuity thresholds.
+Time in the rule is the rescaled path position multiplied by the limit in \eqref{eq:6.6}.
+No orientation of an omitted singular basis enters the rule.
+
+We give moment details before inverting \eqref{eq:8.5}, also for probes born very early or together. On the untagged path let
+\[
+ A_p=J^*G_{\rm full}\iota_{\rm near}[h]^{1/2},\qquad
+ B_p=[h]^{1/2}\iota_{\rm near}^*G_{\rm full}J
+\]
+for the already inserted columns, using the lead inverse without probe absorptions. Then \(K_p'=K_p+A_p\Delta B_p\), \(A_p'=A_p L,\ B_p'=\widehat L B_p\) on ordinary steps. By the two imaginary-part identities
+\[
+              s A_p A_p^*,\ sB_p^* B_p\ \le -\Im K_p .
+ \tag{8.6}\label{eq:8.6}
+\]
+Thus no estimate on amplification of an arbitrary growing frame is necessary.
+The centered increment has conditional \(L^r\) norm \(O_r((1+\|K_p\|)/\sqrt d)\).
+By \eqref{eq:4.4} with the matrix test its mean is \(\prec d^{-1-1/16}(1+\sup_{\rm past}\|K_p\|)\) outside logarithmic transients, and bounded by \(C d^{-1/2}(1+\|K_p\|)\) during them.
+The new cross entries at a birth are old end factors times bounded matrices times \(\xi\) or its adjoint.
+The new diagonal and simultaneous cross entries are bounded by constants times products of Gaussian norms, by \eqref{eq:3.2}.
+These estimates imply
+\[
+        \mathbb E\big[1_{\cal G}\|K_p\|^r\big]\le C_r
+ \tag{8.7}\label{eq:8.7}
+\]
+uniformly over locations of a fixed number of columns of bounded mass, for a \emph{common physical path event} \({\cal G}\) of probability tending to one.
+
+\paragraph{Stopping in \eqref{eq:8.7}.} Take \({\cal G}\) to impose \eqref{eq:3.2}, \eqref{eq:3.9} with a sufficiently small fixed power loss at every physical step.
+The auxiliary high-probability bounds involving transported vectors in \eqref{eq:4.4} are conditional normalized bounds for any fixed finite probe ensemble, not an event required of all Gaussian columns simultaneously.
+
+On the common path event one has a deterministic polynomial inverse bound for the full lead path restricted to physical sites after one further restriction.
+The Hermitian physical path inverse and its finitely many prefix versions have polynomial norm by diagonal averaging in \S1, and Schur complementation with the two absorbing ports then uses a port inverse of uniformly bounded norm.
+Include all prefixes.
+Hence on this event \(\sup\|K_p\|\) has at worst polynomial growth times the squared Gaussian norms.
+Auxiliary failures of arbitrarily small polynomial probability contribute negligibly by Hölder.
+
+For the moment bound freeze the evolution just before an old-state failure of the conditional drift bounds, using cutoff words at the current step and freezing after a fresh failure.
+The predictable increment is \(A_p(\Ek_j\Delta)B_p\), with \(\Ek_j\) acting on the whole weighted difference as in \eqref{eq:3.4}.
+One may set a failed increment to zero.
+With \(M_j=1+\max_{i\le j}\|K_p(i)\|\), the sum of predictable increments is bounded by \(\sum a_j M_j\) with \(a_j=C/d\) or \(C/\sqrt d\) on finitely many logarithmic transients.
+The martingale maximal inequality for \(r\ge2\) bounds the expected \(r\)-th power of the running martingale maximum by \(C_r d^{-1}\sum\mathbb E M_j^r\) on the stretch.
+Apply Hölder to the drift sum and discrete Gronwall, restarting at each birth.
+
+The estimate for \({\cal G}\) follows by the polynomial fallback just given. This also explains why orders of conditional moments may be chosen before introducing the common event.
+
+\paragraph{From local to distributed probes.} Tightness excludes mass at a singular \(I-D_{pp}\) in the limit, by \eqref{eq:8.5}.
+Thus the joint \(K_p\) law converges.
+To obtain a full probe of covariance \(Q/N\) on physical cells for a nonnegative continuous spatial test \(q_0\), take \(Q\) constant on each cell, \(m_1=d\sum_j q_0(j)/N\) where \(q_0(j)\) denotes the value at its position, and choose the support of one tag proportionally to \(q_0(j)\).
+A zero weight is omitted.
+The tag has exactly the desired covariance.
+Replace the column by a sum of \(M\) independent such tags divided by \(\sqrt M\).
+For a bounded smooth test of \(K_p\) with three bounded derivatives, exchange the summands one at a time against independent Gaussian summands of that covariance.
+The dependence on one unscaled summand has the form \(K(0)+tA+t^2 C_0\).
+The third derivative is bounded by a constant times \(\|A+2t C_0\|^3+\|A+2t C_0\|\|C_0\|\).
+Its expectation on \({\cal G}\) is uniformly bounded by \eqref{eq:8.7}.
+Indeed conditional on locations, partial columns have subconvex mixtures of tag covariances.
+Gaussian quadratic forms are controlled in fixed moments by the trace and Hilbert--Schmidt norm of the covariance sandwich, by diagonalizing the real and imaginary Hermitian parts.
+Their bounds follow by Jensen from one-tag moments for traces and two independent tag moments for the squared Hilbert--Schmidt norm.
+The same reasoning applies to cross forms.
+
+The Taylor terms through degree two match by real covariance, or covariance and zero pseudocovariance.
+Total error is \(O(M^{-1/2})\) per column.
+At fixed \(M\) the sampled positions have diffuse limits, so distinct interior birth times suffice by coupling and bounded convergence.
+This proves convergence and tightness jointly for finitely many full probes, including uniformly converging sequences of weights in path coordinates.
+
+\section{The boundary law of the reserved interval}
+
+Only in this section write \(d\) for the dimension of the reserved interval. It is comparable to the cell size. Write \(D=C_*\) for its nominal variance matrix and \(v=D{\bf1}\). Thus
+\(c/d\le D_{ij}\le C/d\) and the separable bound of \S2 holds. Assume \(F=F^*\), real in the real class, and \(P\) a fixed number of columns over the same field, both of polynomial norm. Suppose
+\[
+ M_-=(F-a[v])^{-1},\quad
+ \|\operatorname{dg}M_--a\|_\infty=o(1),\qquad
+ \Sigma_d=P^*M_-^*[v]M_-P\ \longrightarrow\ \Sigma .
+ \tag{9.1}\label{eq:9.1}
+\]
+Let \(H_c\) have the independent-entry law on the reserved interval. We will prove that
+\[
+         P^*((F+H_c)^{-1}-M_-)P
+ \tag{9.2}\label{eq:9.2}
+\]
+has a limiting distribution depending continuously only on \(s,\beta,\Sigma\), and that
+\(d^{-1}\operatorname{Tr}|F+H_c|^{-1}=O_{\mathbb P}(d^{1/20})\).
+Singular samples can be declared failures of either conclusion, with probability tending to zero.
+No closeness rate in \eqref{eq:9.1} is required.
+All assertions are sequentially uniform with a fixed polynomial norm exponent and the stated uniform constants.
+
+\subsection{Relative local estimate}
+
+Use upper-half-plane spectral arguments in this section. Allow the nominal variance to be \(D'=D-t{\bf1}{\bf1}^t/d\) or \(D\), \(0\le t\le d^{-3/4}\), still with diagonal changes \(O(1/d)\) in the actual law. For \(w=x+iy\) put
+\[
+ M=(F-w-[D'm])^{-1},\quad m=\operatorname{dg}M,\quad \Im m>0 .
+\]
+Uniformly near zero, \(m=\bar a\,{\bf1}+o(1)+O(|w|)\), \(\|M\|\le C\), and \(I-(M_{ij}M_{ji})_{ij}D'\) has bounded inverse in sup norm.
+Here is the stability check at \(w=0,D'=D\).
+Evaluate at \(M=M_-^*\).
+Both \(\sum_j |M_{ij}|^2 v_j\) and the column counterpart are \(1+o(1)\) by the imaginary-part identity.
+For \(T_0=(M_{ij}M_{ji})D\) (entrywise product before matrix multiplication), the absolute row sums are at most \(1+o(1)\).
+In \(T_0+T_0^2\), the paths using only diagonal \(M\) pairs give
+\[
+           M_{ii}^2 D_{ij},\qquad
+           M_{ii}^2\sum_k D_{ik} M_{kk}^2 D_{kj}.
+\]
+They have magnitudes bounded below by \(c'/d\) and limiting relative phase \(\bar a^2\ne1\), uniformly.
+The triangle inequality on all other paths gives \(\|(T_0+T_0^2)/2\|_\infty\le1-c'\) after reducing \(c'\).
+Factor \(I-(T_0+T_0^2)/2=(I-T_0)(I+T_0/2)\).
+The implicit function estimate now proves the assertions near zero.
+Continue vertically to a large fixed height \(Y\).
+For \(y>0\) the row and column identities with weights \(y+D'\Im m\) give strict contraction in the weights \(\Im m\), uniformly away from zero since \(\|M\|\le1/y\).
+Those weights are bounded below on compact positive-height strips by comparison to \(M_-^*\) using the bounded difference of inverse arguments and the row norms in \eqref{eq:9.1}.
+The same argument in geometric mean weights gives uniqueness by the resolvent difference identity.
+This proves continuation and uniform stability.
+Also
+\(\|MP\|+\|M^*P\|+\|\Im(P^*MP)\|\le C\) by \(M_-^*[v]M_-=M_-[v]M_-^*\) and the bounded shifts on both sides. Real parts of weighted quadratics need not be bounded.
+
+For \(G=(F+H_{D'}-w)^{-1}\), any polynomial list of deterministic unit vectors and the columns of \(P\), and \(|x|\le c_1,\ d^{-1+\epsilon}\le y\le Y\), we have
+\[
+                 |u^*(G-M)b|\prec \psi=(dy)^{-1/2}.
+ \tag{9.3}\label{eq:9.3}
+\]
+\paragraph{The error equation.} We retain the weights throughout the proof. Set \(l=M^*u,\ g=\operatorname{dg}G\), and
+\[
+ Z_2=l^*(H_{D'}+[D'g])G b
+     =u^*(M-G)b+l^*[D'(g-m)]G b.
+\]
+Use the separated expansion of \(dD'\) from \S2. The last term is a sum with coefficient mass \(O(\log d)\) of products
+\[
+          \langle[J](G-M)\rangle\, l^*[J']G b ,
+ \qquad \langle X\rangle=d^{-1}\operatorname{Tr}X ,
+\]
+with bounded diagonal tests.
+Trace and diagonal deviations below use this same list.
+Assume for the moment that entries of \(G\), bilinears with bounded directions and at most one weighted direction, and imaginary quadratic forms of all the directions have a priori bounds \(O(d^\delta)\) with high probability.
+Enlarge the deterministic list by the bounded \(l\)'s, their diagonal multiples and conjugates as needed.
+A complex conjugate of a weighted column is needed as an extra direction only for the transpose contraction in the real model, where \(P\) is real.
+The Ward identity gives norms \(O(d^{\delta/2}/\sqrt y)\) for all end vectors.
+Powers of \(d^{O(\delta)}\) and logarithms are suppressed temporarily.
+
+Expand \(\mathbb E Z_2 Z_2^{p-1}\bar Z_2^p\) in the entry in the first \(H_{D'}\).
+In the other factors use the second representation of \(Z_2\).
+The leading variance derivative on \(Gb\) cancels the diagonal self-energy.
+The transpose remainder has size \(O_\prec(1/(dy))\) up to the small losses because separation expresses it as a sum of \(d^{-1} l^*[J]G^t[J']G b\), controlled by Ward.
+An arbitrary diagonal adjustment costs \(O_\prec(1/(d\sqrt y))\) by Cauchy--Schwarz.
+These costs suffice for a bound \(O(\psi)\).
+
+When \(k\) distinct remaining factors are hit, the required summed coefficient bound is \(O(\psi^{k+1})\).
+For the second cumulant hitting another factor, separate \(dD'\) and keep the summation.
+A single derivative of a bilinear gives after contraction a bounded deterministic-direction pairing with one resolvent and an inner product of two end vectors bounded by \(C/y\).
+The two orientations interchange the end choices in the real class.
+For a differentiated normalized trace the contraction with \(l_i(Gb)_j\) is bounded by \(C/(dy^2)\) before the variance prefactor, using \(\|G\|\le1/y\) between the two end vectors and Ward.
+These give \(O(\psi^2)\) including the variance.
+
+For the single diagonal adjustment one can directly sum \(|l_i(Gb)_i|\) against the bounded first derivative. Constants at \(y>1\) may depend on \(Y\).
+
+\paragraph{Higher cumulants.} A derivative of any fixed positive order on one remaining \(Z_2\) or its conjugate costs a sum of two-end products at the two indices, or \(O(\psi^2)\) if a normalized trace is differentiated.
+This follows by the inverse derivative rule, using Ward at the joined trace and bounded internal entries.
+For a single derivative with distinct indices the two ends of the product have different indices.
+The order \(r\ge3\) coefficient is \(O(d^{-r/2})\) and there is always a factor \(|l_i|\) and a component of \(Gb\) at \(i\) or \(j\).
+
+\begin{itemize}
+\item If \(k\le r-3\), sum these two factors crudely to get \(O(d/\sqrt y)\).
+\item If \(k=r-2\), either exactly one derivative hits \(Gb\) and all others are single, or none hits \(Gb\) and one remaining factor receives two derivatives.
+In the first case retain one pair of distinct ends.
+Paired summation with \(|l_i|\) and the remaining end costs \(O(\sqrt d/y)\) by Cauchy--Schwarz and bounded components.
+In the second case \(Gb\) ends at \(j\).
+Retain the double derivative.
+Both its ends at \(i\) cost \(O(y^{-1/2}\sqrt{d/y})\), and both at \(j\) cost \(O(\sqrt d/y)\).
+Distinct ends have the same bound.
+A trace term costs at most \(\psi^2 d/\sqrt y\le\sqrt d/y\).
+\item If \(k=r-1\), all are single and \(Gb\) ends at \(j\).
+Keep two derivatives.
+The two ends at \(i\) summed with \(|l_i|\) cost \(O(y^{-1/2})\), the ends at \(j\) with \(|(Gb)_j|\) cost \(O(1/y)\).
+With one or two trace terms the bounds are \(\psi^2\sqrt d/y,\ \psi^4 d/\sqrt y\), each \(O(y^{-3/2})\).
+A diagonal entry uses one sum and satisfies these estimates as well.
+\end{itemize}
+
+Multiplying by \(d^{-r/2}\) gives the asserted powers for \(dy\ge1\).
+Taylor truncation can be taken at any fixed order large compared with \(p\) and the polynomial norm exponent.
+On the good event the two-coordinate resolvent formula for changing one entry to zero multiplies bounded internal entries by a geometric factor, since \(|H_{ij}|\le d^{-2/5}\).
+On the exceptional set the bound \(1/y\) and polynomial norms give polynomial errors killed by choosing the tail exponent large.
+
+The order-\(r\) estimates with \(r\le k+3\) cost at most \(d^{C(k+1)\delta}\) times powers of logarithms, for an absolute \(C\).
+Extra derivatives for \(r>k+3\) cost \(O(d^{C\delta})\) each and gain \(d^{-1/2}\).
+For the Taylor remainder one can bound all differentiated entries by these component estimates on the segment, taking order a large constant times \(p+1\) times one plus the fixed cutoff exponent, and \(\delta\) sufficiently small.
+Hölder on undifferentiated powers gives \(\|Z_2\|_{2p}\le C_{p,\delta}d^{C'\delta}\psi\) up to arbitrary small extra losses, with \(C'\) independent of \(p\).
+
+To close the bootstrap put \(b_0=\|g-m\|_\infty\).
+The last term in the identity for \(Z_2\) costs \(O(d^\delta\log d)b_0\) using separation.
+For coordinate quadratics replace its \(G\) by \(M\), at cost \(O(d^{C'\delta}\log^2 d)b_0(\psi+b_0)\) by the same \(Z_2\) estimate applied to \(l\) multiplied by the designated diagonals.
+Thus
+\[
+ (I-(M_{ij}M_{ji})D')(g-m)
+         =O_\infty(d^{C''\delta}(\psi+b_0^2))
+\]
+with the high-probability interpretation and small additional losses.
+A finite, deterministic enlargement of the list suffices for this argument.
+At large fixed \(Y\), \(G(F-a[v])=I+G(w-a[v]-H_{D'})\) and its adjoint variants give the a priori bounds.
+For the initial smallness of \(b_0\) use the first identity for coordinate forms with \(\|G\|,\|M\|\le1/Y\), for which the coefficient of \(b_0\) is at most \(\|D'\|_\infty/Y^2<1/2\).
+Descend by ratios at most \(d^\delta\).
+From the previous bounded estimates the spectral theorem and the resolvent difference with Ward give the a priori bounds throughout the next strip.
+Since \(\psi\le d^{-\epsilon/2}\), stability and continuity prevent \(b_0\) crossing \(d^{-2C''\delta}\) from below for sufficiently small \(\delta\).
+This restores the small \(b_0\) estimate, hence \eqref{eq:9.3} for all directions.
+Take a polynomial grid using polynomial derivative bounds and plan the direction lists and tail exponents backwards through the finitely many strips.
+Only bounded a priori quantities are carried to the next strip, so the loss can be made arbitrarily small.
+This proves \eqref{eq:9.3}.
+
+\subsection{A short Gaussian addition and local poles}
+
+Now fix \(t=d^{-3/4}\).
+In the original \(H_c\), thin each off-diagonal entry by the factor \((1-t/(dD_{ij}))^{1/2}\), leaving the real diagonal alone.
+Add this thinned matrix to \(F\) to obtain \(A\), and put \(Q_t=A+\sqrt t\,G_0\) with an independent normalized GOE or GUE.
+The small change to diagonal variances will be removed below.
+Use the eigenbasis of \(A\) with eigenvalues \(D_i\).
+Write \(m_A(w)=\langle(A-w)^{-1}\rangle\).
+By \eqref{eq:9.3}, on small disks at heights comparable to \(t\) near zero the normalized trace differs from its deterministic equivalent by \(O_\prec((dt)^{-1/2})\).
+Its derivative error on smaller disks is \(O_\prec((dt)^{-1/2}/t)\) by Cauchy's formula.
+Thus \(\xi=t m_A(\xi)\) has a solution \(\xi=t(\bar a+o(1))\) by contraction on a disk about \(t\bar a\).
+
+Conditionally on typical \(A\), the points \(x_j=d\lambda_j(Q_t)\) converge on compact windows to the bulk GOE or GUE process of intensity \(s/\pi\). We first explain the real case.
+
+\paragraph{Fixed-energy input.}
+We use the following specialization of Landon, Sosoe and Yau~\cite[Definition~2.1 and Theorem~2.2]{LSY}.
+A deterministic diagonal source of polynomial norm is regular at zero on scales \(g_{\rm reg},G_{\rm reg}\) if its normalized Stieltjes transform has imaginary part bounded above and below by positive constants for \(|\Re w|\le G_{\rm reg}\), \(g_{\rm reg}\le\Im w\le10\).
+For the scales below and
+\[
+ d^\sigma g_{\rm reg}\le t\le d^{-\sigma}G_{\rm reg}^2,
+\]
+adding \(\sqrt t\) times a GOE of off-diagonal variance \(1/d\) gives the GOE bulk correlation limit at zero in free-convolution units.
+More precisely, set \(\rho_t=\Im\xi/(\pi t)\).
+For fixed \(k\) and \(\varphi\in C_c^\infty(\mathbb R^k)\) the statistic compared to the GOE bulk limit is
+\[
+ \mathbb E\sum_{i_1,\ldots,i_k}^{\ne}
+ \varphi(d\rho_t\lambda_{i_1},\ldots,d\rho_t\lambda_{i_k}).
+\]
+The sum is over ordered distinct indices.
+With probability-normalized correlation functions the change of variables contributes \((d)_k/(d\rho_t)^k\), where \((d)_k=d!/(d-k)!\).
+The reference GOE at zero is unfolded with density \(1/\pi\).
+We use its classical unit-intensity Pfaffian bulk limit on compact sets~\cite{DG}.
+
+Here \(g_{\rm reg}=d^{-7/8}\), \(G_{\rm reg}=d^{-1/8}\), \(\sigma=1/16\), so the time exponent lies strictly between \(-13/16\) and \(-5/16\).
+Uniform upper and lower bounds for \(\Im m_A\) on the required window from \(g_{\rm reg}\) up to 10 follow from \eqref{eq:9.3} and the deterministic stability and lower bounds, taking \(Y\ge10\).
+The polynomial norm follows by assumption and the entry moment bounds.
+The free-convolution density at zero is \(\Im\xi/(\pi t)\to s/\pi\).
+Smooth compact correlation tests of every fixed order give the asserted process convergence by the method of moments.
+Smooth majorants bound moments of local counts and the bulk GOE process on compacts is moment determinate (the Pfaffian kernel has bounded entries there, giving factorial densities bounded by \((C\sqrt k)^k\) by Hadamard).
+Returning to \(d\lambda_j\) therefore gives intensity \(s/\pi\).
+
+One can make the Gaussian reference even dimensional throughout.
+For odd \(d\), condition on \(A\), adjoin one diagonal entry \(d^K\) with \(K\) larger than the polynomial bound exponent plus ten, and use time \(t(d+1)/d\) in dimension \(d+1\).
+This keeps the old principal block exactly \(Q_t\) in law.
+The hypotheses above and the limiting density are unchanged.
+
+In any fixed bulk interval the Schur correction from the extra row has norm \(O(t d^{-K})\) with probability tending to one, by its Gaussian squared norm.
+Counting negative eigenvalues after subtracting a level in that interval by Schur inertia thus sandwiches the enlarged count below that level by the two old counts at shifts \(O(t d^{-K})\).
+This transfers the compact-window limit by the absence of fixed atoms.
+This padding is needed only for the eigenvalue conclusion, before decorating.
+
+\paragraph{The unitary orbital integral.}
+In the complex case we begin with distinct source eigenvalues \(D_i\). Write
+\[
+ v=t/d,\qquad g_v(x)=(2\pi v)^{-1/2}e^{-x^2/(2v)},\qquad
+ \Delta(x)=\prod_{i<j}(x_j-x_i).
+\]
+Diagonalizing the Gaussian density gives, up to normalization,
+\[
+ \Delta(x)^2 e^{-\sum_i(x_i^2+D_i^2)/(2v)}
+ \int_{\mathrm U(d)}\exp\{\Tr(AU[x]U^*)/v\}\,dU .
+\]
+Indeed the off-diagonal differential of a conjugation at \([x]\) multiplies the two real coordinates of each skew-Hermitian entry by \(x_i-x_j\) up to sign. The resulting Jacobian is \(\Delta^2\).
+
+To evaluate this expression, convolve a smooth compactly supported symmetric eigenvalue test \(f\) with matrix Gaussian noise of variance \(v\) in Hilbert--Schmidt coordinates.
+Denote its value at \([D]\) by \(u(v,D)\).
+On simple spectra the heat equation in radial coordinates is
+\[
+ \partial_v u=\frac1{2\Delta^2}\sum_i\partial_i(\Delta^2\partial_i u)
+            =\frac1{2\Delta}\sum_i\partial_i^2(\Delta u).
+\]
+The first identity follows by integration by parts with the Jacobian above, since the gradient of a class function at a diagonal matrix is diagonal.
+The second uses harmonicity of \(\Delta\), whose Laplacian is alternating of strictly smaller degree.
+Smoothness for \(v>0\) extends the heat equation for \(\Delta u\) across all collision planes.
+Uniqueness in the polynomial growth class gives the ordinary Euclidean heat convolution of \(\Delta f\).
+Antisymmetrizing the Gaussian factors yields the unordered eigenvalue density
+\[
+ \frac{\Delta(x)}{d!\,\Delta(D)}\det[g_v(x_j-D_i)]_{i,j=1}^d .
+\]
+This proves the required orbital-integral formula directly.
+
+\paragraph{Dual polynomials and contour orientation.}
+Let \(L_i(w)=\prod_{k\ne i}(w-D_k)/(D_i-D_k)\) and \(q_i(y)=\mathbb E L_i(y+i\sqrt v Z)\), with \(Z\) a standard real Gaussian. For an independent copy \(Z'\),
+\[
+ \int g_v(y-D_j)q_i(y)\,dy
+ =\mathbb E L_i(D_j+\sqrt v(Z'+iZ))=\delta_{ij}
+\]
+by rotation invariance.
+The map on polynomials preserves leading coefficients, so \(\det[q_i(x_j)]=\Delta(x)/\Delta(D)\).
+Expanding the two determinants and integrating out all but \(k\) coordinates gives factorial densities \(\det[K(x_a,x_b)]_{a,b\le k}\), where \(K(x,y)=\sum_i g_v(x-D_i)q_i(y)\).
+Equivalently, the kernel reproduces under integration and has trace \(d\), so integrating a determinant of size \(r\) multiplies the smaller determinant by \(d-r+1\).
+
+Write the expectation defining \(q_i\) as an upward vertical Gaussian integral.
+Shift this line to \(\Re w=c\) to the right of a counterclockwise rectangle \(\Gamma\) enclosing the source spectrum.
+Since the residue at \(z=D_i\) of \((w-z)^{-1}\prod_j(w-D_j)/(z-D_j)\) equals \(L_i(w)\), the kernel in the \(d\lambda\) coordinates is
+\[
+ \frac1d K(x/d,y/d)=\frac{1}{t(2\pi i)^2}
+ \int_{c-i\infty}^{c+i\infty}\!\!dw\oint_\Gamma dz\,
+ \frac{\exp\{((w-y/d)^2-(z-x/d)^2)/(2v)\}}{w-z}
+ \prod_i\frac{w-D_i}{z-D_i}.
+\]
+The factor \(1/t\) comes from \(1/(dv)\). Fixed contours and Gaussian decay give continuity at repeated sources, which also follows for the law by Gaussian convolution.
+
+\paragraph{The saddle points.}
+Put \(\xi=x_0+i y_0\).
+The rescaled double contour has exponent \(d(F_0(w)-F_0(z))-(yw-xz)/t\), \(F_0(w)=w^2/(2t)+d^{-1}\sum_i\log(w-D_i)\), prefactor \(1/(t(2\pi i)^2)\), and pole \(1/(w-z)\), up to scalar conjugation.
+Here \(F_0^\prime(w)=w/t-m_A(w)\).
+Move the vertical contour through \(x_0\) across the right part of a finite enclosing rectangle and take the horizontal edges at \(\pm y_0\), then send the vertical edges to infinity.
+The right edge of the rectangle is oriented upward.
+The residue on the crossed part straightens to the segment joining the two intersections.
+After removing the scalar conjugation its contribution is
+\[
+ \frac{1}{2\pi i t}\int_{x_0-iy_0}^{x_0+iy_0}
+ e^{(x-y)(z-x_0)/t}\,dz
+ =\frac{\sin((y_0/t)(x-y))}{\pi(x-y)} .
+\] The diagonal value is \(y_0/(\pi t)\to s/\pi\). The simple intersections are locally integrable. For \(r>0\) we have
+\[
+ \frac{d}{dr}\Re F_0(x_0+ir)=r\left(-\frac1t+
+ \left\langle((x_0-A)^2+r^2)^{-1}\right\rangle\right).
+\]
+This expression changes sign only at \(y_0\), and has derivative \(-1/t+o(1/t)\) for \(y_0/2\le r\le C t\) by \eqref{eq:9.3} and Cauchy estimates.
+Below this interval one loses a fixed multiple of \(t\), and above it the inverse-square trace decreases, giving quadratic decay.
+Reflect for negative heights.
+On each horizontal the real phase has second derivative at least \(1/(2t)\) in a fixed neighbourhood, by the same derivative estimate.
+At horizontal coordinate \(u\) outside this neighbourhood, the possible logarithmic loss compared to the saddle is at most \(\log(1+|u-x_0|/y_0)\), dominated by quadratic gain.
+For bounded tests the linear tilt is absorbed by completing squares.
+Two Gaussian integrations at scale \(\sqrt{t/d}\) with the integrable inverse distance give remainder \(O((dt)^{-1/2})\).
+This proves kernel convergence on compacts and gives the determinantal assertion.
+
+\subsection{The same Gaussian frame for all the residues}
+
+For each fixed compact window, write \(u_j\) for unit eigenvectors of \(Q_t\) in the \(A\)-basis. In this window
+\[
+             |u_j(i)|^2\prec \frac{t}{d(D_i^2+t^2)} .
+ \tag{9.4}\label{eq:9.4}
+\]
+First apply \eqref{eq:9.3} to the full matrix \(Q_t\) in the original independent-entry basis and average the coordinate estimates to control its normalized trace.
+The trace is invariant under the subsequent change to the eigenbasis of \(A\).
+Conditional on \(A\), the rotated Gaussian increment is again a GOE or GUE.
+In this basis use the Schur formula for a row independent of its minor at \(w=x+i d^{-1+\epsilon}\), \(0<\epsilon<1/4\).
+With \(y=\Im w\), its denominator is \(D_i-w-t\langle(Q_t-w)^{-1}\rangle+O_\prec(t/\sqrt{dy}+\sqrt{t/d})\) by Gaussian quadratic moments, Ward and minor interlacing.
+Its imaginary part is comparable in magnitude to \(t\), its modulus to \(|D_i|+t\).
+Take a polynomial grid before setting \(x=\lambda_j\) and use the spectral theorem, with arbitrarily small \(\epsilon\).
+This only needs a typical event under the joint law.
+
+Partition \([-r_0,r_0]\) into whole bins of length \(\ell=d^{-1+1/40}\), extending endpoints by at most \(\ell\), with \(r_0=t d^{1/100}\). For each bin \(I\) indexing the \(D_i\)'s, \(m_I=|I|\), we have uniformly
+\[
+ m_I\asymp d\ell,\qquad \frac d{m_I} P_I^*P_I
+    =\Sigma_*+O(d^{-1/250}),\qquad
+ \Sigma_*=\frac{P^*\Im M_{D'}(0)P}{\Im\langle M_{D'}(0)\rangle}
+            =\Sigma_d+o(1).
+ \tag{9.5}\label{eq:9.5}
+\]
+Here \(D'=D-t{\bf1}{\bf1}^t/d\).
+Smooth the measures of \(A\) at \(y=d^{-1+1/80}\) by Poisson convolution.
+The density error is \(\prec d^{-1/160}\) by \eqref{eq:9.3}.
+Each positive weighted measure has mass \(O(r)\) in intervals of length \(r\ge y\) near zero and bounded integral against \((1+x^2)^{-1}\) elsewhere by imaginary resolvent bounds.
+Smoothing a bin thus costs \(O(y\log d)\) by dyadic distances to endpoints, using \(O(y\ell/x^2)\) for the far tail.
+The deterministic densities vary by \(O(r_0+\ell+y)\), since the derivative involves two bounded exterior factors.
+Divide by the count and polarize.
+The final \(o(1)\) in \eqref{eq:9.5} follows from \(M_{D'}(0)\) being a bounded \(o(1)\) shift in inverse argument from \(M_-^*\) and the imaginary identity.
+No rate on that \(o(1)\) is used.
+
+Let \(\mathcal I\) denote the bins and \(J_{\rm ext}\) their complementary indices. Condition on \(A\) and on the orbit of \(Q_t\) under the full product group
+\[
+ \prod_{I\in\mathcal I}G_\beta(m_I)\ \times\
+ \prod_{i\in J_{\rm ext}}G_\beta(1),\qquad
+ G_1(m)=\mathrm O(m),\quad G_2(m)=\mathrm U(m).
+\]
+Thus each exterior coordinate carries its own sign or phase. These factors commute with \(A\) and drop out of the density. For a representative \(Q^0\) the conditional density against product Haar measure is proportional to
+\[
+ \prod_I\exp\{(\beta d/(2t))\operatorname{Tr}(A_I R_I Q^0_{II} R_I^*)\}.
+\]
+This follows by Haar averaging of the Gaussian density, even for orbits with stabilizer. Subtract the scalar bin centers in both factors, changing only constants. With probability tending to one the invariant bounds
+\(\|Q^0_{II}-{\rm center}_I\|\le C(\ell+\sqrt{t m_I/d})\)
+hold simultaneously by the Gaussian norm estimate.
+
+Each exponent has oscillation at most \(C(d/t)m_I\ell(\ell+\sqrt{t m_I/d})=O(d^{-1/16})\).
+The rotations are conditionally independent.
+Couple each to Haar with failure probability \(O(d^{-1/16})\).
+Use a common independent central sign or phase on both members of each pair.
+Cross-bin differences are then centered and independent.
+
+In particular the exterior signs or phases remain independent Haar variables given the orbit and all bin rotations.
+The squared norm of \(u_j\) outside the bins is \(\prec t/r_0\) by \eqref{eq:9.4} and \eqref{eq:9.3} for \(A\) at \(ir_0\).
+The exterior contribution to \(\sqrt d P^*u_j\) has conditional second moment over these phases \(\prec t\sum_{|D_i|\ge r_0}\|P_{i*}\|^2/(D_i^2+t^2)\le O_\prec(t/r_0)\) by the same resolvent.
+The estimates use invariant exterior moduli.
+We may rotate eigenvectors of a fixed representative together with the matrix since only outer products matter.
+
+For one bin the fourth moment of \(\sqrt d P_I^*R_I u_{j,I}\) under Haar is at most \(C\|u_{j,I}\|^4\) by \eqref{eq:9.5} and the spherical fourth moment, and likewise under the bounded tilt.
+Cauchy--Schwarz gives mean squared coupling error \(O(d^{-1/32})\|u_{j,I}\|^2\).
+
+Under Haar replace the rotated probe by \(d^{-1/2}G_I\Sigma_*^{1/2}\) for independent standard Gaussian rows of the respective field.
+Indeed \(G_I=U_I H_I\) with Haar frame independent of \(H_I=(G_I^*G_I)^{1/2}\), and one may take the same frame for \(R_I^*P_I=U_I(P_I^*P_I)^{1/2}\), completing on the kernel.
+The Gram deviation gives \(\mathbb E\|H_I-\sqrt{m_I}I\|^2=O(1)\).
+The square-root Hölder bound in \eqref{eq:9.5} gives squared coefficient error \(O(1+m_I d^{-1/250})\) after scaling by \(\sqrt d\).
+Projection onto the random frame gains \(O(\|u_{j,I}\|^2/m_I)\).
+Center the coupled Gaussian rows with the same sign or phase.
+Errors add in mean square.
+Supply fresh Gaussian rows on the exterior, at cost its unweighted tail.
+These estimates on invariant good events, and tightness of the number of levels in a fixed window, give
+\[
+        \sum_{|d\lambda_j|\le R}\|\sqrt d P^*u_j-z_j\|^2=o_{\mathbb P}(1)
+ \tag{9.6}\label{eq:9.6}
+\]
+for every fixed \(R\).
+
+The Gaussian rows project onto a common orthonormal family of representative eigenvectors.
+Thus conditionally on \(A\) and the orbit, \(z_j\) are independent Gaussians of covariance \(\Sigma_*\), real for \(\beta=1\) and circular for \(\beta=2\).
+This proves local convergence decorated by independent vectors of covariance \(\Sigma\), including singular \(\Sigma\).
+
+\subsection{A fixed-height estimate in microscopic coordinates}
+
+We need the real part as well as the residues. Merely having convergence on compact windows in \S9.2 would allow an extra random real constant. We prove, in the order \(d\to\infty\), then \(L\to\infty\),
+\[
+ P^*((Q_t-iL/d)^{-1}-M_-)P-2is\Sigma_d
+                  \longrightarrow0\quad\text{in probability}.
+ \tag{9.7}\label{eq:9.7}
+\]
+Only the compact-scale information about GOE from \S9.2 will be used.
+
+Condition on typical \(A\) as above.
+For \(0\le u\le t\) let \(A_u=A+\mathcal H_u\), with normalized matrix Brownian motion of the chosen class.
+Put \(G_u(z)=(A_u-z)^{-1},\ m_u(z)=\langle G_u(z)\rangle\), and \(b=\xi/t\).
+Thus \(\Im b\to s>0\).
+For the straight paths
+\[
+ z_u=iL/d+(t-u)b+\zeta,\qquad y_u=L/d+(t-u)\Im b
+\]
+with constant offset, Itô gives
+\[
+ dG_u=-G_u\,d\mathcal H_u\,G_u+
+       (m_u-b)G_u^2du+\chi d^{-1}G_u^3du .
+ \tag{9.8}\label{eq:9.8}
+\]
+In fact \(d\mathcal H_u\,G_u\,d\mathcal H_u=(m_u I+\chi G_u^t/d)du\), and \(G_u^t=G_u\) in the real class.
+For fixed \(L\), \eqref{eq:9.3} and the bounded derivative of the deterministic equivalent give, uniformly on \(|\zeta|\le c y_0\), \(c\) a small constant,
+\[
+             |m_0(z_0)-b|\le (dt)^{-1/3}
+\]
+with probability tending to one. The use of \(y_0\) here denotes \(L/d+t\Im b\).
+
+We detail the stability of the straight paths.
+On disks of radius \(c y_u\) centered at \(z_u\) with \(\zeta=0\), stop at the first time that the supremum of \(|m_u-b|\) reaches \(\delta_0\), a small fixed constant.
+Prior to stopping the imaginary trace is bounded on these disks and on disks of twice the radius by positivity and the Poisson kernel comparison.
+Hence \(|m'_u|\le C/y_u,\ |m''_u|\le C/y_u^2\).
+On the smaller closed disks we actually have \(|m'_u|\le C\sqrt{\delta_0}/y_u\).
+Use a segment of length \(\sqrt{\delta_0}y_u\) going radially inward, or any inward direction near the center, and the bound on the second derivative.
+The same estimates hold up to the stopping time.
+The trace martingale in \eqref{eq:9.8} has bracket in absolute second moment at most \(C\,du/(d^2 y_u^3)\), by the Gaussian contraction and \(\operatorname{Tr}|G_u|^4\le C d/y_u^3\).
+The correction drift has size at most \(C/(d y_u^2)\).
+
+\paragraph{Control on shrinking disks.} Partition time at heights \(Y_j=2^{-j}y_0\) down to \(L/d\), shortening the last interval.
+Let \(\eta_j=(dY_j)^{-1/4}\).
+For each interval use a fixed mesh in the offset disk of radius \(c Y_j\), of spacing at most \(\eta_j Y_j\), containing zero and of size \(O(\eta_j^{-2})\).
+For any mesh point run \eqref{eq:9.8} \emph{from time zero} until it leaves the shrinking disk, the common stop occurs or the interval ends.
+A path that is inside remains eligible at all earlier times.
+For each dyadic interval \(i\le j\), the supremum of this stopped trace martingale increment has \(p\)-th moment at most \(C_p(dY_i)^{-p}\).
+
+For a given \(j\) the probability that any of its mesh paths has any increment exceeding \((dY_i)^{-1/3}\), \(i\le j\), is at most
+\[
+                  C_p(dY_j)^{1/2}\sum_{i\le j}(dY_i)^{-2p/3}.
+\]
+Summing in \(j\) gives \(o_L(1)\) uniformly in large \(d\).
+Mesh points inside the disk at the time of testing approximate the full disk up to \(C\eta_jY_j\) by first moving points on its edge inward.
+The radii on the interval are comparable to \(Y_j\).
+
+On these good paths the trace equation and Gronwall within an interval amplify the entering error and additive errors by at most \(\exp(C\sqrt{\delta_0})<2^{1/8}\), choosing \(\delta_0\) small.
+Iterating, for each eligible path the accumulated error in interval \(j\) is \(O((dY_j)^{-1/3})\), since the additive errors grow geometrically with exponent \(1/3\) and the initial error obeys the same bound up to constants.
+Interpolating the mesh using \(C/y_u\) gives \(O(\eta_j)\) on the disk.
+This is below \(\delta_0/2\) for \(L\) large, so the stop is not reached.
+In particular
+\[
+       \int_0^t |m_u(z_u)-b|\,du/y_u\le C L^{-1/4}
+\]
+at offset zero except on a set of limiting probability \(o_L(1)\).
+
+For \(P^*G_u P\) on this central path stop also when its imaginary part in norm exceeds a fixed large constant.
+Its initial imaginary part is bounded by \eqref{eq:9.3}, \eqref{eq:9.1} and the deterministic shifts.
+Before stopping, \(\|G_u P\|+\|G_u^*P\|\le C/\sqrt{y_u}\).
+The integrated martingale bracket is \(O(1/L)\), since the rate is at most \(C/(d y_u^2)\).
+The correction drift has integral \(O(1/L)\) and the other drift is \(O(L^{-1/4})\) by the last estimate.
+These bounds and the maximal inequality remove the extra stop in the iterated limit.
+The initial weighted form at \(z_0\) differs from \(P^*M_-^* P\) by \(o_{\mathbb P}(1)\) for each fixed \(L\), by \eqref{eq:9.3} and the two exterior factors in the inverse shift.
+Finally \(P^*(M_-^*-M_-)P=2is\Sigma_d\).
+This proves \eqref{eq:9.7}.
+
+\subsection{Boundary limit and removal of the Gaussian increment}
+
+Write \(\phi_L(x)=1/x-1/(x-iL)\). Outside \(|d\lambda|>R\) the norm of the weighted real-minus-smoothed difference is bounded by
+\[
+           (2L/R)\|P^*\Im(Q_t-iR/d)^{-1}P\|,\qquad R\ge L .
+\]
+This follows termwise.
+Choose \(R=L^2\).
+By \eqref{eq:9.7} the error tends to zero in the iterated limit.
+On the fixed inner interval \eqref{eq:9.6} and \S9.2 apply, excluding \(|x|<r\) at limiting probability cost \(O(r)\) and then taking \(r\downarrow0\).
+Thus the law of \eqref{eq:9.2} with \(Q_t\) in place of \(F+H_c\) is approximated, in bounded Lipschitz distance with vanishing iterated error, by the law of
+\[
+        2is\Sigma+\sum_{|x_j|\le L^2} \phi_L(x_j)z_j z_j^* ,
+ \tag{9.9}\label{eq:9.9}
+\]
+where the points and decorations are the limits in \S9.3.
+For fixed \(L\) all sums are almost surely finite.
+These laws are Cauchy by comparison with the same finite-dimensional sequence, in the complete weak topology (equivalently use Prokhorov distance, via the preceding probability approximations).
+They have a unique limit and the Gaussian-added sequence converges to it.
+
+For continuity in \(\Sigma\), the law is obtained by sandwiching the standard-frame law by \(\Sigma^{1/2}\).
+For the standard frame take \(F=-E I,\ D={\bf1}{\bf1}^t/d\) and \(P\) any orthonormal frame.
+Then \(M_-=aI\) and \eqref{eq:9.1} holds exactly.
+This supplies a common reference in every finite dimension of the test space.
+The imaginary part of the limit is \(s\Sigma\) since this is true at each nonsingular finite real boundary after the subtraction.
+Denote the law of its Hermitian part by \({\cal C}_{\beta,s}(\Sigma)\).
+Formula \eqref{eq:9.9} fixes its common joint law without any independent choices of a real constant for different directions.
+
+\paragraph{Removing the Gaussian increment.} We compare \(Q_t\) to \(F+H_c\). Interpolate in \(0\le u\le t\) by replacing each original off-diagonal \(h_{ij}\) by
+\(\sqrt{1-u/(dD_{ij})}\,h_{ij}+\sqrt u\,(G_0)_{ij}\)
+and adding \(\sqrt u(G_0)_{ii}\) on the diagonal. Write \(Q_u\) for these matrices in this paragraph. Take \(\alpha=1/100,\ y_1=d^{-1-\alpha},\ y_2=d^{-1-\alpha/4}\) and compare bounded smooth tests with bounded derivatives of
+\[
+       P^*((Q_u-i y_1)^{-1}-M_-)P,\qquad
+       y_2\Im\operatorname{Tr}(Q_u-i y_2)^{-1}.
+ \tag{9.10}\label{eq:9.10}
+\]
+At both heights inverse entries, mixed forms against a bounded coordinate and one weighted column, and the imaginary weighted quadratic forms are \(\prec d^{2\alpha}\) by \eqref{eq:9.3} at \(d^{-1+\alpha/2}\), Ward and the spectral theorem.
+A derivative of order \(k\ge1\) of the projected resolvent has bound \(\prec d^{2\alpha(k+1)}\).
+For the trace test contract the end factors by Ward with the prefactor \(y_2\).
+Thus derivatives of order \(k\) of the composite test are \(\prec d^{4\alpha k}\), also along a one-entry segment to zero by the two-coordinate formula.
+All bounds are uniform in deterministic \(u\).
+
+On each off-diagonal real vector of entries the time derivative uses its OU generator multiplied by \(1/(dD_{ij}-u)\), uniformly bounded.
+Indeed its OU time is \(-\log(1-u/(dD_{ij}))\) with invariant covariance the original second moment tensor.
+The second cumulant cancels the diffusion term exactly.
+For cumulant order \(k\ge3\) the summed cost per time is \(O(d^{2-k/2+4\alpha k+o(1)})\).
+Taylor truncation at order ten with the next-order segment bound suffices, using polynomial bounds on exceptional sets.
+The diagonal Brownian addition costs \(O(d^{8\alpha+o(1)})\) per time after summation.
+Integration costs \(o(1)\), since \(1/2+12\alpha<3/4\).
+This works even if an original diagonal has zero variance.
+
+At the Gaussian-added endpoint the second test in \eqref{eq:9.10} tends to zero in probability.
+Exclude \(|d\lambda|\le r\) by \S9.2.
+Outside, bound the test termwise by \(C d^{-\alpha/2+\epsilon}r^{-2}\) times the normalized imaginary trace at \(d^{-1+\epsilon}\), \(0<\epsilon<\alpha/8\).
+The comparison transfers this convergence to the original endpoint.
+Therefore with probability tending to one both endpoints have a gap of radius \(y_2\) about zero.
+On this event replacing \(iy_1\) by zero in the first test costs at most
+\[
+ C y_1 d^{-1+\epsilon} y_2^{-2}
+                   \|P^*\Im(Q_u-i d^{-1+\epsilon})^{-1}P\|
+       =O_{\mathbb P}(d^{-\alpha/2+\epsilon}).
+\]
+Dyadic counting from \eqref{eq:9.3} down to \(d^{-1+\epsilon}\) and the \(y_2\) gap below it give \(d^{-1}\operatorname{Tr}|Q_u|^{-1}=O_{\mathbb P}(\log d+d^{\epsilon+\alpha/4})\). This proves both closing assertions.
+
+\section{Restoring the ring}
+
+Return to cell size \(d\).
+In the scalar model take \(\lfloor N/d\rfloor-3\) whole physical cells between the two ports.
+In the block case take \(n-3\).
+The open path has all its original independent edges, begun with the far bond and grown in one direction.
+The two lead inverse diagonals of the joint \emph{untagged} two-port input satisfy \eqref{eq:3.9} by growing the same physical path in both directions separately.
+This uses no law invariant under reflection of higher moments.
+Put zero entries of \(J\) on the closing segment.
+With \(H_1\) the physical path shifted by \(-E\), and \(C_1\) its coupling to the top of the terminal experiment, put
+\[
+ X=C_1^*H_1^{-1}C_1,\quad W_1=C_1^*H_1^{-1}J,\quad
+ K=-E I-a[h]-X,\quad R=K^{-1},\quad Y=R^*W_1 .
+\]
+The extra rows of \(W_1\) are zero. The Schur identities give
+\[
+ K_p=J^*H_1^{-1}J+W_1^*R W_1,\qquad -\Im K_p=sY^*[h]Y.
+ \tag{10.1}\label{eq:10.1}
+\]
+Let \(D_c\) be the physical top block of the terminal experiment after subtracting \(X\) (including its fresh off-diagonal entries and \(-E\)), \(B_c\) the fresh coupling to the reserved interval and \(H_c\) its withheld internal entries.
+Define
+\[
+ T_c=-D_c^{-1}B_c,\quad F=-E I-B_c^*D_c^{-1}B_c,\quad
+                 P=T_c^*W_1 .
+\]
+In particular \(P\) is real in the real experiment. The bottom compression of the terminal \(G\) is \(M_-=(F-a[v])^{-1}\). Then exactly
+\[
+ \begin{aligned}
+ J^*(H-E)^{-1}J
+ &= K_p+Y^*K(G_{11}-R)K^*Y\\
+ &\quad +P^*((F+H_c)^{-1}-M_-)P .
+ \end{aligned}
+ \tag{10.2}\label{eq:10.2}
+\]
+By \eqref{eq:10.1} the columns of \(Y\) are tight.
+The middle term vanishes in probability by \eqref{eq:3.4} and concentration, since \(K^{-1}K^*=I-2is R[h]\) is bounded.
+In general it need not be unitary.
+The bottom diagonal is \(a+O_\prec(d^{-1/2})\) uniformly.
+By the two orders of the imaginary-part identity,
+\[
+ \begin{aligned}
+ \Sigma_d&=P^*M_-^*[v]M_-P=P^*M_-[v]M_-^*P\\
+ &=Y^* KG_{12}[v]G_{12}^*K^*Y
+          = Y^*[h]Y+o_{\mathbb P}(1) .
+ \end{aligned}
+\]
+For the last assertion apply \eqref{eq:3.5} to the terminal experiment with the bottom insertion \([v]\).
+Its diagonal solution is \({\bf1}+O_\infty(d^{-1/2+o(1)})\) in the stochastic domination sense.
+Indeed the top satisfies \(Ah={\bf1}+O_\prec(d^{-1/2})\) by Hermitian \(X\), while the bottom row sum plus \(v\) is one.
+Stability is \S3.1.
+Weighting the top on both sides gives \([h]\).
+The polynomial bounds for \(F,P\) follow by \S1 for the physical path and its union with the top, using Schur complementation.
+
+Condition on everything except \(H_c\).
+By \S9 and \eqref{eq:10.1} the last term of \eqref{eq:10.2} converges as a conditional kernel to \(is\Sigma+{\cal C}_{\beta,s}(\Sigma)\) with \(\Sigma=-\Im K_p/s\) in the limiting path law.
+Uniformity on compact Gram sets follows by contradiction, selecting deterministic sequences satisfying \eqref{eq:9.1} with convergent Gram matrices.
+This establishes for the masked probes the limit
+\[
+                       \Re K_p+{\cal C}_{\beta,s}(-\Im K_p/s)
+ \tag{10.3}\label{eq:10.3}
+\]
+where \(\Re,\Im\) are Hermitian parts.
+The cancellation of imaginary parts uses precisely \(M_-\) in the subtraction.
+In this formula the closing randomness is drawn conditionally on the whole path probe matrix.
+It is generally correlated across the probe coordinates.
+
+\paragraph{Removing the mask.} Choose the location of the closing segment uniformly, independently of the ring, over scalar shifts for the scalar band and over whole cells in the block case.
+For both models the convergence argument is uniform over deterministic sequences of locations with rescaled starting position converging on the circle.
+The path coordinates then see a common limiting rotation of the weights.
+The limit for uniform random locations is therefore the same mixture for all models at matching \eqref{eq:6.6}.
+For now the weights in each path cell use its first site.
+
+Let \(\mathcal R=N^{-1}(H-E)^{-1}\), \(P_O\) the projection off the closing segment.
+Tightness of an off-diagonal probe entry for two independent constant-weight columns implies tightness of \(\|P_O\mathcal R P_O\|_2\) by conditional Gaussian second and fourth moments and Paley--Zygmund.
+Conditionally on the ring the expected squared removed fraction of Hilbert--Schmidt norm is \(O(d/N)\), since every index has that order of probability of being removed.
+Thus \(\|\mathcal R\|_2\) is tight and the removed norm tends to zero in probability, without a second-moment assumption on the inverse.
+
+For the trace of a removed diagonal piece, center a fresh terminal experiment at that piece.
+Each prescribed reserved interval has diagonal compression of \((H-E)^{-1}\) equal to \((F+H_c)^{-1}\) in that experiment.
+By \S9 its absolute trace norm divided by \(N\) is \(O_{\mathbb P}(d^{-1+1/20})\) uniformly in the \emph{choice} of interval.
+The closing segment can be covered by a fixed number of these intervals, using subintervals for the final piece.
+Thus every bounded diagonal weight on the removed sites contributes \(o_{\mathbb P}(1)\) in trace.
+Gaussian variances for the removed forms are bounded by a constant times the squared removed Hilbert--Schmidt norm.
+Conditional Chebyshev restores all probes for weights including their cellwise extensions to the closing segment.
+
+Use the \emph{same random cell partition for all weights}, including the constant one.
+Extend it over the closing segment by intervals of at most \(d\) sites.
+The determinant below is conditional on that partition.
+Passing back to the actual positions at the very end moves every spatial atom by at most \(d/N\).
+This avoids estimating a signed trace against a weight oscillating inside each cell.
+
+\section{Recovery of levels and marks}
+
+For a finite family of nonnegative continuous spatial weights, including \(q_0=1\), use \(Q_l\) on the common random partition in \S10 and put
+\[
+             {\cal D}_N(w)=\det(I+\mathcal R\sum_l w_l Q_l).
+\]
+The traces \(\operatorname{Tr}\mathcal R Q_l\) are tight by subtracting the conditionally centered Gaussian fluctuation from the tight quadratic forms using Hilbert--Schmidt tightness. The scalar bound on eigenvalues gives
+\(|\det(I+B)|\le\exp(\Re\operatorname{Tr}B+\|B\|_2^2/2)\).
+Thus the random entire functions are tight for locally uniform convergence. For \(y_l\ge0\), \(|{\cal D}_N(iy)|\ge1\) by diagonalizing the Hermitian sandwich.
+
+The inverse value is the conditional expectation of \(\exp(-iJ^*(H-E)^{-1}J)\) for a circular Gaussian column of covariance \(\sum y_l Q_l/N\).
+In the real class use \emph{two independent real columns} of that covariance and exponent \(-i/2\) times the sum of the two quadratic forms.
+This gives exactly the same inverse determinant, without a choice of square root.
+
+Mixed products and conjugates use disjoint columns, on the same matrix and partition.
+Equation \eqref{eq:10.3} therefore determines the limits of all mixed moments of inverse evaluations on the rational positive cone.
+By compact moment uniqueness it determines their law.
+Every entire limit has value one at zero and modulus at least one on the positive imaginary cone.
+Successive one-variable identity theorems and the measurable inverse theorem for injective Borel maps of standard Borel spaces determine the entire law uniquely.
+It is common to the two variance models with matching class and \eqref{eq:6.6}.
+
+\paragraph{Simplicity.} Use as comparator an actual Gaussian \emph{block} ring in the same field with \(b_0\in(0,1/2),\ n_0/d_0\to b_0\tau/b_f\), and the GOE or GUE diagonal-block normalization.
+The inconsequential auxiliary perturbation may be omitted in that Gaussian model, which has densities and the required spectral averaging bounds.
+Conditional on its bonds, after division by \(\sqrt{1-2b_0}\) it is a deterministic deformation of independent standard GOE or GUE blocks.
+We use Peled, Schenker, Shamis and Sodin~\cite[Theorems~2--3]{PSSS} in the following form.
+For any deterministic deformation in the same symmetry class and independent normalized Gaussian blocks of sizes \(d_j\) with \(\sum_j d_j=N\), the count \(n_J\) in an interval \(J\) satisfies
+\[
+ \mathbb E n_J\le CN|J|,\qquad
+ \mathbb E[n_J(n_J-1)]\le (CN|J|)^2 .
+\]
+The constants are uniform in the deformation and the block sizes, which may differ.
+Each block has off-diagonal variance \(1/d_j\) and diagonal variance \(2/(\beta d_j)\).
+A common amplitude \(a_0>0\) replaces \(|J|\) by \(|J|/a_0\).
+Thus in rescaled intervals \(I\) the bounds are \(C|I|\) and \(C|I|^2\), respectively.
+
+For any subsequential entire limit the first-axis zeros, with multiplicities, are limits of the finite zeros \(w_\alpha=N(E-\lambda_\alpha)\) by the argument principle. There are no nonreal zeros and the function is nonzero at the origin.
+
+The first bound excludes atoms at any fixed endpoints and the second bound on a mesh of a compact interval gives probability \(O(\delta)\) of a double point there at mesh size \(\delta\) (use overlapping intervals).
+Hence the common limiting zeros are simple.
+This comparison uses no Gaussian critical theorem for the real class.
+
+\paragraph{Recovering the spatial measures.} At a simple finite root
+\[
+  u_\alpha=-\rho\, w_\alpha,\qquad
+  \nu_\alpha(q_l)=
+   \frac{\partial_l{\cal D}_N(w_\alpha,0,\ldots)}
+        {\partial_0{\cal D}_N(w_\alpha,0,\ldots)}
+\]
+by first-order perturbation or expansion of the determinant in an eigenbasis.
+Here \(\nu\) uses the partition positions.
+On compact windows with atom-free endpoints local uniform convergence gives convergence of the roots and of the derivatives, and every approximating root there is eventually simple along a converging realization.
+
+A countable dense nonnegative family of spatial tests, compactness of \(\mathcal P(\mathbb T)\) and count tightness give convergence of the entire marked process. The deterministic vanishing mesh bound in \S10 restores actual positions.
+
+Finally compare the original and initially perturbed matrices.
+The smooth traces of \S1 give the Laplace transforms of the random positive measures \(\sum_\alpha\delta_{u_\alpha}\otimes\nu_\alpha\) on sums of smooth nonnegative products.
+Agreement to \(o(1)\) implies local count tightness by applying \(1-e^{-tX}\ge(1-e^{-tK})1_{\{X>K\}}\) with a smooth majorant of the window, then let \(t\downarrow0\) and \(K\uparrow\infty\).
+Nonnegative smooth partitions of unity on compact rectangles now give convergence of these measures by Laplace uniqueness.
+At a simple limiting projection each small isolating energy interval with atom-free endpoints eventually contains one level, by integrality.
+Its spatial integrals recover the full probability mark.
+Equivalently take a joint subsequential limit with the tight marked configurations and use this uniqueness of the lift.
+This removes the auxiliary noise and completes the argument.
+
+\section{Spatially varying profiles}
+
+This section gives a second, more general formulation. It distinguishes comparison along an arbitrary array from convergence to one law. The formulas in \S\S2--11 are used with cell indices as specified below.
+
+\begin{theorem}[Gaussian comparison]\label{th:array}
+ Let \(S^{(N)}\) be any symmetric stochastic matrix on the scalar circle, supported on distance \(\le LW\), with entries at most \(C/W\) and at least \(c/W\) for distance at most \(cW\).
+Assume that every row, read cyclically and multiplied by \(W\), has total variation at most \(C\).
+Use the same moment, symmetry, bulk and critical-ratio conditions as in \S1.
+Then the distance in any bounded Lipschitz metric for weak convergence of marked process laws to the Gaussian ensemble with this same off-diagonal variance array and nominal Gaussian diagonal tends to zero.
+Both families are tight and all subsequential limits have simple spectral projection.
+There is no periodic cell assumption on this variance array.
+\end{theorem}
+
+\begin{theorem}[Locally frozen profiles]\label{th:frozen}
+Under the hypotheses of Theorem~\ref{th:array}, suppose further that off a finite set of macroscopic locations the profile freezes locally to convolution kernels.
+More precisely for every continuity position \(x\) and site sequence \(i/N\to x\), the \(\ell^1\) distance of its displacement row to \(p^{(N)}_x(k)\) tends to zero.
+For each such \(x\) these are even probability kernels satisfying the uniform hypotheses of \S1 with
+\[
+ b(x)=\lim_N W^{-2}\sum_{k>0} k^2p^{(N)}_x(k).
+\]
+Assume \(b\) is piecewise continuous, with the core and support bounds uniform.
+There is then convergence of the full marked law.
+Its construction uses the original spatial coordinates and probe weights.
+Starting from a uniformly chosen origin \(o\in\mathbb T\), use rate-one transmission time up to relative position \(z\) equal to
+\[
+                   \Theta_o(z)=\frac{\tau}{4s^2}
+                          \int_0^z\frac{dq}{b(o+q)} .
+ \tag{12.1}\label{eq:12.1}
+\]
+Use the time \(\Theta_o(z)\) for a tag at \(o+z\) in \S8.3, and \(\Theta_o(1)\) at closure.
+Sampling of a tag still uses the spatial Lebesgue measure weighted by its test.
+Only the diffusion is reparametrized.
+Equation \eqref{eq:10.3} and \S11 complete the construction.
+In particular the law depends on the local kernels only through \(b(\cdot)\) at fixed \(E,\tau,\beta\).
+\end{theorem}
+
+For example, take a nonnegative smooth periodic \(f(x,u)\), even in the compactly supported displacement \(u\), with \(\int f(x,u)du=1\) and a uniform positive core.
+This includes piecewise smooth dependence on \(u\) with finitely many fixed breakpoints and uniformly bounded derivatives on the pieces, with even values at the breakpoints.
+Form the symmetric entries \(W^{-1} f((i+k/2)/N,k/W)\) for displacement \(k\).
+Their row sums are \(1+O(W^{-1}+W/N)=1+O(W^{-1})\) by a Riemann sum and the bounded spatial derivative.
+Divide by a common \(1+C'/W\) large enough for row sums at most one and fill the remaining nonnegative deficits on the diagonal.
+This gives exactly the hypotheses with \(b(x)=\int_0^\infty u^2 f(x,u)du\).
+The diagonal convention of \S1 permits the actual diagonal variances to be changed.
+More generally the comparison covers piecewise smooth supported kernels with moving edges whenever the stated row variation, stochasticity and core bounds hold.
+
+\subsection{Local steps and mean terms}
+
+Use the same size \(d\) as for convolution and write \(C_j\) for the within-cell variance, \(B_j\) for the forward rectangle,
+\[
+       h_j={\bf1}-B_{j-1}^t{\bf1}=C_j{\bf1}+B_j{\bf1},
+       \qquad h_{j+1}={\bf1}-B_j^t{\bf1}.
+\]
+For a first port only the actually exposed incident bond enters its lead.
+At the far port reverse the orientation.
+Use \(h_j\) on old and \(h_{j+1}\) on new indices of \eqref{eq:2.1}, and use each actual lead in \eqref{eq:2.2}.
+These diagonals have uniform BV bounds by symmetry and the column variations.
+All matrices \(d\mathcal V\) in the argument still have the separable estimate.
+Indeed expand \emph{each row in the column variable} by discrete Fourier series.
+The bound \(C/(1+\min(k,m-k))\) on its coefficients is uniform in the row, so at frequency \(k\) the entire column of coefficients can be divided by that bound to supply one bounded left factor.
+Thus the same \(O(\log d)\) coefficient mass suffices even if discontinuities move from row to row.
+Restrictions, rearrangements of boundedly many intervals and reversals within them give the same property in the terminal experiment and \S9.
+Uniform row and column variation gives all sup-to-BV estimates.
+The gap argument of \S3.1 uses only bounded row sums, the core paths and a positive bottom loss.
+The moment and expansion arguments of \S\S3.2--3.3 apply literally with these rectangles.
+
+For the contraction use \(H_{z,j}=C_j+zB_j B_j^t\) and \(P_{+,j},P_{A,j}\) built with them. In \S3.4 replace \(Bh\) by \(B_j h_{j+1}\). Indeed \(H_{1,j}{\bf1}+B_j h_{j+1}=h_j\). This proves
+\[
+ |P_{+,j}|h_{j+1}\le(1-c)h_j,\qquad
+ P_{A,j}h_{j+1}\le h_j+O(e).
+\]
+The contractions of the transpose in \eqref{eq:3.8} now run from the old weighted \(\ell^1\) norm to the new one.
+The same prefix proof works at every layer because the next cell's matrices have uniformly bounded variation.
+For the surviving triple word in \eqref{eq:3.6}, write an insertion at output as \([h_{j+1}]^{1/2}[f]R'[g_0][h_{j+1}]^{1/2}\).
+The two new functions at input are \([h_j]^{-1}P_{+,j}[h_{j+1}]f\) and the same map applied to \(g_0\).
+The old \(h_j^{1/2}\)'s flank the result.
+Consequently the geometric estimate of \S4.2 is unchanged.
+
+\paragraph{Approximation in the row variable.} To replace \eqref{eq:4.1} we allow discontinuities in the row index. Partition the rows of the top fresh variance rectangle into at most \(C K_0+1\) consecutive intervals in such a way that
+\[
+       \|\mathcal V_{i,:}-\mathcal V_{i',:}\|_1\le C/K_0
+\]
+inside each interval.
+This is possible since \(\sum_i\|\mathcal V_{i+1,:}-\mathcal V_{i,:}\|_1\le C\) by the column BV bound.
+Cut greedily at accumulated variation \(1/K_0\), including the crossing increment in the budget charged for each cut.
+Let \(v_0=d(\mathcal V_{i,:}-\mathcal V_{i',:})\) on such an interval.
+Its sup norm is bounded and \(\|v_0\|_{\ell^2}\le C\sqrt{d/K_0}\).
+In \eqref{eq:3.9} the old \(\epsilon\) tested against any such deterministic vector has size \(\prec K_0^{-1/2}\).
+In fact the centered part is a trace as in \S3.2 at the preceding layer, the mean residual has Euclidean norm \(O(d^{-1/2})\) by \eqref{eq:3.4}, and the shift has sup norm \(\prec d^{-1}\).
+This argument applies to polynomial lists and to the initial pair.
+After a restart use one ordinary step first.
+The current mean diagonal in \S4.1 has the same decomposition with the old \(\epsilon\) on top.
+It follows that \(d w\) is approximated on those intervals with sup error \(\prec K_0^{-1/2}\).
+Set \(K_0=\lceil d^{1/4}\rceil\).
+This is precisely the approximation used in \eqref{eq:4.4}.
+All remaining estimates of \S\S4--5 are conditional on the current rectangle and use only the same uniform constants.
+
+\subsection{Deterministic sequence of rates}
+
+For each cut and each size, start a deterministic recursion at the first near cell with \(\mathfrak A_1=[1/h_1]\) and any probability row \(\pi_1\) with bounded density relative to uniform, for example uniform. Define
+\[
+ \begin{aligned}
+ \mathfrak A_{j+1}&={\cal F}_j(\mathfrak A_j),\qquad
+ Q_j=[h_j]^{-1}P_{\mathfrak A_j,j}[h_{j+1}],\qquad \pi_{j+1}=\pi_j Q_j ,\\
+ W_j^o&=(I-H_{1,j}\mathfrak A_j)^{-1}H_{1,j},\qquad
+ p_{j,i}=\pi_{j,i}/h_{j,i},\qquad
+ \kappa_j=\frac{d}{4s^2}p_j^t W_j^o p_j .
+ \end{aligned}
+ \tag{12.2}\label{eq:12.2}
+\]
+In the last contraction we use the entries of \(p_j\) as a column.
+As in \eqref{eq:6.1}, the symmetric nonnegative matrices \(\mathfrak A_j\) have diagonal at least one and \(\mathfrak A_j h_j={\bf1}\).
+The \(Q_j\)'s are stochastic and have a common uniform minorization on the first \(c d\) coordinates.
+All entries of \(W_j^o\) are between \(c/d\) and \(C/d\).
+In particular \(c\le\kappa_j\le C\), and \(\max_i\pi_{j,i}\le C/d\).
+
+The comparison in \eqref{eq:6.3} now uses the deterministic sequence \(\mathfrak A_j\) instead of a fixed point.
+In the iterated difference identity the right test, after removing the appropriate \(h_j\), is propagated by the successive \(Q_j\)'s acting from later to earlier cells.
+The oscillation shrinks at every step, and constant components still cost only \eqref{eq:2.2}.
+All the uniform BV bounds for the matrix differences hold.
+In \eqref{eq:6.4}, centering a test at time \(j+1\) by \(\pi_{j+1}\) makes its image centered by \(\pi_j\).
+This proves \eqref{eq:6.4} with the varying \(\pi_j\).
+It follows that \eqref{eq:6.5} holds with \(\kappa_j\) at the current step, including the word tests.
+Restarting a finite approximation leaves \eqref{eq:12.2} unchanged since \eqref{eq:6.3} forgets its input on logarithmic stretches.
+
+Interpolate the deterministic time accumulating \(\kappa_j/d\) per step against relative position \(j d/N\), extending over the \(O(d/N)\) missing endpoints by a bounded positive slope.
+These functions are uniformly bi-Lipschitz, with values starting at zero up to an immaterial \(O(1/d)\) shift.
+Along any deterministic sequence of cuts take a subsequence with convergent rescaled cut and uniformly convergent time functions.
+Use the new time grid in \S\S7--8.
+Its mesh is comparable to \(1/d\).
+All conditional drifts and brackets have the same coefficients in the new units and the Riemann sums, moment estimates and stopped entrance estimates hold with changed constants.
+Tag positions are sent to the limiting times by the limiting strictly increasing map.
+Thus the path law is determined by this map and the spatial origin, with no dependence on the higher moments.
+
+The argument for convergence of the averaged masked probes over random cuts can also be phrased by coupling the random origin and interpolated time function along any weakly convergent subsequence of their joint laws.
+The space of these pairs is precompact.
+Conditional on each coupled sequence the deterministic convergence just proved applies, using the same cuts for the two ensembles (one may sample the original grid index conditionally on the pair).
+Bounded convergence gives common limiting mixed tests.
+This reasoning only applies to the masked probes before the averaging argument in \S10.
+The Hilbert--Schmidt restoration itself still uses uniform independent cuts.
+
+The fresh terminal segment has the two actual end leads and \(h=1\) on all extra sites.
+All arguments of \S\S9--10 hold, including a new terminal experiment centered on each prescribed interval in the uniform-in-location probability bound.
+In \S11 use the Gaussian comparator with this array.
+To obtain the required count bound, partition the circle into intervals of lengths between \(c_2 W\) and \(2c_2 W\) inside the core.
+Subtract from its covariance independent normalized GOE or GUE blocks multiplied by a sufficiently small common fixed amplitude, leaving nonnegative variances by the lower bound (choose double diagonal variance in the real comparator).
+Condition on the independent Gaussian remainder and apply the same deformed-block factorial bounds.
+This proves simplicity in any joint subsequential limit.
+Thus the full marked laws along any such subsequence have the same limit.
+Tightness and subsequence selection prove the comparison assertion.
+
+\subsection{Evaluation for locally frozen profiles}
+
+We verify \eqref{eq:12.1} without requiring a rate for freezing.
+At any bulk sequence of cells with macroscopic position tending to a continuity point \(x\), a fixed number \(M_0\) of preceding cells has matrices \(C_j,B_j\) within \(o(1)\) in maximum absolute row and column sum norm of the corresponding frozen matrices.
+This follows by selection of a worst site, symmetry, and the displacement hypothesis for both endpoints.
+The two \(h\)'s are uniformly close to the frozen \(h\).
+For a fixed number of steps the recursion \eqref{eq:12.2} is continuous uniformly in dimension in these matrix norms, and in \(\ell^1\) on probability rows.
+Indeed all inverses have bounded row and column sums by the positive power majorants and symmetry or reversed multiplication.
+Use the inverse difference identity.
+The coefficient \(\kappa_j\) is also continuous for these perturbations, since \(d\|p_j\|_\infty\le C,\ \|p_j\|_1\le C\) and \(\|W_j^o\|_{\max}\le C/d\).
+
+To justify discarding earlier cells, run a second deterministic recursion initialized \(M_0\) cells earlier at the local diagonal \([1/h]\) and uniform probability.
+In the normalized bilinear norm of \S6.1 the difference after \(k\) steps is at most \(C(1-c)^k\), by \eqref{eq:6.1} and oscillation contraction.
+Smoothing on both sides of this difference as in \eqref{eq:6.3} gives entry errors at most \(C(1-c)^k/d\) in \(W_j^o,P_{\mathfrak A_j,j}\) at that distance.
+Probability rows then differ by at most \(C(1+k)(1-c)^k\) in \(\ell^1\), after decreasing \(c\) if necessary, by the stochastic minorization and summing the kernel errors.
+Thus \(\kappa_j\) changes by at most \(C(1+M_0)(1-c)^{M_0}\).
+
+The identical argument compares a finite frozen recursion to its fixed point.
+First send \(N\to\infty\) for fixed \(M_0\), then \(M_0\to\infty\).
+By \eqref{eq:6.6} for the frozen kernel the time slope \((N/d^2)\kappa_j\) tends to \(\tau/(4s^2 b(x))\).
+This holds along any sequence of origins tending to \(o\) for almost every relative position.
+The slopes are bounded, so integration and equicontinuity give uniform convergence to \eqref{eq:12.1}.
+The comparison and the subsequence argument above now give convergence to one law.
+
+
+\clearpage
+\section*{Scope of the finite checks}
+
+The companion program \texttt{verify.py} checks the four-step controls at widths 1--4, the mixed third moment, cumulant orientations through order 14 (explicit matrix products through order 7), rational layer and closing identities including unequal leads, and the two covariance maps.
+At source sizes 1--7 it checks polynomial duality and the Lagrange residue identity of \S9.2 at rational data.
+It also checks four convolution profiles, an exactly soluble nonconstant Riccati fixed point, three changing cells in \eqref{eq:12.2}, both transmission generators up to rank 3 and powers 1--4, the entrance recursion through power 24, the DMPK normalization on a rational configuration, and selected exponent identities and inequalities including the \S9.1 counts through order 32.
+It does not prove concentration, a local law, stochastic tightness, convergence or any external input.
+
+
+\section*{Acknowledgments}
+Peiwei Wu and Qian Peng conceived the research program, formulated the proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
+
+\begin{thebibliography}{PSSS}
+\bibitem[BvH]{BvH} T. Brailovskaya and R. van Handel,
+Universality and sharp matrix concentration inequalities,
+\emph{Invent. Math.} \textbf{239} (2025).
+\arxiv{2201.05142}.
+
+\bibitem[B]{Butz} M. Butz,
+Existence of a unique strong solution to the DMPK equation,
+\emph{J. Math. Phys.} \textbf{53} (2012).
+\arxiv{1205.3396}.
+
+\bibitem[DG]{DG} P. Deift and D. Gioev,
+Universality in random matrix theory for orthogonal and symplectic ensembles,
+\emph{Int. Math. Res. Pap. IMRP} (2007), Art. ID rpm004.
+\arxiv{math-ph/0411075}.
+
+\bibitem[GR]{GR} P. Ghosal and G. Remy,
+Quantum unique ergodicity and the critical crossover for 1-d Gaussian band matrices,
+preprint (2026). \arxiv{2611.15085}.
+
+\bibitem[LSY]{LSY} B. Landon, P. Sosoe and H.-T. Yau,
+Fixed energy universality of Dyson Brownian motion,
+\emph{Adv. Math.} \textbf{346} (2019), 1137--1332.
+\arxiv{1609.09011}.
+
+\bibitem[PSSS]{PSSS} R. Peled, J. Schenker, M. Shamis and S. Sodin,
+On the Wegner orbital model,
+\emph{Int. Math. Res. Not. IMRN} \textbf{2019} (2019), no.~4, 1030--1058.
+\arxiv{1608.02922}.
+\end{thebibliography}
+\end{document}
