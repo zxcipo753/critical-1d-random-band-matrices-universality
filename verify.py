@@ -63,8 +63,8 @@ ii = Z(0, 1)
 def finite():
     # Directed walks. Use numerator units of 1/(4W), pairings for the
     # Gaussian and finite phase sums by the four-element character table.
-    roots = [1, 1j, -1, -1j]
-    phase = {(p, q): int(sum((z**p*z.conjugate()**q).real for z in roots))//4
+    # The fourth roots have average character 1 exactly at multiples of 4.
+    phase = {(p, q): int((p-q) % 4 == 0)
              for p in range(5) for q in range(5)}
     for W in range(1, 5):
         N = 4*W
@@ -237,7 +237,21 @@ def test_layer():
     port = inv(block(inv(old),J+O,star(J+O),sm(ii,I)))
     check(cut(port,4,4)==inv(sub(sm(ii,I),mul(star(J),cut(old,0,0),J))),
           'joint tag Cayley transform')
-    print('Exact noncommuting layer, two Ward identities, tag and ring closure passed.')
+    # Matched ports in (8.5), masses with rational square roots.
+    s = -a.y
+    root = diag([F(2,3), F(5,4)])
+    mass = mul(root,root)
+    ktag = mul(star(J),cut(old,0,0),J)
+    z = sub(I,sm(2*ii*s,mul(root,inv(sub(sm(a.bar(),mass),ktag)),root)))
+    centered = sm(ii,sub(mass,sm(2,mul(root,inv(sub(I,z)),root))))
+    check(sm(s,centered)==sub(ktag,sm(a.x,mass)), 'matched probe normalization')
+    check(sub(I,sm(2*ii*s,mul(root,inv(sm(a.bar()-a,mass)),root)))==O,
+          'matched birth at zero')
+    scalar = Z(F(2,5),F(-1,3))
+    cayley = ii-2*ii/(1-scalar)
+    check(-cayley.y == (1-scalar*scalar.bar())/((1-scalar)*(1-scalar.bar())),
+          'single tag density ratio')
+    print('Exact noncommuting layer, two Ward identities, matched tags and ring closure passed.')
 
 
 def trace(a):
@@ -524,6 +538,9 @@ def test_entrance():
                 (x+y-2*x*y)/(x-y) for y in vals if x!=y))
             drift=-F(2,beta)*x*x+2*x*(1-x)*sum(y/(x-y) for y in vals if x!=y)
             check(standard*norm/beta == drift, 'DMPK time')
+            smooth = -F(2,beta)*x*x - 2*(n-1)*x*(1-x)
+            singular = 2*x*x*(1-x)*sum(1/(x-y) for y in vals if x != y)
+            check(smooth + singular == drift, 'DMPK chamber drift split')
             check(F(4,norm)*x*x*(1-x)*norm/beta==2*(1+(beta==1))*x*x*(1-x),
                   'DMPK variance')
     print('Entrance integrals through k=24 and both normalizations of finite DMPK.')
@@ -540,12 +557,16 @@ def test_varying_cells():
     A=inv(diag([z[0] for z in h]))
     pi=[[Z(F(1,2)),Z(F(1,2))]]
     rates=[]
+    diagonal_blocks = []
+    initial_A, initial_p = A, mul(pi, A)
+    energy_terms = []
     for j,B in enumerate(bonds[1:]):
         hn=sub(one,mul(star(B),one))
         row=sub(h,mul(B,one))
         c=F(4+j,40)
         C=[[row[0][0]-c,Z(c)],[Z(c),row[1][0]-c]]
         check(mul(C,one)==row and h!=hn,'inhomogeneous row budget')
+        diagonal_blocks.append(sub(inv(initial_A) if j == 0 else I, C))
         H=add(C,mul(B,star(B)))
         bound=inv(sub(I,mul(H,A)))
         P,W=mul(bound,B),mul(bound,H)
@@ -563,12 +584,48 @@ def test_varying_cells():
         rate=mul(p,W,star(p))[0][0]
         check(rate.y==0 and rate.x>0,'finite clock positivity')
         rates.append(rate.x)
+        R = inv(A)
+        K = inv(sub(R,C))
+        L = mul(K,B)
+        sigma = mul(p,R)
+        energy_terms.append(mul(sigma,K,star(sigma))[0][0])
+        check(mul(L,one)==one, 'stochastic harmonic extension')
         A=cut(response,2,2)
         h=hn
         pi=mul(pi,Q)
         check(mul(A,h)==one and mul(pi,one)==[[Z(1)]],'changing conservation')
+        pn = mul(pi,inv(diag([r[0] for r in hn])))
+        check(mul(pn,inv(A))==mul(sigma,L), 'transport of source charge')
     check(len(set(rates))==3,'varying clock')
-    print('Three changing cells with distinct incoming and outgoing leads. Full ladder checked.')
+    # Independently solve the six-dimensional grounded network, leaving
+    # the last (fourth) cell at potential zero.
+    network = []
+    for j in range(3):
+        row_blocks = []
+        for k in range(3):
+            if j == k:
+                part = diagonal_blocks[j]
+            elif k == j+1:
+                part = sm(-1,bonds[k])
+            elif j == k+1:
+                part = sm(-1,star(bonds[j]))
+            else:
+                part = O
+            row_blocks.append(part)
+        network.extend([sum((a[i] for a in row_blocks), []) for i in range(2)])
+    gram = cut(inv(network),0,0)
+    source = mul(initial_p,inv(initial_A))
+    energy = mul(source,gram,star(source))[0][0]
+    check(energy==sum(energy_terms), 'grounded energy via elimination')
+    final_source = mul(pn,inv(A))
+    endpoint = (mul(final_source,A,star(final_source))[0][0]
+                - mul(source,initial_A,star(source))[0][0])
+    check(energy + endpoint == sum(rates), 'clock telescoping')
+    wired = mul(inv(gram),one)
+    resistance = Z(1)/mul(star(one),wired)[0][0]
+    wired = sm(resistance,wired)
+    check(mul(star(wired),gram,star(source))==[[resistance]], 'wired reciprocity')
+    print('Three changing cells. Full ladder, grounded energy and wired reciprocity passed.')
 
 
 def test_real_closure():
@@ -605,9 +662,13 @@ def test_real_closure():
     pred=add(kp,mul(star(Y),K,sub(cut(g,0,0,3,3),R),star(K),Y),
              mul(star(p),sub(inv(add(f,final)),mm),p))
     check(pred==mul(star(J),cut(inv(exact),0,0),J),'actual real closure (10.2)')
+    middle = mul(star(Y),K,sub(cut(g,0,0,3,3),R),star(K),Y)
+    gram = mul(star(p),star(mm),v,mm,p)
+    check(sub(middle,star(middle)) == sm(2*ii*s,sub(mul(star(Y),h,Y),gram)),
+          'exact terminal imaginary-part correction')
     unit=mul(R,star(K))
     check(mul(star(unit),unit)!=eye(3),'nonunitary endpoint product')
-    print('Exact real closure and nonunitary lead product checked.')
+    print('Exact real closure, terminal Gram correction and nonunitary lead product checked.')
 
 
 

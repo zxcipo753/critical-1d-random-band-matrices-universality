@@ -7,6 +7,8 @@
 \usepackage[unicode,colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
 \hypersetup{pdftitle={Universality of eigenvalues and eigenvector profiles for critical one-dimensional random band matrices},pdfauthor={Peiwei Wu and Qian Peng}}
 \newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
 \newcommand{\Ek}{\mathbb E^{\circ}}
@@ -23,13 +25,13 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We study periodic random band matrices with independent entries when \(N/W^2\to\tau\in(0,\infty)\).
-In the real symmetric and complex Hermitian classes we prove joint convergence of the unfolded bulk eigenvalues and the spatial probability measures of their eigenvectors.
-For finite-range convolution profiles with a positive core and bounded scaled variation, the limit agrees with that of a Gaussian block ring.
-The matching parameter is \(\tau/b_f\), where \(b_f\) is half the limiting second moment of a jump in units of the bandwidth.
-The result includes the hard cutoff and discrete entry laws.
-For spatially varying bands we prove Gaussian comparison and identify the accumulated transmission time when the profile admits local convolution limits.
-The proof relates a stationary transmission covariance to a harmonic flux and constructs the entrance law by comparison of finite systems.
+For periodic one-dimensional random band matrices with finite-range convolution variances, a uniform positive core, bounded scaled variation and convergent scaled second moment, we prove joint convergence of the unfolded bulk levels and eigenvector mass profiles when \(N/W^2\to\tau\in(0,\infty)\).
+At energy \(E\in(-2,2)\) the limit depends only on the symmetry class and \(t=\tau/((4-E^2)b_f)\), where \(b_f\) is half the limiting second moment in bandwidth units.
+We allow independent centered real or complex upper entries with uniformly bounded scaled moments, with vanishing off-diagonal second moments \(\mathbb E H_{xy}^2\) in the complex class.
+This includes discrete laws and hard cutoffs. We obtain the same limit for nearest-neighbour block rings with matching parameters.
+The limiting profiles have strictly positive densities with pointwise H\"older exponent \(1/2\) almost surely at each fixed point.
+For spatially varying bands with the same uniform bounds, subsequential laws are classified by a transmission time computed from effective resistances and recovered from the distribution of a typical profile.
+In the homogeneous family the subsequent limits \(t\downarrow0\) and \(t\to\infty\) give respectively the GOE or GUE bulk process with uniform profiles and a Poisson process with independent uniformly located point masses.
 \end{abstract}
 
 
@@ -48,6 +50,13 @@ For example, with a hard cutoff and cells of length \(3W\), the first \(2W\) row
 Even the direction in which transmission should be averaged now has to be determined.
 A second difficulty occurs for real entries, where a transpose contraction changes both the drift calculation and the fluctuations.
 Our comparison retains the full variance matrix of each cell and bond.
+
+The second-moment scaling goes back to the sigma-model analysis of Fyodorov and Mirlin~\cite{FM}.
+For energies near zero, Lopatto~\cite[Vol.~I, Theorem~1.10]{Lo} studies a complex Gaussian chain with profile \((I-W^2\Delta)^{-1}\) for the Neumann Laplacian \(\Delta\) and obtains a mass-biased exponential Brownian law for a single energy-selected profile.
+The boundary conditions matter here. Our profiles live on a circle, and our sampling identity uses an absorbing path with both ends present.
+For the periodic complex Gaussian block model, Ghosal and Remy~\cite[Theorems~1.3--1.4]{GR} prove joint convergence, positive profile variance against nonconstant smooth tests, and sine and Poisson spectral limits in successive regimes of their critical family.
+We first keep the critical time finite and positive. Theorem~\ref{th:ends} then takes the two successive limits for the full marked process in both classes.
+These limits do not give simultaneous estimates for widths outside the critical regime, such as the bulk statistics results of Yau and Yin~\cite{YY}, Erd\H{o}s and Riabov~\cite{ER}, or Fan and Zou~\cite{FZ}.
 
 \paragraph{Models.}
 Write \(\mathbb T=\mathbb R/\mathbb Z\), let \(N,W\to\infty\), and use periodic distance on \(N\) sites. In the convolution model take
@@ -71,7 +80,7 @@ Computing \(b_f\) from the one-step second moment of scalar indices in the block
 
 Let the upper entries be independent and centered.
 Off the diagonal assume \(\mathbb E|H_{xy}|^2=S_{xy}\) and choose either real symmetric (\(\beta=1\)) or complex Hermitian with \(\mathbb E H_{xy}^2=0\) (\(\beta=2\)).
-Real diagonal variances can be \(S_{xx}\), \(2S_{xx}\), or arbitrary \(O(1/W)\).
+The variances of the real diagonal entries in either class can be \(S_{xx}\), \(2S_{xx}\), or arbitrary \(O(1/W)\).
 Require all fixed moments of \(\sqrt W\, H_{xy}\) bounded uniformly and zeros on missing edges.
 No homogeneity of higher moments is imposed.
 We take the Gaussian reference to have diagonal variances \(2S_{xx}/\beta\).
@@ -84,9 +93,9 @@ Write \((\lambda_\alpha,v_\alpha)\) for the eigenpairs, choosing any measurable 
 \]
 converges vaguely in law on \(\mathbb R\times\mathcal P(\mathbb T)\), with weak probability-measure marks, to a law depending only on
 \[
-                    \beta,\quad E,\quad \tau/b_f .
+                    \beta,\qquad T_{\rm tot}=\frac{\tau}{4s^2 b_f}.
 \]
-It has simple spectral locations.
+The limit is stationary under spectral translations and has simple spectral locations of unit intensity. Its marks almost surely have strictly positive densities of every H\"older order below \(1/2\). At fixed \(\beta\) the distribution of a typical mark determines \(T_{\rm tot}\).
 In particular for either class it agrees with the limit of the Gaussian block model at any \(b_0\in(0,1/2)\) with \(n_0/d_0\to b_0\tau/b_f\).
 The result holds for either parity of the block count.
 The same conclusion holds at deterministic \(E_N\to E\), with unfolding at \(E_N\).
@@ -106,7 +115,10 @@ The comparison makes no identification with the bulk process of a single GOE mat
 Theorems~\ref{th:array} and~\ref{th:frozen} in \S12 treat spatially inhomogeneous bands.
 Under uniform range, core and variation bounds we obtain comparison to a Gaussian array.
 A local freezing condition yields convergence with an explicit spatial change of time.
-We retain the actual variance kernels throughout the proof.
+Theorem~\ref{th:profiles} in \S\ref{sec:profile} shows that the clock itself is identifiable.
+At fixed symmetry class, two limiting clocks on the same spatial circle give the same marked law exactly when they agree.
+For the typical profile, sampled from the intensity measure in a unit spectral window, the clock increment on a short arc is asymptotic to \(\beta/4\) times the expectation of the squared density increment divided by the density at the right endpoint, as made precise in \eqref{eq:13.2}.
+In particular the combination of energy and bandwidth in Theorem~\ref{th:main} cannot be dropped.
 
 We allow deterministic energies \(E_N\to E\) in the bulk, using the current \(s_N,a_N\) in all estimates.
 Constants are uniform on compact bulk sets.
@@ -116,19 +128,32 @@ Replace \(S\) by \((S+c_0 I/W)/(1+c_0/W)\), and divide \(H,E\) by \(\sqrt{1+c_0/
 The actual diagonal is free, the second-moment limit is unchanged, and the rescaled energy coordinates change only by a factor tending to one.
 
 \paragraph{Outline of the proof.}
-We use the matched leads, transmission variables, probes and determinant recovery introduced for the Gaussian block problem in~\cite{GR}. Three features of the argument will be important.
+We use the matched leads, transmission variables, probes and determinant recovery introduced for the Gaussian block problem in~\cite{GR}. The proof has four parts.
 
 \begin{itemize}
 \item In \S\S2--6 we follow the two transmitted directions through successive cells.
 A matrix equation for squared resolvents replaces the scalar transmission coefficient.
 Its stationary weight gives the reciprocal of a flux across one cut, which determines the time change.
+For varying cells the same matrix elimination computes a wired resistance up to two endpoint errors, each of order \(1/d\) for cell size \(d\).
 \item In \S\S7--8 the real transpose contraction survives in the covariance.
 We construct the entrance in both classes by ordering finite transmission diffusions.
 Gaussian probes attached along the path then record the dependence on position.
 \item In \S\S9--11 we close the ring.
 The reserved interval can be shorter than the support radius, so its exterior includes edges that jump across it.
 We combine a relative local estimate with a short Gaussian addition and a resolvent estimate along a characteristic to reach the real axis.
+Three disjoint choices of the omitted segment and a resolvent difference at two energies then let us restore any deterministic cut.
+\item After the array extension in \S12, \S13 uses this freedom to put the cut at an observation point.
+A large off-diagonal probe entry selects a single pole. Its residue on the open path yields the mark law after weighting by the total mass of a Gaussian field. The reflection of a matched probe starts at zero, so its first fluctuations give the local roughness of the density.
+In \S14 we use the same sampling identity to control the absorption of a long path. A bounded exponential of the probe form then allows us to change its exterior and compare disjoint arcs with independent rings.
 \end{itemize}
+
+\paragraph{External inputs.}
+The independent-sum spectral inclusion~\cite{BvH} is used in \S3.1.
+The closing argument uses real fixed-energy universality~\cite{LSY} and the classical orthogonal bulk kernel~\cite{DG}, also used in \S13.1.
+Section~9.2 derives the unitary kernel directly.
+Gaussian block bounds~\cite{PSSS} give simplicity and control the pole selection.
+The chamber argument is included in \S8.2.
+The comparison to~\cite{GR} identifies one special case after the intrinsic construction. Neither that preprint nor~\cite{Lo} is a premise of the proof.
 
 \paragraph{Notation and conventions.}
 Theorem numbers in external citations refer to the linked texts. We state the input used in each application.
@@ -271,6 +296,12 @@ Define
  u=\|\mathcal V\operatorname{dg}(M^0-aI)\|_\infty .
 \]
 
+\begin{proposition}[Uniform layer estimates]\label{prop:layer}
+In each of the three experiments, condition on the old input with \(e\) sufficiently small. The inverse and the subtracted weighted difference satisfy \eqref{eq:3.2} with overwhelming probability. With the cutoff of \S3.2 their bilinear and trace fluctuations obey the moment bounds there, and the one- and two-resolvent means satisfy \eqref{eq:3.4}--\eqref{eq:3.5}. The constants are independent of \(\|X\|\).
+\end{proposition}
+
+We prove the proposition in \S\S3.1--3.3. Section~3.4 propagates its input hypothesis along the path.
+
 \subsection{A stability and gap argument}
 
 Write \(\mathcal A=|M^0|^{\circ2}\) for entrywise squared moduli.
@@ -312,7 +343,7 @@ For clarity, the free comparison has a fixed gap around zero. Its matrix Cauchy 
 This follows by expansion at infinity and the noncrossing pair recursion for a free semicircular family, then analytic continuation.
 At zero for the leading map the solution is the off-diagonal matrix with blocks \(M^*,M\) in upper and lower order.
 The derivative \(Y\mapsto M_{\rm h}{\cal L}[Y]M_{\rm h}\) for that leading map has geometrically decaying powers in operator norm.
-After the first application track only four vectors of diagonals, using exactly the row estimates above for \(M\) in place of \(M^0\).
+After the first application track only four vectors of diagonals. In block position \(ij\) the two flips of the covariance and the two off-diagonal multipliers return the same input position \(ij\). The absolute majorant is one of the three products with \(\mathcal V\) above, with \(M\) in place of \(M^0\). This replacement changes the row bounds by \(O(u)\) by Cauchy--Schwarz on rows and columns.
 The first and last full matrix factors are uniformly bounded.
 The small perturbation in \eqref{eq:3.1} preserves the inverse and the geometric bound, by taking a fixed contracting power.
 The implicit equation therefore gives a bounded analytic branch on a fixed disk, Hermitian on its real diameter.
@@ -339,7 +370,7 @@ This uniformity matters for the Schur complement \(X\).
 In the truncated hermitization the variance norm parameter is \(O(1)\) by the row sums.
 The covariance square-root norm is \(O(d^{-1/2})\) since each independent entry occurs a bounded number of times.
 The summand bound is \(O(d^{-2/5})\).
-Taking the tail parameter a sufficiently large multiple of \(\log d\) gives the inclusion.
+Taking the tail parameter a sufficiently large multiple of \(\log d\) gives the inclusion. In the notation of that theorem, \(\sigma_*\le v=O(d^{-1/2})\), \(\sigma=O(1)\), \(R=O(d^{-2/5})\), so even the term \(R^{1/3}\sigma^{2/3}(\log d)^{2/3}\) tends to zero.
 This also gives the usual bounded norm of the centered blocks, by application with zero deterministic part (the free norm is at most twice the variance parameter by the pairing expansion).
 We obtain
 \[
@@ -405,7 +436,7 @@ Conditioning on all other variables gives weights \(d^{-1}(L_i^0)^2+d^{-2}(H_i^0
 For the additional \(d^{-1}|\zeta_i|^2(H_i^0)^2 Z_1^{p-2}\), first return to \(|F_i-\mathbb E F|+|F-F_i|\), average \(\zeta_i\), and then use \(H_i^0\le C H_i\) after restoring \(Z_1\).
 All pure difference terms sum to \(O_p(r_0^p)\) by the expected envelope sums and \(d^{-1/2}L_i^0+d^{-1}H_i^0\le C r_0\).
 The remaining term is \(O_p(r_0^2\mathbb E Z_1^{p-2})\).
-This proves the estimates by induction and Hölder.
+This proves the estimates by induction and H\"older.
 
 \paragraph{Counting the internal entries.} Let \(P\) be an identity or a right exterior weight. For \(H_*GP\), a cumulant of order \(r\) acts by \emph{\(r-1\) derivatives}. After the initial \(i\to j\), its chains are
 \[
@@ -565,6 +596,9 @@ In these assertions the combinations of rows or columns must be fixed \emph{befo
 Write \(\mathbb E_j\) for ordinary conditioning on \(\mathscr F_j\).
 We retain \(\Ek_j\) for the killed mean of a layer word.
 
+A conditional bias of order \(d^{-1}\) could change the limit over \(O(d)\) steps.
+We first isolate the terms of that size. Their cancellation uses the \emph{same} resolvent signs in \eqref{eq:3.5}, whereas the noise surviving in \eqref{eq:4.5} uses opposite signs.
+
 \subsection{Decomposition of the conditional mean}
 
 Suppress the flanking \([h]^{-1/2}\)'s for \(\Delta_0\). The top row identity is
@@ -639,6 +673,10 @@ Deterministic end weights are incorporated throughout.
 A first step from arbitrary directions can use the crude \(O_\prec(d^{-1/2})\) bound by \eqref{eq:3.4}.
 
 \subsection{Cancellation of the residual drift}
+
+\begin{lemma}[Cancellation along a stretch]\label{lem:stretch}
+For transported rows and columns, the conditional mean between them satisfies \eqref{eq:4.4} after \(C_1\log d\) ordinary steps, in the matrix and frozen trace tests specified below, provided \(\xi\le1/32\). The estimate is homogeneous in the maximal transported lengths.
+\end{lemma}
 
 \paragraph{Choice of tests.}
 Index steps by the data they reveal.
@@ -723,7 +761,7 @@ For the moment use the unscaled \(\Delta_0\). For \(\epsilon'=+,-\) let \(R_{\ep
 \]
 Thus \(A_-=A^t\) in this formula.
 For a pair of forms \(x^*\Delta_0 y,\ p^*\Delta_{0,\epsilon'} q\), with the second matrix \(\Delta_0\) or \(\Delta_0^*\), use bilinear covariance.
-Suppose their unit-scale end vectors obey the preceding-step component and deterministic singular-direction bounds.
+Suppose their unit-scale end vectors obey the preceding-step component and deterministic singular-direction bounds. For the scaled form include the images of the prescribed test directions under \([h]^{-1/2}\) in the list before that step, normalizing nonzero images.
 The answer, up to \(O_\prec(d^{-3/2})\), is
 \[
  \sum_{i,k}\bar x_i q_i\,\bar p_k y_k (W_{\epsilon'})_{ki}
@@ -811,7 +849,7 @@ Taylor-expand about the conditional mean on the comparability event and bound it
 The probability of hitting by \(j_*\) tends to zero since \(j_*/d\le 2d^{-b_*}\).
 
 For \(j\ge j_*/2\), \(\|D'-D\|_2\prec d^{-1/2+b_*}\) by the bilinear bounds.
-Thus \eqref{eq:4.4} applies to the trace against \(D^*\) by \(j_*\), with \(p_U p_V\prec d^{b_*}\).
+Thus Lemma~\ref{lem:stretch} gives \eqref{eq:4.4} for the trace against \(D^*\) by \(j_*\), with \(p_U p_V\prec d^{b_*}\).
 The linear conditional mean is now \(O_\prec(d^{-1-1/16+b_*})=o(1/d)\), with a power saving.
 The quadratic term is still between constants times \(g^2/d\).
 Consequently the same power recursion from \(j_*\) holds with last term \(C_p/d\).
@@ -953,6 +991,14 @@ All these errors vanish also in mean after summation, by choosing the tail power
 
 \subsection{The flux identity}
 
+\begin{proposition}[Reciprocal flux]\label{prop:flux}
+For a harmonic coordinate increasing by one per cell, with values \(x_i\) on a reference cell,
+\[
+     (p^t W_*p)\sum_{ij} B_{ij}(1+x_j-x_i)=1.
+\]
+In particular \((N/d^2)\kappa_d\to\tau/(4s^2b_f)\) in both homogeneous models.
+\end{proposition}
+
 Write \(R_*=A_*^{-1},\ K_*=(R_*-C)^{-1},\ L_*=K_*B\). The inverses are uniformly bounded positive definite for \(K_*,R_*\) by the power bound in \S3.4 and symmetry. The Schur identities from \eqref{eq:6.1} are
 \[
  R_*=I-B^t K_* B,\quad R_*{\bf1}=h,\quad L_*{\bf1}={\bf1},\qquad
@@ -969,7 +1015,7 @@ Also
  &=\sigma^t(K_*+L_* A_* L_*^t-A_*)\sigma=\sigma^t K_* \sigma .
  \end{aligned}
 \]
-Use the harmonic coordinate \(x_i=i/d\) in the scalar case and \(x=0\) in the block case. Exact symmetry of steps in the scalar model, or equality of the two bond row sums in the block model, gives
+Take \(x_i=i/d\) in the scalar case and \(x=0\) in the block case. By symmetry of the steps or equality of the two bond row sums, respectively, these choices satisfy the required harmonicity equation
 \(Cx+B(x+{\bf1})+B^t(x-{\bf1})=x\).
 Set \(y={\bf1}+L_*x-x\). Substitution gives \((R_*-C)y=B^t y\), so \(B^t y\) is stationary for \(L_*^t\). Its total is
 \[
@@ -1056,7 +1102,7 @@ Rescale \(p_k(v)=\epsilon P_k(\epsilon v)\).
 On compact intervals of \(v>0\) the bracket of these rescaled martingales has expectation \(O(\epsilon^2)\), and the linear drifts in \eqref{eq:7.1} cost \(O(\epsilon)\).
 The quadratic drifts give tightness by their moment bounds.
 For the first coordinate the only possible positive-time equation is \(p_1'=-p_1^2\).
-To fix the shift, apply Itô to \(1/g\) stopped below a fixed \(K\ge1\).
+To fix the shift, apply It\^o to \(1/g\) stopped below a fixed \(K\ge1\).
 Its drift lies between \(1\) and \(1+C/K\), by \eqref{eq:7.1}, and its bracket rate is bounded by \(C/g^3\), since \(P_2-P_3\le g\).
 In particular starting at a positive \(r\downarrow0\) and stopping also on reaching \(1/g=L\epsilon\), the probability of reaching that threshold by \(\epsilon v\) is at most \(C v/L\) by the stopped expectation (use \(L\epsilon<1\)).
 Initialize with \(\min(1/g(r),L\epsilon)\) and freeze if already at the threshold.
@@ -1086,6 +1132,12 @@ Each neighbourhood of one has positive limiting mass.
 In particular for every fixed \(k\), \(t_{(k)}\to1\) in probability as time decreases to zero, with decreasing order and zero padding.
 
 \section{Finite channels, comparison and the probe law}
+
+\begin{proposition}[Entrance marginal]\label{prop:entrance}
+At each positive transmission time the ordered channels, padded by zeros, have a unique limiting law. It is the limit of the ordered transmissions of \eqref{eq:8.2} started with \(m\) channels at one, as \(m\to\infty\).
+\end{proposition}
+
+The proof in \S\S8.1--8.2 first replaces small channels by a reflecting boundary, then uses order for the finite diffusions. Only a single positive-time marginal is needed to start the probes in \S8.3.
 
 \subsection{Finite approximation by phase feedback}
 
@@ -1170,14 +1222,18 @@ The eigenvalue second derivative adds \(\sum_{j\ne i} t_i t_j(2-t_i-t_j)/(t_i-t_
 This is the Dorokhov--Mello--Pereyra--Kumar (DMPK) equation in the normalization of Butz~\cite[Theorem~2 and Lemma~3]{Butz} with the generator multiplied by \((\beta m+2-\beta)/\beta\), where \(\beta=2/(1+\chi)\).
 The finite-dimensional result needed here is that from strict initial data the solution stays in the strict chamber at every finite time.
 
-For clarity, one can see nonexit directly in our normalization. Put \(a_0(x)=2x^2(1-x)\) and \(c_m=1+\chi+2(m-1)\). The drift in \eqref{eq:8.4} is
+Here is a direct proof of nonexit. With \(a_0(x)=2x^2(1-x)\), put
 \[
- -c_m t_i^2+a_0(t_i)\sum_{j\ne i}(t_i-t_j)^{-1}.
+ b_m(x)=-(1+\chi)x^2-2(m-1)x(1-x).
+\]
+Writing \(t_j=t_i-(t_i-t_j)\) in the numerator of \eqref{eq:8.4} gives the drift
+\[
+ b_m(t_i)+a_0(t_i)\sum_{j\ne i}(t_i-t_j)^{-1}.
 \]
 The drift of \(\sum_i\log(1-t_i)\) vanishes by pair cancellation in \eqref{eq:8.4}, and that of \(\sum_i\log t_i\) is bounded by the determinant argument in \S8.1. For \(\sum_{i<j}\log(t_i-t_j)\) the double poles have combined coefficient
 \((1-\chi)(a_0(t_i)+a_0(t_j))/2\ge0\).
 The terms with three distinct indices sum over unordered triples to twice the second divided difference of \(a_0\), hence are bounded in fixed dimension.
-The remaining terms are first divided differences of \(-c_m x^2\).
+The remaining terms are first divided differences of \(b_m\).
 Thus the sum of the three logarithmic tests is nonpositive with drift bounded below.
 Stop when this sum first falls to \(-R\).
 Taking expectations bounds the probability of stopping before time \(v\) by \((C_m v+|\text{initial sum}|)/R\).
@@ -1188,7 +1244,7 @@ Off-diagonal partial derivatives of the drift are \(2t_i^2(1-t_i)/(t_i-t_j)^2\ge
 Extra particles \emph{below} the common ordered coordinates add nonnegative drift.
 Drive matching coordinates by the same Brownian motions.
 Between the two common vectors integrate derivatives along their line segment, which stays in the stopped strict chamber.
-Itô's formula for squared positive parts of the differences (smaller system minus larger) and Gronwall preserve order since each noise is scalar in its own coordinate.
+It\^o's formula for squared positive parts of the differences (smaller system minus larger) and Gronwall preserve order since each noise is scalar in its own coordinate.
 Localize and then remove stops.
 
 For coincident positive data or data at one, approximate ordered initial data from the strict chamber preserving the comparison (convex combination with common strictly decreasing data).
@@ -1214,29 +1270,34 @@ Both bounds give \(L(t)\).
 Such tests determine the law by approximation of joint upper rectangles.
 With \eqref{eq:7.3} this determines the full trace-measure marginal at every positive time.
 Only these marginals before the first probe are needed.
-This proof bypasses uniqueness of an infinite stochastic differential equation.
+This proves Proposition~\ref{prop:entrance} without invoking uniqueness of an infinite stochastic differential equation.
 
 \subsection{Shared probes}
 
 The physical path is the open segment with its matched end ports, before making those ports physical.
 Let \(G_{\rm path}\) be its inverse restricted to physical sites.
-First take finitely many columns of \(J\) supported at distinct cells whose rescaled positions have distinct limits strictly inside the path.
-In its cell each is \(\xi=\sqrt{m_1/d}\,g_0\), with bounded mass \(m_1>0\) having a positive limit, and standard real or circular Gaussian \(g_0\) according to the class.
-Add a far probe port of diagonal \(i\) coupled by \(\xi\) as soon as the corresponding cell has become physical.
+First take finitely many independent columns of \(J\) supported at cells whose rescaled positions have limits strictly inside the path.
+In its cell a column is \(\xi=\sqrt{m_1/d}\,g_0\), with bounded mass \(m_1>0\) having a positive limit, and standard real or circular Gaussian \(g_0\) according to the class.
+Let \(M_p\) be the diagonal matrix of these masses.
+Use the conjugate of the bulk resolvent to match each probe to the medium.
+As soon as its cell becomes physical, attach a far port with diagonal \(m_1\bar a\) coupled by \(\xi\).
 Then
 \[
- K_p=J^*G_{\rm path}J,\qquad D_{pp}=I-2i(iI-K_p)^{-1}
+ \begin{aligned}
+ K_p&=J^*G_{\rm path}J,\\
+ D_{pp}&=I-2is M_p^{1/2}(\bar a M_p-K_p)^{-1}M_p^{1/2}
+ \end{aligned}
  \tag{8.5}\label{eq:8.5}
 \]
 at the terminal time. In the real case this operation preserves transpose symmetry. The notation \(K_p\) always uses the path before adding probe absorptions.
 
-At a birth the scalar Schur complement is \(i-\xi^*G_{11}\xi\), with inverse of norm at most one. The quadratic form in the complement equals \(m_1 a+o_{\mathbb P}(1)\) by \eqref{eq:3.4}, \eqref{eq:3.9} and Gaussian concentration.
+At a birth the scalar Schur complement is \(m_1\bar a-\xi^*G_{11}\xi\), with inverse of norm at most \(1/(s m_1)\). The quadratic form in the complement equals \(m_1 a+o_{\mathbb P}(1)\) by \eqref{eq:3.4}, \eqref{eq:3.9} and Gaussian concentration.
 
 The two cross vectors to old far ports have \(L^r\) norm \(O_r(\sqrt{m_1 g/d})\) conditional on a successful layer and its past.
 They use bounded diagonal factors, \(U[h]^{-1/2} K G_{11}\xi\) or the reversed expression.
-Thus the reflection appends \(1-2i/(i-m_1a)\) on the diagonal, with vanishing Hilbert--Schmidt error for tight \(g\).
-This number has modulus strictly less than one.
-The rank-one change to the new near inverse has bounded nuclear norm and diagonal entries \(\prec1/d\), by the two Gaussian cross components to a near coordinate.
+Thus the reflection appends a zero row and column, up to vanishing Hilbert--Schmidt error for tight \(g\), since \(m_1(\bar a-a)=2is m_1\).
+For simultaneous births the Schur complement is \(2is\) times the new mass matrix plus \(o_{\mathbb P}(1)\), by the same quadratic estimates and independence. Its inverse is bounded by the lower bound on its imaginary part. The estimates below then apply with a fixed finite rank in place of rank one.
+The change to the new near inverse has bounded nuclear norm and diagonal entries \(\prec1/d\), by the two Gaussian cross components to a near coordinate.
 The estimates \eqref{eq:3.9} restart.
 The old transmissions change by a bounded near row times the corresponding far cross vector, or the reverse.
 Estimates for a selected subset replace \(g\) by its own preceding squared length.
@@ -1257,6 +1318,11 @@ For fixed truncation \eqref{eq:8.2} and these birth rules determine the law of t
 Letting \(h_0\downarrow0\) proves convergence of the full probe reflection, since every subsequence is approximated by the same laws at continuity thresholds.
 Time in the rule is the rescaled path position multiplied by the limit in \eqref{eq:6.6}.
 No orientation of an omitted singular basis enters the rule.
+This conclusion includes distinct cells whose limiting times coincide.
+In the finite approximation the reflection is continuously tight between births, including at the start of each stretch, by the same fourth moment and transient bounds.
+Thus steps in any intervening interval of vanishing length contribute \(o_{\mathbb P}(1)\).
+The zero extensions at the births commute up to the prescribed ordering of the probes.
+This also proves sequential continuity at coincident interior locations.
 
 We give moment details before inverting \eqref{eq:8.5}, also for probes born very early or together. On the untagged path let
 \[
@@ -1287,19 +1353,28 @@ On the common path event one has a deterministic polynomial inverse bound for th
 The Hermitian physical path inverse and its finitely many prefix versions have polynomial norm by diagonal averaging in \S1, and Schur complementation with the two absorbing ports then uses a port inverse of uniformly bounded norm.
 Include all prefixes.
 Hence on this event \(\sup\|K_p\|\) has at worst polynomial growth times the squared Gaussian norms.
-Auxiliary failures of arbitrarily small polynomial probability contribute negligibly by Hölder.
+Auxiliary failures of arbitrarily small polynomial probability contribute negligibly by H\"older.
 
 For the moment bound freeze the evolution just before an old-state failure of the conditional drift bounds, using cutoff words at the current step and freezing after a fresh failure.
 The predictable increment is \(A_p(\Ek_j\Delta)B_p\), with \(\Ek_j\) acting on the whole weighted difference as in \eqref{eq:3.4}.
 One may set a failed increment to zero.
 With \(M_j=1+\max_{i\le j}\|K_p(i)\|\), the sum of predictable increments is bounded by \(\sum a_j M_j\) with \(a_j=C/d\) or \(C/\sqrt d\) on finitely many logarithmic transients.
 The martingale maximal inequality for \(r\ge2\) bounds the expected \(r\)-th power of the running martingale maximum by \(C_r d^{-1}\sum\mathbb E M_j^r\) on the stretch.
-Apply Hölder to the drift sum and discrete Gronwall, restarting at each birth.
+Apply H\"older to the drift sum and discrete Gronwall, restarting at each birth.
 
 The estimate for \({\cal G}\) follows by the polynomial fallback just given. This also explains why orders of conditional moments may be chosen before introducing the common event.
 
 \paragraph{From local to distributed probes.} Tightness excludes mass at a singular \(I-D_{pp}\) in the limit, by \eqref{eq:8.5}.
-Thus the joint \(K_p\) law converges.
+Indeed \((I-D_{pp})^{-1}=M_p^{-1/2}(\bar a M_p-K_p)M_p^{-1/2}/(2is)\) is tight.
+In particular the joint limiting law of
+\[
+   (K_p-(\Re a)M_p)/s
+     =iM_p-2iM_p^{1/2}(I-D_{pp})^{-1}M_p^{1/2}
+\]
+uses only the masses, the symmetry class and the transmission times.
+An equivalent normalization uses diagonal \(i\) and
+\(D_{pp}=I-2i(iI-K_p)^{-1}\), obtained by changing the auxiliary ports.
+The matched choice makes the birth rule independent of energy.
 To obtain a full probe of covariance \(Q/N\) on physical cells for a nonnegative continuous spatial test \(q_0\), take \(Q\) constant on each cell, \(m_1=d\sum_j q_0(j)/N\) where \(q_0(j)\) denotes the value at its position, and choose the support of one tag proportionally to \(q_0(j)\).
 A zero weight is omitted.
 The tag has exactly the desired covariance.
@@ -1316,28 +1391,33 @@ The same reasoning applies to cross forms.
 The Taylor terms through degree two match by real covariance, or covariance and zero pseudocovariance.
 Total error is \(O(M^{-1/2})\) per column.
 At fixed \(M\) the sampled positions have diffuse limits, so distinct interior birth times suffice by coupling and bounded convergence.
-This proves convergence and tightness jointly for finitely many full probes, including uniformly converging sequences of weights in path coordinates.
+For the linear combination of \(M\) tags in each column the centering mass is exactly \(m_1\), since the squared coefficients sum to one. Its limit is \(\int_{\mathbb T}q_0\).
+Thus for full probes the joint law of the centered, scaled matrix above converges with the same parameter dependence, including uniformly converging sequences of weights in path coordinates. If a limiting weight is identically zero, the corresponding row and column vanish in probability by the moment bound and rescaling.
 
 \section{The boundary law of the reserved interval}
 
 Only in this section write \(d\) for the dimension of the reserved interval. It is comparable to the cell size. Write \(D=C_*\) for its nominal variance matrix and \(v=D{\bf1}\). Thus
-\(c/d\le D_{ij}\le C/d\) and the separable bound of \S2 holds. Assume \(F=F^*\), real in the real class, and \(P\) a fixed number of columns over the same field, both of polynomial norm. Suppose
+\(c/d\le D_{ij}\le C/d\) and the separable bound of \S2 holds. Take deterministic \(F=F^*\), real in the real class, and \(P\) with a fixed number of columns over the same field, both of polynomial norm. One can also condition on inputs independent of the withheld matrix \(H_c\). Suppose
 \[
  M_-=(F-a[v])^{-1},\quad
  \|\operatorname{dg}M_--a\|_\infty=o(1),\qquad
  \Sigma_d=P^*M_-^*[v]M_-P\ \longrightarrow\ \Sigma .
  \tag{9.1}\label{eq:9.1}
 \]
-Let \(H_c\) have the independent-entry law on the reserved interval. We will prove that
+\begin{proposition}[Boundary law]\label{prop:boundary}
+Under \eqref{eq:9.1} let \(H_c\) have the independent-entry law on the reserved interval. Then
 \[
          P^*((F+H_c)^{-1}-M_-)P
  \tag{9.2}\label{eq:9.2}
 \]
-has a limiting distribution depending continuously only on \(s,\beta,\Sigma\), and that
+has a limiting distribution depending continuously only on \(s,\beta,\Sigma\), and
 \(d^{-1}\operatorname{Tr}|F+H_c|^{-1}=O_{\mathbb P}(d^{1/20})\).
 Singular samples can be declared failures of either conclusion, with probability tending to zero.
 No closeness rate in \eqref{eq:9.1} is required.
 All assertions are sequentially uniform with a fixed polynomial norm exponent and the stated uniform constants.
+\end{proposition}
+
+The proof separates three issues. A short Gaussian increment produces the local poles, the conditional rotations in \S9.3 give their joint residues, and the characteristic estimate in \S9.4 fixes the additive real part left undetermined by the poles. Section~9.5 removes the increment.
 
 \subsection{Relative local estimate}
 
@@ -1436,7 +1516,7 @@ On the exceptional set the bound \(1/y\) and polynomial norms give polynomial er
 The order-\(r\) estimates with \(r\le k+3\) cost at most \(d^{C(k+1)\delta}\) times powers of logarithms, for an absolute \(C\).
 Extra derivatives for \(r>k+3\) cost \(O(d^{C\delta})\) each and gain \(d^{-1/2}\).
 For the Taylor remainder one can bound all differentiated entries by these component estimates on the segment, taking order a large constant times \(p+1\) times one plus the fixed cutoff exponent, and \(\delta\) sufficiently small.
-Hölder on undifferentiated powers gives \(\|Z_2\|_{2p}\le C_{p,\delta}d^{C'\delta}\psi\) up to arbitrary small extra losses, with \(C'\) independent of \(p\).
+H\"older on undifferentiated powers gives \(\|Z_2\|_{2p}\le C_{p,\delta}d^{C'\delta}\psi\) up to arbitrary small extra losses, with \(C'\) independent of \(p\).
 
 To close the bootstrap put \(b_0=\|g-m\|_\infty\).
 The last term in the identity for \(Z_2\) costs \(O(d^\delta\log d)b_0\) using separation.
@@ -1489,7 +1569,7 @@ For fixed \(k\) and \(\varphi\in C_c^\infty(\mathbb R^k)\) the statistic compare
 The sum is over ordered distinct indices.
 With probability-normalized correlation functions the change of variables contributes \((d)_k/(d\rho_t)^k\), where \((d)_k=d!/(d-k)!\).
 The reference GOE at zero is unfolded with density \(1/\pi\).
-We use its classical unit-intensity Pfaffian bulk limit on compact sets~\cite{DG}.
+We use its classical unit-intensity Pfaffian bulk limit on compact sets~\cite[Theorem~1.1 and Corollary~1.2, quadratic potential]{DG}.
 
 Here \(g_{\rm reg}=d^{-7/8}\), \(G_{\rm reg}=d^{-1/8}\), \(\sigma=1/16\), so the time exponent lies strictly between \(-13/16\) and \(-5/16\).
 Uniform upper and lower bounds for \(\Im m_A\) on the required window from \(g_{\rm reg}\) up to 10 follow from \eqref{eq:9.3} and the deterministic stability and lower bounds, taking \(Y\ge10\).
@@ -1653,7 +1733,7 @@ Cauchy--Schwarz gives mean squared coupling error \(O(d^{-1/32})\|u_{j,I}\|^2\).
 Under Haar replace the rotated probe by \(d^{-1/2}G_I\Sigma_*^{1/2}\) for independent standard Gaussian rows of the respective field.
 Indeed \(G_I=U_I H_I\) with Haar frame independent of \(H_I=(G_I^*G_I)^{1/2}\), and one may take the same frame for \(R_I^*P_I=U_I(P_I^*P_I)^{1/2}\), completing on the kernel.
 The Gram deviation gives \(\mathbb E\|H_I-\sqrt{m_I}I\|^2=O(1)\).
-The square-root Hölder bound in \eqref{eq:9.5} gives squared coefficient error \(O(1+m_I d^{-1/250})\) after scaling by \(\sqrt d\).
+The square-root H\"older bound in \eqref{eq:9.5} gives squared coefficient error \(O(1+m_I d^{-1/250})\) after scaling by \(\sqrt d\).
 Projection onto the random frame gains \(O(\|u_{j,I}\|^2/m_I)\).
 Center the coupled Gaussian rows with the same sign or phase.
 Errors add in mean square.
@@ -1687,7 +1767,7 @@ For the straight paths
 \[
  z_u=iL/d+(t-u)b+\zeta,\qquad y_u=L/d+(t-u)\Im b
 \]
-with constant offset, Itô gives
+with constant offset, It\^o gives
 \[
  dG_u=-G_u\,d\mathcal H_u\,G_u+
        (m_u-b)G_u^2du+\chi d^{-1}G_u^3du .
@@ -1771,7 +1851,13 @@ Then \(M_-=aI\) and \eqref{eq:9.1} holds exactly.
 This supplies a common reference in every finite dimension of the test space.
 The imaginary part of the limit is \(s\Sigma\) since this is true at each nonsingular finite real boundary after the subtraction.
 Denote the law of its Hermitian part by \({\cal C}_{\beta,s}(\Sigma)\).
-Formula \eqref{eq:9.9} fixes its common joint law without any independent choices of a real constant for different directions.
+Formula \eqref{eq:9.9} fixes its common joint law without independent choices of a real constant for different directions.
+In particular
+\[
+       {\cal C}_{\beta,s}(\Sigma)\ \stackrel{\rm law}{=}\ s\,{\cal C}_{\beta,1}(\Sigma).
+\]
+Indeed \(x\mapsto sx\) brings the bulk process to intensity \(1/\pi\), and \(\phi_L(x)=s\phi_{sL}(sx)\).
+The cutoff \(sL^2\) can replace \((sL)^2\) by the same tail bound, valid whenever \(R/L\to\infty\).
 
 \paragraph{Removing the Gaussian increment.} We compare \(Q_t\) to \(F+H_c\). Interpolate in \(0\le u\le t\) by replacing each original off-diagonal \(h_{ij}\) by
 \(\sqrt{1-u/(dD_{ij})}\,h_{ij}+\sqrt u\,(G_0)_{ij}\)
@@ -1847,23 +1933,19 @@ By \eqref{eq:10.1} the columns of \(Y\) are tight.
 The middle term vanishes in probability by \eqref{eq:3.4} and concentration, since \(K^{-1}K^*=I-2is R[h]\) is bounded.
 In general it need not be unitary.
 The bottom diagonal is \(a+O_\prec(d^{-1/2})\) uniformly.
-By the two orders of the imaginary-part identity,
+The small middle term also gives the Gram limit. Writing \(B_0'=Y^*K(G_{11}-R)K^*Y\), the two imaginary-part identities give exactly
 \[
  \begin{aligned}
  \Sigma_d&=P^*M_-^*[v]M_-P=P^*M_-[v]M_-^*P\\
  &=Y^* KG_{12}[v]G_{12}^*K^*Y
-          = Y^*[h]Y+o_{\mathbb P}(1) .
+          =Y^*[h]Y-\Im B_0'/s .
  \end{aligned}
 \]
-For the last assertion apply \eqref{eq:3.5} to the terminal experiment with the bottom insertion \([v]\).
-Its diagonal solution is \({\bf1}+O_\infty(d^{-1/2+o(1)})\) in the stochastic domination sense.
-Indeed the top satisfies \(Ah={\bf1}+O_\prec(d^{-1/2})\) by Hermitian \(X\), while the bottom row sum plus \(v\) is one.
-Stability is \S3.1.
-Weighting the top on both sides gives \([h]\).
+Here the only absorption in the terminal \(G\) is \(s[v]\) on the bottom, while \(-\Im R=sR[h]R^*\).
 The polynomial bounds for \(F,P\) follow by \S1 for the physical path and its union with the top, using Schur complementation.
 
 Condition on everything except \(H_c\).
-By \S9 and \eqref{eq:10.1} the last term of \eqref{eq:10.2} converges as a conditional kernel to \(is\Sigma+{\cal C}_{\beta,s}(\Sigma)\) with \(\Sigma=-\Im K_p/s\) in the limiting path law.
+By Proposition~\ref{prop:boundary} and \eqref{eq:10.1} the last term of \eqref{eq:10.2} converges as a conditional kernel to \(is\Sigma+{\cal C}_{\beta,s}(\Sigma)\) with \(\Sigma=-\Im K_p/s\) in the limiting path law.
 Uniformity on compact Gram sets follows by contradiction, selecting deterministic sequences satisfying \eqref{eq:9.1} with convergent Gram matrices.
 This establishes for the masked probes the limit
 \[
@@ -1875,34 +1957,47 @@ The cancellation of imaginary parts uses precisely \(M_-\) in the subtraction.
 In this formula the closing randomness is drawn conditionally on the whole path probe matrix.
 It is generally correlated across the probe coordinates.
 
-\paragraph{Removing the mask.} Choose the location of the closing segment uniformly, independently of the ring, over scalar shifts for the scalar band and over whole cells in the block case.
-For both models the convergence argument is uniform over deterministic sequences of locations with rescaled starting position converging on the circle.
-The path coordinates then see a common limiting rotation of the weights.
-The limit for uniform random locations is therefore the same mixture for all models at matching \eqref{eq:6.6}.
-For now the weights in each path cell use its first site.
+\begin{lemma}[Removing a deterministic mask]\label{lem:mask}
+Write \(\mathcal R_u=N^{-1}(H-E-u/N)^{-1}\), \(\mathcal R=\mathcal R_0\), and let \(P_O\) project off a prescribed closing segment, \(P_C=I-P_O\).
+Then \(\|\mathcal R\|_2=O_{\mathbb P}(1)\) and
+\(\|P_C\mathcal R\|_2=o_{\mathbb P}(1)\).
+The location may vary deterministically with the size, respecting block boundaries in the block case.
+\end{lemma}
 
-Let \(\mathcal R=N^{-1}(H-E)^{-1}\), \(P_O\) the projection off the closing segment.
-Tightness of an off-diagonal probe entry for two independent constant-weight columns implies tightness of \(\|P_O\mathcal R P_O\|_2\) by conditional Gaussian second and fourth moments and Paley--Zygmund.
-Conditionally on the ring the expected squared removed fraction of Hilbert--Schmidt norm is \(O(d/N)\), since every index has that order of probability of being removed.
-Thus \(\|\mathcal R\|_2\) is tight and the removed norm tends to zero in probability, without a second-moment assumption on the inverse.
+\begin{proof}
+Two independent constant-weight probes off the segment give a tight off-diagonal entry by \eqref{eq:10.3}.
+Its conditional second moment is \(\|P_O\mathcal R P_O\|_2^2\), and its conditional fourth moment is at most a constant times the square of that second moment, by Gaussian moments.
+Paley--Zygmund gives tightness of this compressed norm.
+Use three pairwise disjoint choices of the closing segment.
+Every matrix entry survives in at least one compression, so their squared norms bound \(\|\mathcal R\|_2^2\) in sum.
+Only tightness for each of these choices is needed.
 
 For the trace of a removed diagonal piece, center a fresh terminal experiment at that piece.
 Each prescribed reserved interval has diagonal compression of \((H-E)^{-1}\) equal to \((F+H_c)^{-1}\) in that experiment.
 By \S9 its absolute trace norm divided by \(N\) is \(O_{\mathbb P}(d^{-1+1/20})\) uniformly in the \emph{choice} of interval.
 The closing segment can be covered by a fixed number of these intervals, using subintervals for the final piece.
-Thus every bounded diagonal weight on the removed sites contributes \(o_{\mathbb P}(1)\) in trace.
+Thus every bounded diagonal weight on the removed sites contributes \(o_{\mathbb P}(1)\) in trace. The same holds for \(\mathcal R_u\) for any fixed \(u\), by the estimates at deterministic moving energies.
+On \(\|\mathcal R\|\le M\), take \(u=1/(2M)\). Functional calculus gives
+\[
+   \mathcal R_u-\mathcal R
+   =u\mathcal R^2(I-u\mathcal R)^{-1}\ \ge\ (2u/3)\mathcal R^2.
+\]
+Trace against \(P_C\) and let \(M\to\infty\) after the width limit.
+\end{proof}
+
+The lemma makes the cost of restoring the omitted coordinates small even for a fixed cut.
 Gaussian variances for the removed forms are bounded by a constant times the squared removed Hilbert--Schmidt norm.
 Conditional Chebyshev restores all probes for weights including their cellwise extensions to the closing segment.
 
-Use the \emph{same random cell partition for all weights}, including the constant one.
+Use the \emph{same deterministic cell partition for all weights}, including the constant one.
 Extend it over the closing segment by intervals of at most \(d\) sites.
-The determinant below is conditional on that partition.
+The partition has mesh at most \(d/N\).
 Passing back to the actual positions at the very end moves every spatial atom by at most \(d/N\).
 This avoids estimating a signed trace against a weight oscillating inside each cell.
 
 \section{Recovery of levels and marks}
 
-For a finite family of nonnegative continuous spatial weights, including \(q_0=1\), use \(Q_l\) on the common random partition in \S10 and put
+For a finite family of nonnegative continuous spatial weights, including \(q_0=1\), use \(Q_l\) on the common partition in \S10 and put
 \[
              {\cal D}_N(w)=\det(I+\mathcal R\sum_l w_l Q_l).
 \]
@@ -1919,7 +2014,17 @@ Equation \eqref{eq:10.3} therefore determines the limits of all mixed moments of
 By compact moment uniqueness it determines their law.
 Every entire limit has value one at zero and modulus at least one on the positive imaginary cone.
 Successive one-variable identity theorems and the measurable inverse theorem for injective Borel maps of standard Borel spaces determine the entire law uniquely.
-It is common to the two variance models with matching class and \eqref{eq:6.6}.
+In fact we can match different energies.
+Set \(m_{l,N}=\Tr Q_l/N\) and use the entire function
+\[
+  \widehat{\cal D}_N(w)=
+   \exp\!\left(-\frac{\Re a}{s}\sum_l m_{l,N} w_l\right){\cal D}_N(w/s).
+\]
+Its inverse on the imaginary cone uses the quadratic forms centered by \((\Re a)\sum y_l m_{l,N}\) and divided by \(s\), with the same convention for the two real columns.
+By \S8.3 the centered and scaled \(K_p\) depends in the limit only on the class, positions, weights and time function. Its negative imaginary part is the Gram parameter in \eqref{eq:10.3}.
+The scaling of the closing law in \S9.5 gives the same assertion for the centered and scaled ring forms.
+Hence \(\widehat{\cal D}_N\) has a common limit whenever these data match.
+Its first-axis zeros are \(-\pi N\rho(\lambda_\alpha-E)\), and the exponential and common dilation leave the derivative ratios at those zeros unchanged.
 
 \paragraph{Simplicity.} Use as comparator an actual Gaussian \emph{block} ring in the same field with \(b_0\in(0,1/2),\ n_0/d_0\to b_0\tau/b_f\), and the GOE or GUE diagonal-block normalization.
 The inconsequential auxiliary perturbation may be omitted in that Gaussian model, which has densities and the required spectral averaging bounds.
@@ -1931,11 +2036,12 @@ For any deterministic deformation in the same symmetry class and independent nor
  \mathbb E[n_J(n_J-1)]\le (CN|J|)^2 .
 \]
 The constants are uniform in the deformation and the block sizes, which may differ.
+More generally their Theorem~3 bounds every falling factorial moment of order \(k\) by \((CN|J|)^k\).
 Each block has off-diagonal variance \(1/d_j\) and diagonal variance \(2/(\beta d_j)\).
 A common amplitude \(a_0>0\) replaces \(|J|\) by \(|J|/a_0\).
 Thus in rescaled intervals \(I\) the bounds are \(C|I|\) and \(C|I|^2\), respectively.
 
-For any subsequential entire limit the first-axis zeros, with multiplicities, are limits of the finite zeros \(w_\alpha=N(E-\lambda_\alpha)\) by the argument principle. There are no nonreal zeros and the function is nonzero at the origin.
+Return to the unhatted determinant \({\cal D}_N\) at one fixed limiting energy. For any subsequential entire limit the first-axis zeros, with multiplicities, are limits of the finite zeros \(w_\alpha=N(E-\lambda_\alpha)\) by the argument principle. There are no nonreal zeros and the function is nonzero at the origin.
 
 The first bound excludes atoms at any fixed endpoints and the second bound on a mesh of a compact interval gives probability \(O(\delta)\) of a double point there at mesh size \(\delta\) (use overlapping intervals).
 Hence the common limiting zeros are simple.
@@ -1961,7 +2067,7 @@ Nonnegative smooth partitions of unity on compact rectangles now give convergenc
 At a simple limiting projection each small isolating energy interval with atom-free endpoints eventually contains one level, by integrality.
 Its spatial integrals recover the full probability mark.
 Equivalently take a joint subsequential limit with the tight marked configurations and use this uniqueness of the lift.
-This removes the auxiliary noise and completes the argument.
+This removes the auxiliary noise and proves the convergence and comparison in Theorem~\ref{th:main}. The assertions about intensity and profiles follow in \S13.
 
 \section{Spatially varying profiles}
 
@@ -1984,9 +2090,10 @@ For each such \(x\) these are even probability kernels satisfying the uniform hy
  b(x)=\lim_N W^{-2}\sum_{k>0} k^2p^{(N)}_x(k).
 \]
 Assume \(b\) is piecewise continuous, with the core and support bounds uniform.
+More generally it suffices that \(b\) be bounded measurable and the stated sequential freezing hold at almost every \(x\), with the same uniform kernel bounds.
 There is then convergence of the full marked law.
 Its construction uses the original spatial coordinates and probe weights.
-Starting from a uniformly chosen origin \(o\in\mathbb T\), use rate-one transmission time up to relative position \(z\) equal to
+Starting from any fixed origin \(o\in\mathbb T\), use rate-one transmission time up to relative position \(z\) equal to
 \[
                    \Theta_o(z)=\frac{\tau}{4s^2}
                           \int_0^z\frac{dq}{b(o+q)} .
@@ -1994,7 +2101,7 @@ Starting from a uniformly chosen origin \(o\in\mathbb T\), use rate-one transmis
 \]
 Use the time \(\Theta_o(z)\) for a tag at \(o+z\) in \S8.3, and \(\Theta_o(1)\) at closure.
 Sampling of a tag still uses the spatial Lebesgue measure weighted by its test.
-Only the diffusion is reparametrized.
+Only the diffusion is reparametrized. Averaging over a uniform origin gives the same law.
 Equation \eqref{eq:10.3} and \S11 complete the construction.
 In particular the law depends on the local kernels only through \(b(\cdot)\) at fixed \(E,\tau,\beta\).
 \end{theorem}
@@ -2096,13 +2203,8 @@ All conditional drifts and brackets have the same coefficients in the new units 
 Tag positions are sent to the limiting times by the limiting strictly increasing map.
 Thus the path law is determined by this map and the spatial origin, with no dependence on the higher moments.
 
-The argument for convergence of the averaged masked probes over random cuts can also be phrased by coupling the random origin and interpolated time function along any weakly convergent subsequence of their joint laws.
-The space of these pairs is precompact.
-Conditional on each coupled sequence the deterministic convergence just proved applies, using the same cuts for the two ensembles (one may sample the original grid index conditionally on the pair).
-Bounded convergence gives common limiting mixed tests.
-This reasoning only applies to the masked probes before the averaging argument in \S10.
-The Hilbert--Schmidt restoration itself still uses uniform independent cuts.
-
+For a given cut the other two compressions in Lemma~\ref{lem:mask} are tight by taking further subsequences with convergent time functions at those cuts.
+Their limits need not be identified. This proves the lemma for the array and removes the mask at the original deterministic cut.
 The fresh terminal segment has the two actual end leads and \(h=1\) on all extra sites.
 All arguments of \S\S9--10 hold, including a new terminal experiment centered on each prescribed interval in the uniform-in-location probability bound.
 In \S11 use the Gaussian comparator with this array.
@@ -2110,13 +2212,62 @@ To obtain the required count bound, partition the circle into intervals of lengt
 Subtract from its covariance independent normalized GOE or GUE blocks multiplied by a sufficiently small common fixed amplitude, leaving nonnegative variances by the lower bound (choose double diagonal variance in the real comparator).
 Condition on the independent Gaussian remainder and apply the same deformed-block factorial bounds.
 This proves simplicity in any joint subsequential limit.
-Thus the full marked laws along any such subsequence have the same limit.
+Thus the full marked laws of the original and Gaussian ensembles along any such subsequence have the same limit. With the normalization of \S11 the only parameters are the class, origin and time function.
 Tightness and subsequence selection prove the comparison assertion.
+
+\begin{proposition}[The clock as a resistance]\label{prop:res}
+For consecutive steps \(j=a_1,\ldots,b_1\) of the open chain put a conductor of conductance \(S_{xy}\) on each edge of the induced network on cells \(a_1,\ldots,b_1+1\), keeping only edges along the chain.
+Wire each of the two end cells separately and write \(\mathscr R(a_1,b_1+1)\) for their effective resistance. Uniformly in the interval,
+\[
+  4s^2\sum_{j=a_1}^{b_1}\kappa_j/d
+        =\mathscr R(a_1,b_1+1)+O(d^{-1}).
+  \tag{12.3}\label{eq:12.3}
+\]
+\end{proposition}
+
+\begin{proof}
+Write \(R_j=\mathfrak A_j^{-1},\ K_j=(R_j-C_j)^{-1},\ L_j=K_jB_j\) in this proof only.
+The positivity argument of \S6.1 applies at each step.
+The two Schur identities of \S6.3 now read
+\[
+ R_{j+1}=I-B_j^t K_j B_j,\qquad
+ P_{\mathfrak A_j,j}=R_jL_j\mathfrak A_{j+1}.
+\]
+In particular \(R_j{\bf1}=h_j\), \(L_j{\bf1}={\bf1}\), and
+\(K_j=\mathfrak A_j(I-C_j\mathfrak A_j)^{-1}\) is entrywise nonnegative with bounded row sums.
+The \(L_j\) have the same uniform minorization as in \S6.1 by core paths and \((\mathfrak A_j)_{ii}\ge1\).
+With \(\sigma_j=R_jp_j\) we have \({\bf1}^t\sigma_j=1\), \(\|\sigma_j\|_\infty\le C/d\) by the formula for \(R_j\), and \(\sigma_{j+1}=L_j^t\sigma_j\).
+The charges may be signed. The calculation in \S6.3 gives
+\[
+ p_j^t W_j^o p_j=\sigma_j^t K_j\sigma_j+
+     \sigma_{j+1}^t\mathfrak A_{j+1}\sigma_{j+1}
+        -\sigma_j^t\mathfrak A_j\sigma_j .
+\]
+The last two terms telescope with endpoint cost \(O(1/d)\).
+
+Ground cell \(b_1+1\) and inject \(\sigma_{a_1}\) in the first cell.
+Use \(R_{a_1}-C_{a_1}\) as its diagonal block of the grounded Laplacian instead of \([h_{a_1}]-C_{a_1}\).
+This adds only a Laplacian within the first cell, since \(R_{a_1}-[h_{a_1}]\) has zero row sums and nonpositive off-diagonals.
+It has no effect when that cell is wired.
+The other diagonal blocks are \(I-C_j\), and the forward blocks are \(-B_j\).
+Elimination from the left gives the potentials
+\[
+ u_{b_1+1}=0,\qquad u_j=K_j\sigma_j+L_j u_{j+1}.
+\]
+Thus \(\sigma_{a_1}^tu_{a_1}=\sum_j\sigma_j^tK_j\sigma_j\).
+Oscillation contraction and \(\|K_j\sigma_j\|_\infty\le C/d\) give
+\(\operatorname{osc}u_{a_1}\le C/d\).
+For the wired unit current let \(\lambda\) be its distribution of injected charge on that cell. It is a probability by the maximum principle.
+Symmetry of the grounded inverse gives \(\lambda^tu_{a_1}=\mathscr R(a_1,b_1+1)\), since the wired potential is constant on the first cell.
+The two pairings differ by \(O(1/d)\) since \(\|\sigma_{a_1}\|_1\le C\).
+\end{proof}
+
+In particular, intervals of whole cells common to two differently started paths accumulate the same time up to \(O(1/d)\). This observation will allow us to move the end of the path to a prescribed point in \S13.
 
 \subsection{Evaluation for locally frozen profiles}
 
 We verify \eqref{eq:12.1} without requiring a rate for freezing.
-At any bulk sequence of cells with macroscopic position tending to a continuity point \(x\), a fixed number \(M_0\) of preceding cells has matrices \(C_j,B_j\) within \(o(1)\) in maximum absolute row and column sum norm of the corresponding frozen matrices.
+At any interior sequence of cells with macroscopic position tending to a point \(x\) of sequential freezing, a fixed number \(M_0\) of preceding cells has matrices \(C_j,B_j\) within \(o(1)\) in maximum absolute row and column sum norm of the corresponding frozen matrices.
 This follows by selection of a worst site, symmetry, and the displacement hypothesis for both endpoints.
 The two \(h\)'s are uniformly close to the frozen \(h\).
 For a fixed number of steps the recursion \eqref{eq:12.2} is continuous uniformly in dimension in these matrix norms, and in \(\ell^1\) on probability rows.
@@ -2132,33 +2283,537 @@ Thus \(\kappa_j\) changes by at most \(C(1+M_0)(1-c)^{M_0}\).
 
 The identical argument compares a finite frozen recursion to its fixed point.
 First send \(N\to\infty\) for fixed \(M_0\), then \(M_0\to\infty\).
-By \eqref{eq:6.6} for the frozen kernel the time slope \((N/d^2)\kappa_j\) tends to \(\tau/(4s^2 b(x))\).
+By Proposition~\ref{prop:flux} for the frozen kernel the time slope \((N/d^2)\kappa_j\) tends to \(\tau/(4s^2 b(x))\).
 This holds along any sequence of origins tending to \(o\) for almost every relative position.
 The slopes are bounded, so integration and equicontinuity give uniform convergence to \eqref{eq:12.1}.
 The comparison and the subsequence argument above now give convergence to one law.
 
+\paragraph{Averaged freezing.}
+One can even let the local kernels oscillate on intermediate scales.
+For each site \(i\) let \(p_i\) be an even kernel with the same uniform bounds, and set \(b_i=W^{-2}\sum_{k>0} k^2p_i(k)\).
+It suffices that for every fixed \(A>0\)
+\[
+  \frac1N\sum_i\max_{|j-i|\le AW}
+       \sum_k |S_{j,j+k}-p_i(k)|\longrightarrow0
+\]
+and that \(N^{-1}\sum_i b_i^{-1}\delta_{i/N}\) converge weakly to \(w(x)\,dx\).
+Then use \(w\) in place of \(1/b\) in \eqref{eq:12.1}.
+Indeed for fixed \(M_0\) choose \(A\) covering a cell, its \(M_0\) predecessors and the adjacent cells.
+For each \(i\) in the current cell the displayed maximum bounds all row and column errors in the fixed-length comparison with \(p_i\), by symmetry.
+The inverse difference bounds above are Lipschitz for fixed \(M_0\).
+Thus the spatially averaged absolute difference of the clock slopes and \(N/(4s^2W^2 b_i)\) is at most \(o_{N;M_0}(1)+C(1+M_0)(1-c)^{M_0}\), including the discarded end cells.
+Integrate and then let \(M_0\to\infty\).
+The uniform bounds on \(1/b_i\) ensure convergence of the primitives uniformly, also for moving origins with a limit.
+
+
+\section{The distribution of a typical profile}\label{sec:profile}
+
+Choose coordinates so that the first physical cell starts at a position tending to zero.
+For an array take a subsequence on which the interpolated times of \S12.2 converge uniformly to \(\Theta\), with \(\Theta(0)=0\). In the homogeneous models \(\Theta(x)=xT_{\rm tot}\).
+Write \(\Delta(x,y)=\Theta(y)-\Theta(x)\) for \(0\le x<y\le1\).
+Denote the common limiting process by \(\Xi\).
+
+\begin{theorem}[Profiles and recovery of the clock]\label{th:profiles}
+The process is stationary under spectral translations, and there is a probability law \(\mathcal P_*\) on marks such that
+\[
+ \mathbb E\Xi(du,d\nu)=du\,\mathcal P_*(d\nu),\qquad
+ \mathbb E_*\nu(dx)=dx .
+\]
+Almost surely every mark has a strictly positive density \(f\) on the circle, H\"older continuous of every order below \(1/2\). At each fixed point the pointwise exponent is almost surely \(1/2\).
+Under the probability \(f(y)\,d\mathcal P_*\), for fixed \(y\) and \(x\uparrow y\),
+\[
+ \frac{f(x)/f(y)-1}{\sqrt{\Delta(x,y)}}\ \Longrightarrow\
+              {\cal N}(0,4/\beta).
+ \tag{13.1}\label{eq:13.1}
+\]
+There is convergence of the second moment, uniformly in the endpoint as the interval shrinks.
+Consequently for every subinterval \([a_1,b_1]\subset[0,1]\),
+\[
+ \Theta(b_1)-\Theta(a_1)=
+ \frac{\beta}{4}\lim_{|\mathcal D|\to0}
+  \sum_{[x,y]\in\mathcal D}
+       \mathbb E_*\frac{(f(x)-f(y))^2}{f(y)},
+ \tag{13.2}\label{eq:13.2}
+\]
+where \(\mathcal D\) ranges over deterministic partitions of the subinterval.
+Thus for fixed class the limiting law determines the clock. For an array with fixed origin and limiting bulk energy the marked processes converge if and only if their clocks do.
+\end{theorem}
+
+The key is to sample the mark by a large value of the inverse at one energy.
+A single nearby level produces this event on the ring.
+In the closing formula a single pole produces it from a Gaussian field on the open path.
+Comparing the two descriptions gives the precise change of measure needed to move the cut to the point at which we want to observe the density.
+
+\subsection{A change of measure at the closing point}
+
+We may work throughout with the Gaussian comparator, by \S\S11--12.
+Shifting the energy by \(u_0/(N\rho)\) leaves the limiting time function unchanged and translates the unfolded process by \(-u_0\) up to a dilation tending to one. Thus the limit is stationary.
+The count bounds in \S11 imply
+\(\mathbb E\Xi(du,d\nu)=du\,\mathcal M(d\nu)\) for a finite measure \(\mathcal M\).
+We will obtain its normalization along with the mark law.
+
+Fix a deterministic cut with terminal position tending to \(o\), passing if needed to a further subsequence with convergent clock there.
+On the untagged physical path put
+\[
+       Y=-\Im G_{\rm path}/s,\qquad
+       \Lambda_N=\frac1N\sum_{i\ {\rm physical}} |Z_i|^2\delta_{x_i},
+       \qquad Z={\bf1}_{\cal G}Y^{1/2}g_0,
+\]
+where \(x_i\) is the position of the cell and \(g_0\sim{\cal N}_\beta(0,I)\) is standard real or circular Gaussian, independent of all path data and probes.
+In the real case \(Y\) is real symmetric.
+Use zero field off the common event \({\cal G}\) of \eqref{eq:8.7}, and extend by zero on the closing segment.
+For a cell \(j\) let \(L_j=d^{-1}\sum_{i\in j}|Z_i|^2\).
+Conditionally on the path, \(L_j\) has the law of \({\bf1}_{\cal G}\xi^*Y\xi\) for one independent unit-mass tag there.
+Thus \(L_j\) has uniformly bounded moments of all fixed orders by \eqref{eq:8.7}, and
+\[
+                    \mathbb E L_j=1+o(1)
+\]
+uniformly. Indeed at birth the expected imaginary part of the scalar form is \(-s+o(1)\) by Proposition~\ref{prop:layer} and \eqref{eq:3.9}, and the total subsequent mean change is \(o(1)\) by \eqref{eq:4.4}, \eqref{eq:8.6} and the stopped moment argument of \S8.3. The logarithmic transient costs \(O(d^{-1/2}\log d)\). In passing from the stopped process to the common event use its bounded second moment on the discarded set via Cauchy--Schwarz and the polynomial fallback for the auxiliary failures.
+Hence along a further subsequence \(\Lambda_N\) converges in law to a random measure \(\Lambda\) with \(\mathbb E\Lambda(dx)=dx\) and all moments of its total mass \(M\) finite.
+
+\begin{lemma}[Sampling by a pole]\label{lem:palm}
+For every bounded Borel function \(F_0\) of a probability measure,
+\[
+      \int F_0\,d\mathcal M
+          =\mathbb E\left[M F_0(\Lambda/M)\right],
+ \tag{13.3}\label{eq:13.3}
+\]
+with zero contribution at \(M=0\). In particular \(\mathcal M=\mathcal P_*\) is a probability with barycentre \(dx\).
+\end{lemma}
+
+\begin{proof}
+Fix nonnegative continuous \(q_1,\ldots,q_k\), including \(1\), and a positive integer \(n\).
+Use two independent groups of Gaussian probes, each with \(n\) columns of covariance \(Q_l/N\) for each \(l\), on the same ring.
+Let \(X_N\) be the block between groups of the projected inverse divided by \(s\), and \(X\) its limit from \eqref{eq:10.3}.
+For a matrix \(X\) of this shape set
+\[
+  H(X)=\Phi\big((\|X_{ll}\|_2/n)_{l\le k}\big)
+\]
+using the \(n\)-by-\(n\) blocks pairing the two copies of each weight.
+Here \(\Phi\) is nonnegative, Lipschitz and positively homogeneous of degree one.
+For a vector \(z=(z^+,z^-)\) in the two groups set \(h(z)=H(z^+(z^-)^*)\).
+
+\paragraph{The ring computation.}
+At a single unfolded level \(u\), the contribution to \(X_N\) is \(z^+(z^-)^*/(\pi u)\).
+Conditionally on the ring the coordinates of \(z\) are independent Gaussians with variances \(\nu(q_l)\) repeated in the two groups, using the cell positions.
+Write \(z(\nu)\) for such a vector.
+We claim
+\[
+  \lim_{R\to\infty} R\,\mathbb P\{H(X)>R\}
+       =\frac2\pi\int\mathbb E h(z(\nu))\,\mathcal M(d\nu).
+ \tag{13.4}\label{eq:13.4}
+\]
+Indeed, at fixed \(R,B>0\) keep only \(|u|\le B/R\).
+The expected squared Hilbert--Schmidt norm of the discarded block is at most
+\(C_{k,n,q}\mathbb E\sum_{|u|>B/R}u^{-2}\le C_{k,n,q}R/B\).
+Independence of the groups gives the first inequality by sandwiching the truncated inverse between bounded square roots of the weights. The second follows from the Gaussian count bound on the entire line.
+This argument requires no independence of the projections at different levels.
+For the inner window, counting successful single poles instead of testing their sum costs at most a constant times the second factorial moment, \(O((B/R)^2)\).
+For a threshold \(cR\), \(c>0\), the expected number of successful poles tends as \(N\to\infty\) to
+\[
+   \int\mathbb E\left[2\min\{B/R,h(z(\nu))/(\pi cR)\}\right]\mathcal M(d\nu).
+\]
+This follows by marked convergence and uniform integrability of counts, using independent auxiliary Gaussian coordinates for each single-pole expectation. The discontinuity sets are null by the Lebesgue spectral factor.
+Bracket the threshold with \(c=1\pm\epsilon\). After multiplication by \(R\) the errors are \(O(B^2/R)+O(1/(\epsilon^2 B))\) by Lipschitz continuity and Chebyshev. Take \(N\to\infty\) first at continuity thresholds for the full limit, then \(R\to\infty,\ B\to\infty,\ \epsilon\downarrow0\). Monotonicity removes the continuity restriction.
+
+\paragraph{The closing computation.}
+In \eqref{eq:10.3} divided by \(s\) the path term has finite second moment by \eqref{eq:8.7} and the mixture argument in \S8.3. It does not contribute to \eqref{eq:13.4}.
+In the other term take the Hermitian part of \eqref{eq:9.9}, with \(s\) scaled to one.
+The real pole kernel is
+\[
+      k_L(x)=\frac{L^2}{x(x^2+L^2)}{\bf1}_{|x|\le L^2}.
+\]
+The intensity is \(1/\pi\), and given the path form the independent decorations have covariance \(\Sigma=-\Im K_p/s\).
+Here \(K_p\) denotes the limiting path form.
+
+For clarity, the centered bulk process in either class satisfies
+\(\operatorname{Var}\sum g(x_j)\le C\int |g|^2\) for real bounded compactly supported \(g\).
+Indeed its two-point density minus the squared intensity is a function of the difference bounded by \(C/(1+|x|^2)\).
+In unit intensity the unitary correction is \(-S(x)^2\), where \(S(x)=\sin(\pi x)/(\pi x)\).
+For the orthogonal process the additional product from the Pfaffian kernel of~\cite{DG} is, up to sign for \(x>0\), \(S'(x)\int_x^\infty S(t)\,dt\), extended evenly.
+Both factors are \(O(1/x)\) at infinity by differentiation and integration by parts.
+The variance bound follows by convolution, and also holds after constant rescaling.
+Consequently the decorated sum outside \(|x|\le B/R\) has expected squared norm at most \(C R/B\), uniformly in \(L\).
+For the centered decorations use conditional independence and \(\mathbb E\|\Sigma\|^2<\infty\). For their common conditional mean use the variance bound and oddness of the truncated kernel.
+The inner count has second factorial moment \(O((B/R)^2)\).
+Thus the same threshold argument, taking \(L\to\infty\) first so that \(k_L(x)\to1/x\) off zero, gives the left side of \eqref{eq:13.4} as
+\[
+                  \frac2\pi\,\mathbb E h(z_\Sigma),
+       \qquad z_\Sigma\mid K_p\sim{\cal N}_\beta(0,\Sigma).
+\]
+
+\paragraph{Removing the auxiliary Gaussians.}
+For fixed \(n\), \(z_\Sigma\) is the limit in law of \(J^* Z\) using the masked probes.
+Indeed conditional on the path and probes its covariance is \({\bf1}_{\cal G}J^*YJ\), which converges to \(\Sigma\) by \S8.3.
+Conditioning instead on \(Z\), these coordinates are independent Gaussians of variances \(\Lambda_N(q_l)\).
+Thus the second computation gives \(\mathbb E h(z(\Lambda))\) in place of the integral in \eqref{eq:13.4}, with the same Gaussian convention for finite measures.
+In both computations send \(n\to\infty\).
+For each weight the two independent lengths divided by \(\sqrt n\) tend to the square root of its integral, in conditional mean square. Their product converges in mean, dominated in conditional expectation by that integral.
+It follows that
+\[
+          \int\Phi((\nu(q_l))_l)\,\mathcal M(d\nu)
+             =\mathbb E\Phi((\Lambda(q_l))_l).
+\]
+On the nonnegative cone we can take \(\Phi(v)=(\sum_l c_l v_l)_+\) for any real \(c_l\).
+The constant weight supplies all thresholds on probability measures, so these tests determine every finite-dimensional distribution by one-dimensional projections and right derivatives in the threshold. The constant test on probabilities also gives total mass.
+A countable dense family gives \eqref{eq:13.3}.
+\end{proof}
+
+\subsection{A tag near the endpoint}
+
+For a point \(x\) in the interior of the path let \(r\) be the transmission time remaining from \(x\) to the terminal point \(o\), in the limiting clock for this cut.
+
+\begin{lemma}[Endpoint fluctuations]\label{lem:tag}
+There are random variables \(L(x)\) on the space of \(\Lambda\), continuous in mean square in the interior, with \(\Lambda(dx)=L(x)\,dx\).
+For every fixed \(p\ge2\), uniformly for small \(r\),
+\[
+   \mathbb E|L(x)-1|^p\le C_p r^{p/2},
+    \qquad (L(x)-1)/\sqrt r\ \Longrightarrow\ {\cal N}(0,4/\beta)
+      \quad(r\downarrow0).
+ \tag{13.5}\label{eq:13.5}
+\]
+The constants and the small-time limit are uniform over cuts and subsequences with common model bounds and total times bounded above and away from zero.
+For any remaining time \(r\), and \(p\ge1\) or \(p\le0\), we also have
+\[
+            \mathbb E L(x)^p\le\exp\{2p(p-1)r/\beta\}.
+ \tag{13.5a}\label{eq:ratio}
+\]
+\end{lemma}
+
+\begin{proof}
+First, as cell positions approach a fixed interior \(x\), \(L_j\) has limiting law \(-\Im K_{11}/s\) for a unit tag there.
+To see why cell averages can be used pointwise, take two independent unit tags at cells \(j,k\), allowing \(j=k\).
+The joint Laplace transform of \((L_j,L_k)\) is determined by the characteristic function of the two entries of \(J^*Z\).
+Indeed, given \(Z\), these are independent centered Gaussians of variances \(L_j,L_k\). Given the path and tags they are Gaussian with covariance \({\bf1}_{\cal G}J^*YJ\).
+By \S8.3 their joint law converges also at coalescing interior positions, and the limit at coincidence is the same as for \(j=k\).
+Thus \(\mathbb E|L_j-L_k|^2\to0\) whenever both positions tend to \(x\), by the uniform moments.
+On each compact interior interval this estimate is uniform as the separation tends to zero after the width limit, by subsequence selection.
+
+Average \(\Lambda\) against nonnegative continuous functions of integral one supported in shrinking neighbourhoods of \(x\).
+The averages are Cauchy in \(L^2\) by the preceding estimate applied first to \(\Lambda_N\) with fixed functions (their cell Riemann sums tend to one).
+Their limit \(L(x)\) has the single-tag law by the same estimate.
+The uniform version gives mean-square continuity. Integrating a continuous approximate identity against interior tests gives \(\Lambda(dx)=L(x)\,dx\) there, with a measurable version obtained by the same approximations. There is no endpoint atom since \(\mathbb E\Lambda(dx)=dx\).
+
+For one tag write \(D_{pp}=z\) for its final reflection. By \eqref{eq:8.5},
+\[
+             L(x)\ \stackrel{\rm law}{=}\ \frac{1-|z|^2}{|1-z|^2}.
+ \tag{13.6}\label{eq:13.6}
+\]
+Use the finite approximations of \S8 with the feedback time fixed strictly before the birth, for instance at half the total time when \(r\) is small.
+At birth the new row and column vanish.
+By \eqref{eq:8.2} the scalar \(z\) is a continuous complex martingale starting at zero, with \(dz\,dz=0\) and
+\[
+ d z\,d\bar z=(1+\chi)
+     (1-\|D_{p,:}\|^2)(1-\|D_{:,p}\|^2)\,dt .
+\]
+For the transpose term use the symmetry of \(D\) in the real class.
+In particular the positive harmonic function \(U(z)=\Re((1+z)/(1-z))\) is a local martingale along this coordinate.
+Its bracket rate is at most \(2(1+\chi)U(z)^2\), by differentiation and the bound of each defect by \(1-|z|^2\).
+Stopping inside the disk and applying It\^o to \(U^p\) gives \eqref{eq:ratio} by Gronwall and Fatou, also in the weak approximation by \eqref{eq:13.6}.
+The expected squared norms of the new row and column at elapsed time \(v\le r\) are \(O(v)\), uniformly in the truncation.
+Indeed summing their brackets costs at most \(2g\,dt\) per row or column, and the expected \(g\) is bounded by \eqref{eq:5.3} at feedback, decreases in expectation by \eqref{eq:7.1} between births and increases by one at birth.
+These assertions can first be applied conditionally in each finite dimension and then integrated over the retained data.
+Hence \(2\Re z\) at time \(r\) has bracket within \(O(r^2)\) in \(L^1\) of \(2(1+\chi)r\), and \(\mathbb E|z|^p\le C_p r^{p/2}\).
+After division by \(\sqrt r\) the real martingale therefore tends to the stated normal law, uniformly in the approximation, by Brownian time change and continuity at the deterministic limiting time.
+Both conclusions pass to the limiting reflection for each \(r\) by weak approximation (use bounded Lipschitz tests for the rescaled law).
+On \(|z|\le1/2\) the fraction in \eqref{eq:13.6} is \(1+2\Re z+O(|z|^2)\).
+On the complement use the all-order moments of \(L(x)\) from \eqref{eq:8.7} and arbitrarily high moments of \(z\).
+This proves \eqref{eq:13.5}, including uniform integrability at second order.
+\end{proof}
+
+\subsection{Moving the cut}
+
+\begin{proof}[Proof of Theorem~\ref{th:profiles}]
+For every choice of terminal point \(o\), \(M\) has uniformly bounded inverse moments of every fixed order.
+Indeed, by Jensen and \eqref{eq:ratio}, for \(p>0\),
+\[
+ \mathbb E M^{-p}\le\int_{\mathbb T}\mathbb E L(x)^{-p}\,dx
+                   \le \exp\{2p(p+1)\Theta(1)/\beta\}.
+\]
+Here the total time is for the chosen cut and is uniformly bounded. In particular \(M>0\) almost surely.
+
+Let \(q,q'\) be any nonnegative continuous functions of integral one supported on an arc of length \(\ell\), and choose its right endpoint as the terminal point.
+From Lemma~\ref{lem:palm}, Cauchy--Schwarz and \eqref{eq:13.5},
+\[
+ \mathbb E_*|\nu(q)-\nu(q')|^p
+      =\mathbb E\big[M^{1-p}|\Lambda(q)-\Lambda(q')|^p\big]
+      \le C_p\ell^{p/2}.
+\]
+For large arcs use the uniform moments directly.
+This argument uses a separate deterministic cut for each pair of tests. The mark law on the left is unchanged, since the cut does not change the original ring.
+Thus limits of approximate identities define \(f(x)\) in every finite \(L^p(\mathcal P_*)\), and
+\(\mathbb E_*|f(x)-f(y)|^p\le C_p|x-y|_{\mathbb T}^{p/2}\).
+Kolmogorov continuity and integration against a countable dense family give the claimed continuous density with every exponent below \(1/2\).
+
+With a fixed cut, under \(M\,d\mathbb P\) the density of \(\Lambda/M\) at \(o\) equals \(1/M\), by left averages and \eqref{eq:13.5}. At each fixed interior \(x\) it equals \(L(x)/M\) by mean-square continuity.
+These identifications are for the same random measure, since its continuous density is recovered by the averages.
+In particular \(\mathbb E_*f(o)^{-p}=\mathbb E M^{p+1}\) is bounded uniformly in \(o\).
+H\"older's inequality applied to \(|f(x)-f(y)|/(f(x)f(y))\) gives the same increment estimates for the reciprocals. Their continuous version is inverse to \(f\) on a countable dense set, hence everywhere.
+The size bias cancels in the identity
+\[
+  \mathbb E_*\!\left[f(o)\,\varphi\!\left(f(x)/f(o)\right)\right]
+                   =\mathbb E\varphi(L(x))
+ \tag{13.7}\label{eq:13.7}
+\]
+for bounded measurable \(\varphi\).
+
+For \(0\le x<y\le1\) choose the end of the new physical path at the nearest available old cell boundary to \(y\), translating the initial origin by its vanishing offset.
+Its last cells then coincide with the original cells to the left of \(y\) on the common arc, up to a bounded number of cells at the ends. The leftover sites stay in the closing segment.
+By \eqref{eq:12.3} both clocks give the same limiting time \(\Delta(x,y)\) on that arc. For homogeneous models this follows directly from \eqref{eq:6.6}.
+Now \eqref{eq:13.7} and Lemma~\ref{lem:tag} give \eqref{eq:13.1}.
+For an endpoint at zero use its representative \(1\).
+For example, \eqref{eq:ratio} yields the global estimate
+\[
+ \mathbb E_*\frac{(f(x)-f(y))^2}{f(y)}\le e^{4\Delta(x,y)/\beta}-1 .
+\]
+Its linear coefficient at zero is sharp by \eqref{eq:13.1}.
+The tilted law is equivalent to \(\mathcal P_*\). A pointwise exponent greater than \(1/2\) would force the normalized increments to tend to zero along a fixed sequence, since the clocks are bi-Lipschitz.
+The probability of this event is bounded by the limiting normal mass of every closed neighbourhood of zero and hence is zero.
+This proves the pointwise assertion at each prescribed point. The conclusions for individual marks of the process follow by the intensity formula on countably many bounded spectral windows.
+
+Finally the uniform second-moment limit in \eqref{eq:13.1} gives \eqref{eq:13.2} by summation, since the time increments add.
+Every sequence of clocks has a uniformly convergent subsequence, and \S12 gives a unique marked law for each limiting clock.
+Conversely any two clock limits giving the same law agree by \eqref{eq:13.2} and the common normalization at zero.
+\end{proof}
+
+\section{The two ends of the homogeneous family}
+
+Write \(\Xi_{\beta,t}\) for the law in Theorem~\ref{th:main} at total transmission time \(t>0\).
+The following limits are always taken \emph{after} the critical limit.
+
+\begin{theorem}[Successive limits]\label{th:ends}
+As \(t\downarrow0\), \(\Xi_{\beta,t}\) tends to the unit-intensity GOE or GUE bulk process, respectively, with every mark equal to Lebesgue measure.
+As \(t\to\infty\), it tends to a unit-intensity Poisson process with marks \(\delta_X\), where the \(X\)'s are independent uniform points on the circle, independent of the levels.
+\end{theorem}
+
+Use the Gaussian block comparator at \(E=0,\ b=1/4\), so \(s=1,\ n/d\to t\).
+The count estimates of \S11 are uniform in \(t\).
+The ports around an arc use only its two incident bonds.
+By rotation of the blocks the limiting law is invariant under spatial translations.
+We give the details of how to separate arcs, since concentration of a typical profile near a point alone would not imply independence of different levels.
+
+\subsection{A uniform way to compare spectra}
+
+For bounded nonnegative weights on a common partition use the compensated determinant
+\[
+  {\cal D}^{\,c}(w)=
+     {\cal D}_N(w)\exp\left(-\sum_l w_l\Tr\mathcal R Q_l\right).
+\]
+This preserves zeros and derivative ratios.
+The argument applies also to a direct sum of independent Gaussian block rings normalized by their \emph{total} size, and to a single normalized GOE or GUE.
+To see uniform tightness of \(\|\mathcal R\|_2\), exclude \(|u|\le\epsilon\) at cost \(C\epsilon\), and bound \(\mathbb E\sum_{|u|>\epsilon} u^{-2}\) by \(C/\epsilon\) using the count estimate.
+Thus the compensated determinants are tight by \S11.
+Their inverse values on the positive imaginary cone have modulus at most one.
+
+Suppose two such ensembles can be coupled so that the differences of corresponding real quadratic forms \(J^*H^{-1}J\) tend to zero in probability for any fixed list of independent Gaussian test columns with the covariances in \S11. Within each experiment the columns are mutually independent and jointly independent of the matrix.
+Then the limiting marked laws agree.
+Indeed to obtain the inverse compensated determinant we center each quadratic form by its conditional mean. Estimate each mean by the average of \(k\) extra independent copies on the same matrix.
+The conditional mean-square error is bounded by \(C\|\mathcal R\|_2^2/k\), so the error vanishes uniformly in probability as \(k\to\infty\).
+For fixed \(k\) compare the mixed products of exponentials as in \S11. Then let \(k\to\infty\).
+This identifies the same subsequential entire laws by compact moment uniqueness and hence the same marked laws by simplicity.
+The argument also works if the two lists have the same limiting joint distributions without a coupling.
+For successive limits one may select diagonal sequences for a countable dense list of tests, using the uniform tightness and count bounds.
+This procedure needs no estimate on a real principal value trace uniform in \(t\).
+
+\paragraph{Short time.}
+For independent constant-weight probes the open form \(K_p\) tends to \(-iI\) in the successive limit as \(t\downarrow0\).
+First use one or two unit tags.
+After their births the centered increments have total second moment \(O(t)\) by \eqref{eq:8.6}--\eqref{eq:8.7}, and the accumulated predictable part tends to zero in mean square by \eqref{eq:4.4} and the same stopping proof.
+For \(n/d\le1\) the constants stay bounded because the path has at most \(d\) steps. The common event uses only one-step estimates and polynomial bounds, and unabsorbed probes require no lower bound on their birth times.
+The diagonal starts at \(-i+o_{\mathbb P}(1)\) and the cross form at \(o_{\mathbb P}(1)\) by the Gaussian birth estimates, uniformly in the cells, including two independent tags at one cell. Uniform higher moments give the same conclusions in mean square on the common event.
+Conditionally on the path, the full column's mean quadratic form is a mixture of single-tag means, up to the mass tending to one. Its conditional variance is bounded by twice the mean squared cross form of two independent full columns, which is exactly the corresponding mixture of two-tag second moments with the mass factors.
+The assertion follows by Jensen.
+
+By \eqref{eq:10.3} the real ring forms therefore have the common limit \({\cal C}_{\beta,1}(I)\).
+This is also their limit for a single GOE or GUE by the standard-frame example in \S9.5. Independent Gaussian columns of covariance \(I/N\) have Gram matrix tending to identity, and one can condition on them in \eqref{eq:9.1}. We can take the single matrix of even size throughout. To realize its spectrum exactly at the Gaussian-added step of \S9.2, take \(F=0,\ D={\bf1}{\bf1}^t/d\), Gaussian entries and input diagonal variance \(2(1-d^{-3/4})/(\beta d)\). The independent addition then completes the diagonal variance as well.
+The comparison criterion with just the constant weight proves the spectral conclusion using the bulk limits of \S9.2.
+Finally \eqref{eq:13.7} and \eqref{eq:ratio} give
+\[
+ \mathbb E_*\int |f(x)-1|\,dx
+ \le \iint\mathbb E_*|f(x)-f(y)|\,dx\,dy
+ \le (e^{4t/\beta}-1)^{1/2}
+\]
+by Cauchy--Schwarz and \(\mathbb E_*f(y)=1\).
+The intensity identity gives the full marked conclusion.
+
+\subsection{Long paths and small absorption}
+
+\begin{lemma}\label{lem:decay}
+In the finite reflection diffusion with no further births, from any interior data and in any dimension,
+\(\mathbb E g(v)\le C e^{-cv}\) for \(v\ge1\).
+The bound holds also for the entrance law.
+\end{lemma}
+
+\begin{proof}
+Apply \eqref{eq:7.2} to \(\sqrt u\) with \(P=\sum\sqrt u\).
+This is legitimate by stopping inside the ball, with fixed dimension first.
+The first term is \(-gP/2\), and the divided difference is
+\(-1/(2\sqrt{uv}(\sqrt u+\sqrt v))\).
+The \(\chi\)-terms are nonpositive.
+On a dyadic interval \((h/2,h]\) with \(h\le1/2\) and \(m_h\) particles, the pairs in that interval contribute at most \(-c\sqrt h\,m_h^2\).
+This controls the sum of the square roots there and, after summation, the square of their sum by Cauchy--Schwarz and \(\sum_h\sqrt h<\infty\).
+The term \(-gP/2\) controls both quantities on \((1/2,1]\).
+Thus the drift is at most \(-c(P+P^2)\).
+The drift and bracket are bounded in each fixed dimension after the indicated cancellations, so one may remove the stops.
+The scalar differential inequality for \(\mathbb E P\) gives the bound since \(g\le P\).
+Pass from the all-ones systems to fixed lists of entrance coordinates by \S8.2 and then use monotone convergence and \eqref{eq:7.3}.
+\end{proof}
+
+Let \(\delta(x,y)\) be circular distance.
+For the homogeneous family,
+\[
+              \mathbb E_*\sqrt{f(x)f(y)}
+                  \le C e^{-ct\delta(x,y)} .
+ \tag{14.1}\label{eq:14.1}
+\]
+Indeed use the cut at \(y\) in \eqref{eq:13.7}.
+Write \(v\) for the time before the tag and \(r\) for the time after it.
+In the finite approximation of \eqref{eq:13.6}, the expected total transmission immediately before birth is at most \(C e^{-cv}\) for \(v\ge2\), by taking feedback at \(v/2\) and applying Lemma~\ref{lem:decay}.
+After birth the expected transmission at the end is at most \(Ce^{-cr}\) for \(r\ge1\).
+The squared norm of the tag row in the old columns is at most the old-column defect at birth plus the decrease in squared Hilbert--Schmidt norm of the old square block.
+The latter decrease is nonpositive in expectation since its entries are bounded martingales.
+Consequently \(\mathbb E(1-|z|^2)\le C(e^{-cv}+e^{-cr})\), with a larger constant for short times.
+The law of \(z\) is rotation invariant by multiplying the new row by a phase in \eqref{eq:8.2}, using phase congruence in the symmetric class. This leaves its zero initial row and column unchanged and preserves the Brownian law.
+The circular average of \(\sqrt{1-|z|^2}/|1-z|\) at radius \(a'\) is at most \(C(1-(a')^2)^{1/4}\), by integration of \(((1-a')^2+\theta^2)^{-1/2}\) for \(a'\ge1/2\).
+This proves \eqref{eq:14.1} by passage to the limit and Jensen's inequality.
+
+Two consequences will be used.
+First, for every \(\epsilon>0\),
+\[
+       \mathbb E_*\iint_{\delta(x,y)>\epsilon}
+                        f(x)f(y)\,dx\,dy\longrightarrow0 .
+ \tag{14.2}\label{eq:14.2}
+\]
+Indeed \(\mathbb E_* f(o)^3=\mathbb E M^{-2}\le C(1+t)^2\).
+For this estimate average over the last arc of length \(1/(2(1+t))\) and use Jensen for the inverse square with \eqref{eq:ratio}.
+Interpolate the half moment in \eqref{eq:14.1} with the \(3/2\) moment bounded by Cauchy--Schwarz.
+Second, by \eqref{eq:13.3} and rotation invariance,
+\[
+   \mathbb E\sqrt M=\mathbb E_*\sqrt{f(o)}
+       =\mathbb E_*\int\sqrt f
+       \le \left(\iint \mathbb E_*\sqrt{f(x)f(y)}\,dx\,dy\right)^{1/2}
+       \le C(1+t)^{-1/2} .
+ \tag{14.3}\label{eq:14.3}
+\]
+In particular the absorption \(-\Im K_p\) of a bounded full probe on a long open path tends to zero in probability in the successive limit.
+For a single column the conditional mean of the absorption on the common event is bounded by a constant times \(\Tr Y/N\) there.
+For the field defining \(\Lambda_N\), the conditional second moment of its total mass is bounded by three times the squared conditional mean.
+Paley--Zygmund thus bounds the square root of this conditional mean by a constant times the conditional mean of the square root.
+Use Jensen for the probe, pass to the limit in the square root of \(\Lambda_N(1)\) by the moment bounds for each fixed \(t\), then apply \eqref{eq:14.3}.
+Thus the upper limit of the expected square root of the absorption on the common event is at most \(C(1+t)^{-1/2}\), with \(C\) depending only on the weight bound and class in this comparator.
+This works along every subsequence, and finitely many diagonal bounds suffice for the positive matrix.
+
+\subsection{Changing the exterior of an arc}
+
+We record how a small absorption controls any subsequent growth.
+For a single column supported on an initial part of the physical path let \(K_a,K_b\) be its open forms just after that part and at the end of a longer path grown in the same direction.
+For fixed positive limiting lengths in the critical scaling and \(\lambda>0\),
+\[
+ \mathbb E\left[
+    e^{i\lambda\Re K_a}\big(e^{-i\lambda K_b}-e^{-i\lambda K_a}\big)\right]
+                        \longrightarrow0 .
+ \tag{14.4}\label{eq:14.4}
+\]
+Here the probe covariance is a bounded nonnegative cell weight divided by the total size, set to zero beyond the initial part.
+
+First use a fixed sum of local tags.
+During the extension the increment is \(A_p\Delta B_p\) as in \S8.3 with the combined column. Its conditional mean is summably small by \eqref{eq:4.4}, and the same holds for its conditional \emph{nonconjugated} second moment.
+Indeed \eqref{eq:4.5} with like signs uses the vanishing pairing \eqref{eq:4.3} against the uniformly BV rows of \(dW_+/(h_i h_k)\), as in \S6.2.
+In the real case \(B_p=A_p^t\) also gives this pairing for the exchange contraction. This costs \(\prec d^{-3/2}\) times the fourth power of the maximal transported lengths on the preceding logarithmic stretch, plus the square of the mean.
+For the first logarithmically many steps use the crude first and second moment bounds of orders \(d^{-1/2}\) and \(d^{-1}\) with the corresponding length factors.
+The third absolute moments are summable by \S3.2 and \eqref{eq:8.6}--\eqref{eq:8.7}.
+These statements use the stopping procedure of \S8.3, freezing on failure, with bounded tests on the discarded set.
+All derivatives of the exponential are bounded on the closed lower half-plane for fixed \(\lambda\).
+Taylor expansion along the segment between the two consecutive forms and summation give \eqref{eq:14.4}, since the first multiplier is measurable before the extension.
+The replacement argument of \S8.3 applies to the two forms jointly on the common event for both paths, with uniform moment bounds for fixed time and arbitrary tag positions. Its derivative estimates hold along each interpolation since both forms stay in the lower half-plane.
+This proves \eqref{eq:14.4} for the full column.
+
+There is a quantitative consequence of \eqref{eq:14.4}.
+Write \(A_a=-\Im K_a\), \(z=i(K_b-\Re K_a)\), so \(\Re z\ge0\).
+Integrate \eqref{eq:14.4} against \(\epsilon e^{-\epsilon\lambda}\,d\lambda\) on the positive half-line, for fixed \(\epsilon>0\). Bounded convergence gives
+\[
+ \mathbb E\Re\frac{z}{\epsilon+z}
+           =\mathbb E\frac{A_a}{\epsilon+A_a}+o(1).
+\]
+The integrand on the left is nonnegative and at least \(1/2\) for \(|z|\ge\epsilon\), since
+\(2\Re(z/(\epsilon+z))-1=(|z|^2-\epsilon^2)/|\epsilon+z|^2\).
+On the right use \(2A_a/(\epsilon+A_a)\le\sqrt{A_a/\epsilon}\) on the common event for the initial path and boundedness of the fraction elsewhere.
+If the initial path has limiting time \(t_a>0\), the estimate following \eqref{eq:14.3} yields
+\[
+ \limsup_{d\to\infty}
+ \mathbb P\{|K_b-\Re K_a|\ge\epsilon\}
+              \le \frac{C}{\sqrt{\epsilon(1+t_a)}} .
+ \tag{14.5}\label{eq:14.5}
+\]
+The initial weight in the initial path's own normalization is multiplied by its size fraction, at most one.
+Thus the bound is independent of the final time, which is held fixed along with \(t_a\) for the width limit.
+As \(t_a\to\infty\) subsequently, both the final absorption and the difference of real parts vanish in probability.
+Closing either path changes its real form by \(o_{\mathbb P}(1)\) in this same order of limits.
+Indeed \eqref{eq:10.2}--\eqref{eq:10.3} give joint convergence with the open form for fixed time. In the limit the scalar real correction has law \((-\Im K){\cal C}_{\beta,1}(1)\) conditionally on the open form.
+For bounded cell weights one can first extract a weak limit of \((d/N)\sum_j q_j\delta_{x_j}\), dominated by \(C\,dx\), and use the tag approximation along that subsequence. For the continuous weights restricted to an arc below no extraction is needed. For a weight of positive integral the sampling positions have a diffuse limit, with possible jumps of the weight at the two ends harmless for the Riemann sums. A weight zero almost everywhere with vanishing Riemann sums is covered by the mass bound.
+
+\paragraph{Independent rings.}
+Fix \(m\ge2\), taking \(n\) a multiple of \(m\).
+Partition the blocks into \(m\) consecutive arcs of equal length.
+In each arc take an open path with \(n/m-3\) physical cells, leaving one port at the start and two cells at the end, the first of these two being the other port.
+The paths with their incident bonds are independent.
+Complete each to a separate ring with independent fresh missing entries of the prescribed law.
+Couple these smaller rings to the original by the common open paths, using independent completions.
+Each path can also be grown forward to the entire original ring less a closing segment of three cells, keeping its starting port.
+For fixed \(m,t\) take the width limit first.
+The initial transmission time is \(t/m\), so \eqref{eq:14.3} applies as \(t\to\infty\).
+Equations \eqref{eq:14.4}--\eqref{eq:14.5} and closure thus compare each probe restricted to the physical cells of one arc on the large ring and on its own small ring, with difference tending to zero in probability.
+The probe has covariance \(Q/N\) in both, with an extra factor \(1/m\) relative to the smaller ring's own normalization.
+
+Omitting the bounded number of end cells from a full probe costs \(o_{\mathbb P}(1)\) at fixed \(m,t\) by Lemma~\ref{lem:mask} and the removed diagonal trace estimate, applied to each segment.
+For cross forms between different arcs on the large ring use the independence of the Gaussian restrictions of the column.
+Outside \(|u|\le R\) their second moments are \(O(1/R)\) by the same Hilbert--Schmidt estimate as in \eqref{eq:13.4}.
+Exclude \(|u|<\epsilon\) at cost \(O(\epsilon)\).
+On the remaining fixed window the number of terms is tight. The conditional second moment of each product of the two Gaussian projections, scaled by \(\sqrt N\) each, is bounded by \(C\nu(A)\nu(B)\) for the two arcs \(A,B\).
+For fixed \(t\) their masses converge in the marked process since the limiting marks have densities, and the counts are uniformly integrable.
+Their expected sum of mass products tends to zero as \(t\to\infty\) by \eqref{eq:14.2} and the intensity formula. For touching arcs first remove small neighbourhoods of their endpoints at arbitrarily small expected mass cost by the uniform barycentre.
+Sending \(\epsilon\downarrow0,\ R\to\infty\) proves that the cross forms vanish in probability.
+Thus the comparison criterion in \S14.1 applies to the large ring and the direct sum, for any fixed family of weights.
+
+\paragraph{The limiting process.}
+For fixed \(m\), every subsequential long-time limit therefore agrees in law with a subsequential limit of the superposition of \(m\) independent copies of \(\Xi_{\beta,t/m}\), with spectral coordinates multiplied by \(m\) and spatial coordinates mapped linearly into their respective arcs.
+For the latter assertion use the smaller rings' own critical limits first. The map from the circle to an arc may jump at the chosen origin, a null point for all limiting marks.
+The direct sum has the same uniform count bounds by the independent Gaussian block decomposition.
+
+By \eqref{eq:14.2}, any long-time limit of a component before the mapping has point masses as marks almost surely. Indeed the expected integral of circular distance against the square of a typical mark tends to zero.
+Its intensity in level and location is \(du\,dx\) by uniform integrability and the barycentre formula, so the endpoint of the arc is still a null point.
+After the mapping each component has intensity \(du\,dx\) restricted to its arc, and second factorial count moment at most \(C|I|^2/m^2\) in a fixed bounded spectral interval \(I\).
+For a continuous nonnegative test \(F\) supported there, the Laplace functional of a component on arc \(A\) is therefore
+\[
+  1-\int_{I\times A}\big(1-e^{-F(u,\delta_x)}\big)\,du\,dx
+              +O(|I|^2/m^2),
+\]
+by separating configurations with at most one point.
+Multiplying over the independent arcs and letting \(m\to\infty\) gives the claimed Poisson Laplace functional.
+The argument holds for each fixed \(m\) with the same original subsequential law, so no common choice of component subsequences across all \(m\) is needed.
+This proves Theorem~\ref{th:ends}.
 
 \clearpage
 \section*{Scope of the finite checks}
 
-The companion program \texttt{verify.py} checks the four-step controls at widths 1--4, the mixed third moment, cumulant orientations through order 14 (explicit matrix products through order 7), rational layer and closing identities including unequal leads, and the two covariance maps.
+The companion program \texttt{verify.py} checks the four-step controls at widths 1--4, the mixed third moment, cumulant orientations through order 14 (explicit matrix products through order 7), rational layer and closing identities including unequal leads, and the two covariance maps. The probe checks include the matched birth in \eqref{eq:8.5} and the scalar ratio in \eqref{eq:13.6}.
 At source sizes 1--7 it checks polynomial duality and the Lagrange residue identity of \S9.2 at rational data.
-It also checks four convolution profiles, an exactly soluble nonconstant Riccati fixed point, three changing cells in \eqref{eq:12.2}, both transmission generators up to rank 3 and powers 1--4, the entrance recursion through power 24, the DMPK normalization on a rational configuration, and selected exponent identities and inequalities including the \S9.1 counts through order 32.
-It does not prove concentration, a local law, stochastic tightness, convergence or any external input.
+It also checks four convolution profiles, an exactly soluble nonconstant Riccati fixed point, three changing cells in \eqref{eq:12.2} including the grounded solve and the telescoping identity of Proposition~\ref{prop:res}, both transmission generators up to rank 3 and powers 1--4, the entrance recursion through power 24, the DMPK normalization and chamber drift decomposition on a rational configuration, and selected exponent identities and inequalities including the \S9.1 counts through order 32.
+The proofs are analytic. These finite checks do not establish concentration, the local law, the profile identity, any limit passage or any external input.
 
 
-\section*{Acknowledgments}
+\section*{Author contributions and use of AI}
 Peiwei Wu and Qian Peng conceived the research program, formulated the proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
 
 \begin{thebibliography}{PSSS}
 \bibitem[BvH]{BvH} T. Brailovskaya and R. van Handel,
 Universality and sharp matrix concentration inequalities,
-\emph{Invent. Math.} \textbf{239} (2025).
+\emph{Geom. Funct. Anal.} \textbf{34} (2024), 1734--1838.
 \arxiv{2201.05142}.
 
 \bibitem[B]{Butz} M. Butz,
 Existence of a unique strong solution to the DMPK equation,
-\emph{J. Math. Phys.} \textbf{53} (2012).
+preprint (2012), revised 2013.
 \arxiv{1205.3396}.
 
 \bibitem[DG]{DG} P. Deift and D. Gioev,
@@ -2166,9 +2821,28 @@ Universality in random matrix theory for orthogonal and symplectic ensembles,
 \emph{Int. Math. Res. Pap. IMRP} (2007), Art. ID rpm004.
 \arxiv{math-ph/0411075}.
 
+\bibitem[ER]{ER} L. Erd\H{o}s and V. Riabov,
+The zigzag strategy for random band matrices,
+\arxiv{2506.06441}.
+
+\bibitem[FZ]{FZ} J. Fan and G. Zou,
+Poisson statistics of one-dimensional random band matrices,
+\arxiv{2609.23389}.
+
+\bibitem[FM]{FM} Y. V. Fyodorov and A. D. Mirlin,
+Scaling properties of localization in random band matrices: A \(\sigma\)-model approach,
+\emph{Phys. Rev. Lett.} \textbf{67} (1991), 2405--2409.
+\href{https://doi.org/10.1103/PhysRevLett.67.2405}{doi:10.1103/PhysRevLett.67.2405}.
+
 \bibitem[GR]{GR} P. Ghosal and G. Remy,
 Quantum unique ergodicity and the critical crossover for 1-d Gaussian band matrices,
 preprint (2026). \arxiv{2611.15085}.
+
+\bibitem[Lo]{Lo} P. Lopatto,
+Supersymmetric analysis of a random band matrix at criticality, Vols.~I and II,
+preprints (2026).
+\href{https://hexagonmath.org/2611.00368v2}{Hexagon 2611.00368v2},
+\href{https://hexagonmath.org/2611.00367v2}{2611.00367v2}.
 
 \bibitem[LSY]{LSY} B. Landon, P. Sosoe and H.-T. Yau,
 Fixed energy universality of Dyson Brownian motion,
@@ -2179,5 +2853,9 @@ Fixed energy universality of Dyson Brownian motion,
 On the Wegner orbital model,
 \emph{Int. Math. Res. Not. IMRN} \textbf{2019} (2019), no.~4, 1030--1058.
 \arxiv{1608.02922}.
+
+\bibitem[YY]{YY} H.-T. Yau and J. Yin,
+Delocalization of one-dimensional random band matrices,
+\arxiv{2501.01718}.
 \end{thebibliography}
 \end{document}
